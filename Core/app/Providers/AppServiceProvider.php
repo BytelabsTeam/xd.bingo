@@ -10,6 +10,7 @@ use App\Contracts\Safety\BlockCheckerInterface;
 use App\Contracts\Sms\SmsSenderInterface;
 use App\Contracts\Verification\KycProviderInterface;
 use App\Services\Ai\LogAiRegistrationProvider;
+use App\Services\Ai\OpenAiCompatibleCredentials;
 use App\Services\Ai\OpenAiRegistrationProvider;
 use App\Services\Location\NominatimGeocodingClient;
 use App\Services\Location\NullGeocodingClient;
@@ -47,11 +48,11 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(KycProviderInterface::class, MockKycProvider::class);
 
         $this->app->singleton(AiRegistrationProviderInterface::class, function ($app) {
-            $provider = config('nahsenas.ai_provider', 'log');
+            $provider = (string) config('nahsenas.ai_provider', 'log');
 
             Log::info('ai.provider.bind', ['provider' => $provider]);
 
-            return $provider === 'openai'
+            return OpenAiCompatibleCredentials::usesLlmProvider($provider)
                 ? $app->make(OpenAiRegistrationProvider::class)
                 : $app->make(LogAiRegistrationProvider::class);
         });

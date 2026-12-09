@@ -286,7 +286,7 @@ Returned by start, messages, status, and complete; nested under `status` on phot
 | `match_preview` | object \| null | `{ estimate, candidates[], feedback }` — see phase 6 above; present once the member reaches match preview (poll `GET /api/ai-onboarding/status` until populated) |
 | `tags` | object | `{ "self": Tag[], "desired": Tag[] }` — **onboarding status only** (Self/Desired collection UI). Each tag `{ id, name, localized_name, translations, type }`; `id` is the **static catalog** id (same space as `own_tags[].id`, contract **6.0.0**). Canonical `name` is Persian. Not returned on Profile / PublicProfile / Discovery (contract 4.0.0+) |
 | `own_tags` | array | Slim collectable **Self** chips `{ id, name, category, tag_id, source }` (contract **6.5.0+**; includes AI defaults). **`tag_id === id`** (contract **6.0.0**; deprecated alias). `source` is the `tag_user` pivot (`UserOwn`, `AiOnboarding`, …); `null` only on catalog list endpoints. Member catalog is `is_active=true` only. |
-| `ai_provider` | string \| null | `openai` or `log`; **non-production only** |
+| `ai_provider` | string \| null | `openai`, `iranrouter`, `deepseek`, or `log`; **non-production only** |
 
 ### `UserProfilePhoto` object
 
@@ -314,6 +314,8 @@ Set `NAHSENAS_AI_PROVIDER=log` in `.env` (default in `.env.example` and Docker) 
 | Irrelevant answers | Profanity, `asdf`, or `"میخوام بگامت"` → no tags assigned |
 
 Production: `NAHSENAS_AI_PROVIDER=openai` plus valid `OPENAI_API_KEY` (or admin Settings → AI token).
+
+For **IranRouter** (OpenAI-compatible, [docs](https://iranrouter.net/docs)): set `NAHSENAS_AI_PROVIDER=iranrouter`, `IRANROUTER_API_KEY=ir-…`, and optionally `IRANROUTER_MODEL=deepseek-flash`. Or pick the IranRouter preset under Admin → Settings → AI and paste the same key. DeepSeek works the same way with `NAHSENAS_AI_PROVIDER=deepseek` / `DEEPSEEK_API_KEY`.
 
 ### Bot UX notes
 

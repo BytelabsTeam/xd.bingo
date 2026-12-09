@@ -48,7 +48,7 @@ class ProductSettingsSeeder extends Seeder
             ],
             ProductSettingKey::DirectRequestMaxPendingOutgoing->value => 3,
             ProductSettingKey::DirectRequestTtlHours->value => 48,
-            ProductSettingKey::OpenAiBaseUrl->value => 'https://api.openai.com/v1',
+            ProductSettingKey::OpenAiBaseUrl->value => config('nahsenas.openai.base_url', 'https://api.openai.com/v1'),
             ProductSettingKey::OpenAiApiToken->value => null,
             ProductSettingKey::OpenAiModel->value => config('nahsenas.openai.model', 'gpt-4o'),
             ProductSettingKey::OpenAiVisionModel->value => config('nahsenas.openai.vision_model', 'gpt-4o'),

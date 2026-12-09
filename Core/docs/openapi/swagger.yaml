@@ -7453,7 +7453,7 @@ components:
         ai_provider:
           type: string
           nullable: true
-          enum: [openai, log]
+          enum: [openai, iranrouter, deepseek, log]
           description: Active AI provider; exposed in non-production for debugging (log = deterministic mock, no external API calls)
         photos:
           type: array

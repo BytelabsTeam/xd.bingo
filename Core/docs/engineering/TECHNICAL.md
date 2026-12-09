@@ -1132,11 +1132,13 @@ Read models use Laravel `Cache` store configured by `NAHSENAS_READ_MODEL_STORE` 
 | `queues.workers.*` | `NAHSENAS_QUEUE_WORKERS_ADMIN_FACE_DETECTION_SCAN` | 1 | Workers for `core_admin_face_detection_scan` (admin gallery re-scan) |
 | `queues.workers.*` | `NAHSENAS_QUEUE_WORKERS_ONBOARDING_TAG_EXTRACTION` | 1 | Workers for `core_onboarding_tag_extraction` (async catalog tag extract) |
 | `queues.workers.*` | `NAHSENAS_QUEUE_WORKERS_ONBOARDING_PROFILE_TEXT_SYNTHESIS` | 1 | Workers for `core_onboarding_profile_text_synthesis` |
-| `ai_provider` | `NAHSENAS_AI_PROVIDER` | `log` | `log` → `LogAiRegistrationProvider` (local mock); `openai` → real LLM |
-| `openai.base_url` | `OPENAI_BASE_URL` | `https://api.openai.com/v1` | Bootstrap fallback; admin Settings → AI overrides at runtime |
-| `openai.api_key` | `OPENAI_API_KEY` | *(empty)* | Bootstrap fallback API token |
-| `openai.model` | `OPENAI_MODEL` | `gpt-4o` | Chat/completions model |
+| `ai_provider` | `NAHSENAS_AI_PROVIDER` | `log` | `log` → mock; `openai` / `iranrouter` / `deepseek` → OpenAI-compatible LLM |
+| `openai.base_url` | `OPENAI_BASE_URL` | `https://api.openai.com/v1` | Active preset mirrored from provider; admin Settings → AI overrides at runtime |
+| `openai.api_key` | `OPENAI_API_KEY` | *(empty)* | Bootstrap fallback API token (or `IRANROUTER_API_KEY` / `DEEPSEEK_API_KEY`) |
+| `openai.model` | `OPENAI_MODEL` | `gpt-4o` | Chat/completions model (`IRANROUTER_MODEL` default `deepseek-flash`) |
 | `openai.vision_model` | `OPENAI_VISION_MODEL` | `gpt-4o` | Legacy setting (unused for profile photos since 5.22.0; face gate uses MediaPipe) |
+| `llm_presets.iranrouter.*` | `IRANROUTER_*` | `https://iranrouter.net/api/v1` | IranRouter OpenAI-compatible gateway ([docs](https://iranrouter.net/docs)) |
+| `llm_presets.deepseek.*` | `DEEPSEEK_*` | `https://api.deepseek.com` | DeepSeek OpenAI-compatible API |
 | `face_detector.url` | `FACE_DETECTOR_URL` | `http://face-detector:8081` | Internal MediaPipe face-detector base URL |
 | `face_detector.timeout_ms` | `FACE_DETECTOR_TIMEOUT_MS` | `1000` | Sync face-detect HTTP timeout |
 
@@ -1158,6 +1160,11 @@ REVERB_APP_MAX_CONNECTIONS=15000
 MONITORING_SAMPLE_DB_QUERIES=0.25
 NAHSENAS_AI_PROVIDER=openai
 OPENAI_API_KEY=
+
+# Or IranRouter (same OpenAI-compatible client):
+# NAHSENAS_AI_PROVIDER=iranrouter
+# IRANROUTER_API_KEY=ir-…
+# IRANROUTER_MODEL=deepseek-flash
 BROADCAST_CONNECTION=reverb
 REVERB_APP_ID=
 REVERB_APP_KEY=

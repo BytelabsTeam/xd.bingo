@@ -2,6 +2,29 @@
 
 use App\Enums\Platform;
 
+$llmPresets = [
+    'openai' => [
+        'base_url' => env('OPENAI_BASE_URL', 'https://api.openai.com/v1'),
+        'api_key' => env('OPENAI_API_KEY', ''),
+        'model' => env('OPENAI_MODEL', 'gpt-4o'),
+        'vision_model' => env('OPENAI_VISION_MODEL', 'gpt-4o'),
+    ],
+    'iranrouter' => [
+        'base_url' => env('IRANROUTER_BASE_URL', 'https://iranrouter.net/api/v1'),
+        'api_key' => env('IRANROUTER_API_KEY', env('OPENAI_API_KEY', '')),
+        'model' => env('IRANROUTER_MODEL', 'deepseek-flash'),
+        'vision_model' => env('IRANROUTER_VISION_MODEL', 'openai/gpt-4o'),
+    ],
+    'deepseek' => [
+        'base_url' => env('DEEPSEEK_BASE_URL', 'https://api.deepseek.com'),
+        'api_key' => env('DEEPSEEK_API_KEY', env('OPENAI_API_KEY', '')),
+        'model' => env('DEEPSEEK_MODEL', 'deepseek-chat'),
+        'vision_model' => env('DEEPSEEK_VISION_MODEL', 'deepseek-chat'),
+    ],
+];
+
+$aiProvider = (string) env('NAHSENAS_AI_PROVIDER', 'log');
+
 return [
     'ai_match_daily_reminder_enabled' => filter_var(env('NAHSENAS_AI_MATCH_DAILY_REMINDER_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
     'ai_match_daily_reminder_time' => env('NAHSENAS_AI_MATCH_DAILY_REMINDER_TIME', '09:00'),
@@ -211,6 +234,13 @@ return [
 
     'otp_mock' => false,
 
+    /*
+     * Active AI registration provider:
+     *   log         → LogAiRegistrationProvider (local mock, no external calls)
+     *   openai      → OpenAI-compatible HTTP (api.openai.com by default)
+     *   iranrouter  → same client, IranRouter preset (https://iranrouter.net/api/v1)
+     *   deepseek    → same client, DeepSeek preset (https://api.deepseek.com)
+     */
     'ai_provider' => env('NAHSENAS_AI_PROVIDER', 'log'),
 
     /*
@@ -242,12 +272,15 @@ return [
 
     'canonical_tag_locale' => 'fa',
 
-    'openai' => [
-        'base_url' => env('OPENAI_BASE_URL', 'https://api.openai.com/v1'),
-        'api_key' => env('OPENAI_API_KEY', ''),
-        'model' => env('OPENAI_MODEL', 'gpt-4o'),
-        'vision_model' => env('OPENAI_VISION_MODEL', 'gpt-4o'),
-    ],
+    /*
+     * OpenAI-compatible LLM presets. Admin Settings → AI (openai_*) override at runtime.
+     * When NAHSENAS_AI_PROVIDER is iranrouter/deepseek and admin still has the stock
+     * OpenAI base URL, OpenAiCompatibleCredentials applies the matching preset.
+     */
+    'llm_presets' => $llmPresets,
+
+    // Active preset mirrored as `openai` for backward-compatible config('nahsenas.openai.*') reads.
+    'openai' => $llmPresets[$aiProvider] ?? $llmPresets['openai'],
 
     /**
      * Internal face-detector sidecar (Compose service `face-detector`).

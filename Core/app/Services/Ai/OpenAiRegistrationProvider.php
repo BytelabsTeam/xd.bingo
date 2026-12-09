@@ -7,20 +7,18 @@ use App\DTO\Ai\DesiredAppearanceExtractionResult;
 use App\DTO\Ai\LocationResolutionResult;
 use App\DTO\Ai\ProfileTextSynthesisResult;
 use App\DTO\Ai\SoftTagsExtractionResult;
-use App\Enums\ProductSettingKey;
 use App\Enums\TagType;
 use App\Services\Ai\Onboarding\Support\OnboardingAppearanceByGroupNormalizer;
 use App\Services\Ai\Onboarding\Support\OnboardingStepDefaults;
 use App\Services\Ai\Onboarding\Support\OnboardingSystemPromptResolver;
-use App\Services\Settings\ProductSettingsService;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 class OpenAiRegistrationProvider implements AiRegistrationProviderInterface
 {
     public function __construct(
-        private readonly ProductSettingsService $settings,
         private readonly OnboardingSystemPromptResolver $systemPrompts,
+        private readonly OpenAiCompatibleCredentials $credentials,
     ) {}
 
     public function resolveLocation(array $messages, array $context = []): LocationResolutionResult
@@ -28,7 +26,10 @@ class OpenAiRegistrationProvider implements AiRegistrationProviderInterface
         $config = $this->resolveConfig();
         $systemPrompt = $this->buildLocationSystemPrompt($context);
 
-        Log::info('ai.provider.resolve_location', ['provider' => 'openai', 'model' => $config['model']]);
+        Log::info('ai.provider.resolve_location', [
+            'provider' => $config['provider'],
+            'model' => $config['model'],
+        ]);
 
         $payload = [
             'model' => $config['model'],
@@ -110,7 +111,7 @@ class OpenAiRegistrationProvider implements AiRegistrationProviderInterface
         );
 
         Log::info('ai.provider.synthesize_profile_text', [
-            'provider' => 'openai',
+            'provider' => $config['provider'],
             'field' => $jsonKey,
         ]);
 
@@ -235,7 +236,7 @@ class OpenAiRegistrationProvider implements AiRegistrationProviderInterface
             $placeholderContext,
         );
 
-        Log::info('ai.provider.'.$logKey, ['provider' => 'openai']);
+        Log::info('ai.provider.'.$logKey, ['provider' => $config['provider']]);
 
         $response = Http::withToken($config['token'])
             ->timeout(60)
@@ -349,7 +350,10 @@ Keep each translation a short, natural descriptor (no quotes, no extra words, no
 Return JSON only: {"translations": {"<locale>": "<translation>"}}.
 PROMPT;
 
-        Log::info('ai.provider.translate_tag', ['provider' => 'openai', 'locales' => $targetLocales]);
+        Log::info('ai.provider.translate_tag', [
+            'provider' => $config['provider'],
+            'locales' => $targetLocales,
+        ]);
 
         $response = Http::withToken($config['token'])
             ->timeout(45)
@@ -381,37 +385,10 @@ PROMPT;
         return $result;
     }
 
-    /** @return array{base_url: string, token: string, model: string, vision_model: string} */
+    /** @return array{provider: string, base_url: string, token: string, model: string, vision_model: string} */
     private function resolveConfig(): array
     {
-        $baseUrl = (string) $this->settings->get(
-            ProductSettingKey::OpenAiBaseUrl,
-            config('nahsenas.openai.base_url', 'https://api.openai.com/v1'),
-        );
-
-        $token = (string) ($this->settings->get(ProductSettingKey::OpenAiApiToken)
-            ?: config('nahsenas.openai.api_key', env('OPENAI_API_KEY', '')));
-
-        if ($token === '') {
-            throw new \RuntimeException('OpenAI API token is not configured.');
-        }
-
-        $model = (string) $this->settings->get(
-            ProductSettingKey::OpenAiModel,
-            config('nahsenas.openai.model', 'gpt-4o'),
-        );
-
-        $visionModel = (string) $this->settings->get(
-            ProductSettingKey::OpenAiVisionModel,
-            config('nahsenas.openai.vision_model', 'gpt-4o'),
-        );
-
-        return [
-            'base_url' => $baseUrl !== '' ? $baseUrl : 'https://api.openai.com/v1',
-            'token' => $token,
-            'model' => $model !== '' ? $model : 'gpt-4o',
-            'vision_model' => $visionModel !== '' ? $visionModel : 'gpt-4o',
-        ];
+        return $this->credentials->resolveOrFail();
     }
 
     private function languageRule(string $locale): string

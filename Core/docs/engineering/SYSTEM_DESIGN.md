@@ -103,7 +103,7 @@ After account creation (Web OTP or platform sync), members complete **AI onboard
 | `onboarding_match_preview_impressions` | Global match-preview show log (`candidate_user_id`, `viewer_user_id`, `created_at`) for 7-day inverse-frequency demotion |
 | `ai_onboarding_steps` | Admin-editable onboarding step overlays: `title` (fa/en), copy `prompts` (fa/en), enabled flag, sort order, hardcoded message sequence, tag-extraction config (`candidate_count` on match_preview). Structure/order/`single_question_only` live in code defaults. |
 
-`users.avatar_path` stays denormalized from the primary photo for backward compatibility. OpenAI credentials resolve from admin product settings (`openai_base_url`, `openai_api_token`) with env bootstrap fallback; provider binding in [`AppServiceProvider`](app/Providers/AppServiceProvider.php) (`openai` \| `log`).
+`users.avatar_path` stays denormalized from the primary photo for backward compatibility. OpenAI-compatible credentials resolve via [`OpenAiCompatibleCredentials`](app/Services/Ai/OpenAiCompatibleCredentials.php) from admin product settings (`openai_base_url`, `openai_api_token`) with provider presets (`openai` / `iranrouter` / `deepseek`) and env bootstrap fallback; provider binding in [`AppServiceProvider`](app/Providers/AppServiceProvider.php) (`openai` \| `iranrouter` \| `deepseek` \| `log`).
 
 Random match **TagPreference** filter stores seeker `desired_tag_ids` on `random_match_queue_entries`; [`TagMatchService`](app/Services/Matching/TagMatchService.php) delegates overlap math to [`MatchScoreService`](app/Services/Matching/MatchScoreService.php) and compares against partner **Self** tags using `random_match_tag_overlap_percent` (default 80%).
 

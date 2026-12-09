@@ -11,6 +11,7 @@ use App\Models\ChatMessage;
 use App\Models\ChatSession;
 use App\Models\User;
 use App\Services\Ai\Onboarding\Support\OnboardingSystemPromptResolver;
+use App\Services\Ai\OpenAiCompatibleCredentials;
 use App\Services\Features\FeatureGateService;
 use App\Services\Plan\PlanGateService;
 use App\Services\Settings\ProductSettingsService;
@@ -25,6 +26,7 @@ class ChatAiSuggestionService
         private readonly OnboardingSystemPromptResolver $promptResolver,
         private readonly FeatureGateService $featureGate,
         private readonly PlanGateService $planGate,
+        private readonly OpenAiCompatibleCredentials $credentials,
     ) {}
 
     public function suggestReply(User $user, ChatSession $session): string
@@ -88,19 +90,16 @@ class ChatAiSuggestionService
 
     private function callOpenAi(string $systemPrompt, string $locale): string
     {
-        $token = (string) $this->settings->get(ProductSettingKey::OpenAiApiToken, '');
-        if ($token === '') {
+        $config = $this->credentials->resolve();
+        if ($config['token'] === '') {
             throw new BusinessRuleException('AI is not configured.', ApiErrorCode::GameAiUnavailable);
         }
 
-        $baseUrl = (string) $this->settings->get(ProductSettingKey::OpenAiBaseUrl, 'https://api.openai.com/v1');
-        $model = (string) $this->settings->get(ProductSettingKey::OpenAiModel, 'gpt-4o-mini');
-
         try {
-            $response = Http::withToken($token)
+            $response = Http::withToken($config['token'])
                 ->timeout(60)
-                ->post(rtrim($baseUrl, '/').'/chat/completions', [
-                    'model' => $model,
+                ->post(rtrim($config['base_url'], '/').'/chat/completions', [
+                    'model' => $config['model'],
                     'messages' => [
                         ['role' => 'system', 'content' => $systemPrompt],
                         ['role' => 'user', 'content' => 'Generate one message only. No quotes or preamble.'],

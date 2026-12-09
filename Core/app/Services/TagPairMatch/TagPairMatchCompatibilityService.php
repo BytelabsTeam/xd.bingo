@@ -8,6 +8,7 @@ use App\Models\Tag;
 use App\Models\TagPairMatchRun;
 use App\Models\User;
 use App\Services\Ai\Onboarding\Support\OnboardingSystemPromptResolver;
+use App\Services\Ai\OpenAiCompatibleCredentials;
 use App\Services\Settings\ProductSettingsService;
 use App\Services\Tags\TagAssignmentService;
 use App\Support\ApiErrorCode;
@@ -20,6 +21,7 @@ class TagPairMatchCompatibilityService
         private readonly TagAssignmentService $tagAssignments,
         private readonly ProductSettingsService $settings,
         private readonly OnboardingSystemPromptResolver $promptResolver,
+        private readonly OpenAiCompatibleCredentials $credentials,
     ) {}
 
     public static function defaultPromptTemplate(): string
@@ -169,13 +171,11 @@ PROMPT;
      */
     private function generateWithOpenAi(array $context, string $locale): ?string
     {
-        $token = (string) $this->settings->get(ProductSettingKey::OpenAiApiToken, '');
-        if ($token === '') {
+        $config = $this->credentials->resolve();
+        if ($config['token'] === '') {
             return null;
         }
 
-        $baseUrl = (string) $this->settings->get(ProductSettingKey::OpenAiBaseUrl, 'https://api.openai.com/v1');
-        $model = (string) $this->settings->get(ProductSettingKey::OpenAiModel, 'gpt-4o-mini');
         $persian = str_starts_with(strtolower($locale), 'fa');
 
         $template = trim((string) $this->settings->get(
@@ -206,10 +206,10 @@ PROMPT;
         ]);
 
         try {
-            $response = Http::withToken($token)
+            $response = Http::withToken($config['token'])
                 ->timeout(45)
-                ->post(rtrim($baseUrl, '/').'/chat/completions', [
-                    'model' => $model,
+                ->post(rtrim($config['base_url'], '/').'/chat/completions', [
+                    'model' => $config['model'],
                     'messages' => [
                         ['role' => 'system', 'content' => $systemPrompt],
                         [

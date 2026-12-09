@@ -32,6 +32,26 @@ const DEFAULT_REFERRAL_SHARE_URL_TEMPLATES: Record<string, string> = {
     Rubika: '',
 };
 
+const LLM_ENDPOINT_PRESETS = {
+    openai: {
+        openai_base_url: 'https://api.openai.com/v1',
+        openai_model: 'gpt-4o',
+        openai_vision_model: 'gpt-4o',
+    },
+    iranrouter: {
+        openai_base_url: 'https://iranrouter.net/api/v1',
+        openai_model: 'deepseek-flash',
+        openai_vision_model: 'openai/gpt-4o',
+    },
+    deepseek: {
+        openai_base_url: 'https://api.deepseek.com',
+        openai_model: 'deepseek-chat',
+        openai_vision_model: 'deepseek-chat',
+    },
+} as const;
+
+type LlmEndpointPreset = keyof typeof LLM_ENDPOINT_PRESETS;
+
 function referralShareUrlTemplates(
     templates: Record<string, string> | null | undefined,
 ): Record<string, string> {
@@ -61,6 +81,17 @@ export function AdminSettingsPage() {
         setForm({
             ...settings,
             [group]: { ...settings[group], [key]: value },
+        });
+    };
+
+    const applyLlmPreset = (preset: LlmEndpointPreset) => {
+        if (!settings) return;
+        setForm({
+            ...settings,
+            ai: {
+                ...settings.ai,
+                ...LLM_ENDPOINT_PRESETS[preset],
+            },
         });
     };
 
@@ -298,6 +329,28 @@ export function AdminSettingsPage() {
 
         return (
             <div className="grid gap-4 sm:grid-cols-2">
+                {tab === 'ai' && (
+                    <div className="sm:col-span-2 space-y-2 rounded-md border border-border p-3">
+                        <AdminFieldLabel
+                            label={t('admin.settings.llmEndpointPreset')}
+                            tooltipKey="llm_endpoint_preset"
+                        />
+                        <p className="text-xs text-muted-foreground">{t('admin.settings.llmEndpointPresetHint')}</p>
+                        <div className="flex flex-wrap gap-2">
+                            {(Object.keys(LLM_ENDPOINT_PRESETS) as LlmEndpointPreset[]).map((preset) => (
+                                <Button
+                                    key={preset}
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => applyLlmPreset(preset)}
+                                >
+                                    {t(`admin.settings.llmPreset.${preset}`)}
+                                </Button>
+                            ))}
+                        </div>
+                    </div>
+                )}
                 {fields.map(({ key, label, type, group: fieldGroup }) => {
                     const valueGroupKey = fieldGroup ?? tab;
                     const valueGroup = settings[valueGroupKey] as Record<string, unknown>;
