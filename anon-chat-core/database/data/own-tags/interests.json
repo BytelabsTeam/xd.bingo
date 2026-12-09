@@ -1,0 +1,364 @@
+{
+  "rows": [
+    {
+      "name": "گیمر",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 10
+    },
+    {
+      "name": "انیمه‌باز",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 20
+    },
+    {
+      "name": "عاشق سینما",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 30
+    },
+    {
+      "name": "کتاب‌خوان",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 40
+    },
+    {
+      "name": "اهل موزیک زیرزمینی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 50
+    },
+    {
+      "name": "طرفدار فوتبال",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 60
+    },
+    {
+      "name": "عکاسی‌دوست",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 70
+    },
+    {
+      "name": "هنر دیجیتال",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 80
+    },
+    {
+      "name": "کی‌پاپ‌دوست",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 90
+    },
+    {
+      "name": "پادکست‌ساز",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 100
+    },
+    {
+      "name": "طرفدار بسکتبال",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 110
+    },
+    {
+      "name": "طرفدار والیبال",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 120
+    },
+    {
+      "name": "اهل شطرنج",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 130
+    },
+    {
+      "name": "اهل پازل و معما",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 140
+    },
+    {
+      "name": "طراح گرافیک آماتور",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 150
+    },
+    {
+      "name": "نوازنده",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 160
+    },
+    {
+      "name": "خواننده آماتور",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 170
+    },
+    {
+      "name": "اهل رقص",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 180
+    },
+    {
+      "name": "اهل تئاتر",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 190
+    },
+    {
+      "name": "اهل کمدی استندآپ",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 200
+    },
+    {
+      "name": "طرفدار مارول و دی‌سی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 210
+    },
+    {
+      "name": "طرفدار سریال کره‌ای",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 220
+    },
+    {
+      "name": "طرفدار سریال ترکی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 230
+    },
+    {
+      "name": "اهل بازی‌های رومیزی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 240
+    },
+    {
+      "name": "اهل بازی‌های کنسولی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 250
+    },
+    {
+      "name": "طرفدار پی‌سی‌گیمینگ",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 260
+    },
+    {
+      "name": "اهل موبایل‌گیمینگ",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 270
+    },
+    {
+      "name": "علاقه‌مند به هوش مصنوعی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 280
+    },
+    {
+      "name": "برنامه‌نویس آماتور",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 290
+    },
+    {
+      "name": "علاقه‌مند به علم و فناوری",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 300
+    },
+    {
+      "name": "اهل نجوم",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 310
+    },
+    {
+      "name": "اهل تاریخ",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 320
+    },
+    {
+      "name": "علاقه‌مند به روانشناسی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 330
+    },
+    {
+      "name": "اهل فلسفه",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 340
+    },
+    {
+      "name": "طرفدار مد و فشن",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 350
+    },
+    {
+      "name": "اهل خیاطی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 360
+    },
+    {
+      "name": "اهل آشپزی خلاقانه",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 370
+    },
+    {
+      "name": "اهل قهوه‌دم‌کردن حرفه‌ای",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 380
+    },
+    {
+      "name": "اهل چای‌دم‌کردن سنتی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 390
+    },
+    {
+      "name": "طرفدار موسیقی پاپ فارسی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 400
+    },
+    {
+      "name": "طرفدار رپ فارسی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 410
+    },
+    {
+      "name": "طرفدار موسیقی سنتی ایرانی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 420
+    },
+    {
+      "name": "طرفدار جاز",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 430
+    },
+    {
+      "name": "طرفدار راک",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 440
+    },
+    {
+      "name": "اهل کارائوکه",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 450
+    },
+    {
+      "name": "اهل خطاطی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 460
+    },
+    {
+      "name": "اهل نقاشی دیجیتال",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 470
+    },
+    {
+      "name": "اهل مجسمه‌سازی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 480
+    },
+    {
+      "name": "اهل باغبانی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 490
+    },
+    {
+      "name": "اهل ماهیگیری",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 500
+    },
+    {
+      "name": "اهل تیراندازی ورزشی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 510
+    },
+    {
+      "name": "اهل هنرهای رزمی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 520
+    },
+    {
+      "name": "اهل یوگا و پیلاتس",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 530
+    },
+    {
+      "name": "طرفدار فرمول یک",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 540
+    },
+    {
+      "name": "اهل موتورسواری",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 550
+    },
+    {
+      "name": "اهل دوچرخه‌سواری کوهستان",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 560
+    },
+    {
+      "name": "علاقه‌مند به مد خیابونی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 570
+    },
+    {
+      "name": "اهل کالکشن کارت",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 580
+    },
+    {
+      "name": "اهل زبان‌های خارجی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 590
+    },
+    {
+      "name": "اهل سفرهای عکاسی",
+      "category": "Interests",
+      "is_active": true,
+      "sort_order": 600
+    }
+  ]
+}

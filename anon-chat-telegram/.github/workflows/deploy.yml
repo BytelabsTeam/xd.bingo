@@ -1,0 +1,96 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || github.ref }}
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, redis, gd, intl, bcmath
+          coverage: none
+
+      - name: Install PHP dependencies
+        run: |
+          composer config --global --unset repos.packagist 2>/dev/null || true
+          composer config --unset repos.packagist 2>/dev/null || true
+          composer install --no-interaction --prefer-dist
+
+      - name: Run PHPUnit
+        run: php artisan test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare SSH key
+        uses: ./.github/actions/prepare-ssh
+        with:
+          ssh-private-key: ${{ secrets.PARSPACK_TELEGRAM_SERVER_PRIVATE_KEY }}
+
+      - name: Deploy to production server
+        uses: appleboy/ssh-action@v1.2.2
+        env:
+          APP_NAME: ${{ vars.APP_NAME }}
+          APP_URL: ${{ vars.APP_URL }}
+          APP_KEY: ${{ secrets.APP_KEY }}
+          APP_LOCALE: ${{ vars.APP_LOCALE }}
+          APP_FALLBACK_LOCALE: ${{ vars.APP_FALLBACK_LOCALE }}
+          APP_FAKER_LOCALE: ${{ vars.APP_FAKER_LOCALE }}
+          DB_DATABASE: ${{ vars.DB_DATABASE }}
+          DB_USERNAME: ${{ vars.DB_USERNAME }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_ROOT_PASSWORD: ${{ secrets.DB_ROOT_PASSWORD }}
+          REDIS_PASSWORD: ${{ secrets.REDIS_PASSWORD }}
+          MAIL_FROM_ADDRESS: ${{ vars.MAIL_FROM_ADDRESS }}
+          NAHSENAS_CORE_BASE_URL: ${{ vars.NAHSENAS_CORE_BASE_URL }}
+          NAHSENAS_CORE_ASSET_URL: ${{ vars.NAHSENAS_CORE_ASSET_URL }}
+          NAHSENAS_REALTIME_HOST: ${{ vars.NAHSENAS_REALTIME_HOST }}
+          NAHSENAS_REALTIME_PORT: ${{ vars.NAHSENAS_REALTIME_PORT }}
+          NAHSENAS_REALTIME_SCHEME: ${{ vars.NAHSENAS_REALTIME_SCHEME }}
+          NAHSENAS_REALTIME_AUTH_ENDPOINT: ${{ vars.NAHSENAS_REALTIME_AUTH_ENDPOINT }}
+          VITE_NAHSENAS_CORE_BASE_URL: ${{ vars.VITE_NAHSENAS_CORE_BASE_URL }}
+          VITE_NAHSENAS_REALTIME_HOST: ${{ vars.VITE_NAHSENAS_REALTIME_HOST }}
+          VITE_NAHSENAS_REALTIME_PORT: ${{ vars.VITE_NAHSENAS_REALTIME_PORT }}
+          VITE_NAHSENAS_REALTIME_SCHEME: ${{ vars.VITE_NAHSENAS_REALTIME_SCHEME }}
+          VITE_NAHSENAS_REALTIME_AUTH_ENDPOINT: ${{ vars.VITE_NAHSENAS_REALTIME_AUTH_ENDPOINT }}
+          NAHSENAS_TELEGRAM_INTEGRATION_SECRET: ${{ secrets.NAHSENAS_TELEGRAM_INTEGRATION_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_WEBHOOK_SECRET: ${{ secrets.TELEGRAM_WEBHOOK_SECRET }}
+          TRUSTED_PROXIES: ${{ vars.TRUSTED_PROXIES }}
+          WRITE_PRODUCTION_ENV: '1'
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH: ${{ secrets.PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH }}
+        with:
+          host: ${{ secrets.PARSPACK_TELEGRAM_SERVER_HOST }}
+          username: ${{ secrets.PARSPACK_TELEGRAM_SERVER_USER }}
+          key_path: ${{ env.DEPLOY_KEY }}
+          command_timeout: 30m
+          envs: APP_NAME,APP_URL,APP_KEY,APP_LOCALE,APP_FALLBACK_LOCALE,APP_FAKER_LOCALE,DB_DATABASE,DB_USERNAME,DB_PASSWORD,DB_ROOT_PASSWORD,REDIS_PASSWORD,MAIL_FROM_ADDRESS,NAHSENAS_CORE_BASE_URL,NAHSENAS_CORE_ASSET_URL,NAHSENAS_REALTIME_HOST,NAHSENAS_REALTIME_PORT,NAHSENAS_REALTIME_SCHEME,NAHSENAS_REALTIME_AUTH_ENDPOINT,VITE_NAHSENAS_CORE_BASE_URL,VITE_NAHSENAS_REALTIME_HOST,VITE_NAHSENAS_REALTIME_PORT,VITE_NAHSENAS_REALTIME_SCHEME,VITE_NAHSENAS_REALTIME_AUTH_ENDPOINT,NAHSENAS_TELEGRAM_INTEGRATION_SECRET,TELEGRAM_BOT_TOKEN,TELEGRAM_WEBHOOK_SECRET,TRUSTED_PROXIES,WRITE_PRODUCTION_ENV,RELEASE_TAG,PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH
+          script: |
+            cd "$PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH"
+            git fetch --tags origin
+            if [ -n "$RELEASE_TAG" ]; then
+              git checkout "$RELEASE_TAG"
+              git reset --hard "$RELEASE_TAG"
+            else
+              git checkout main
+              git reset --hard origin/main
+            fi
+            export WRITE_PRODUCTION_ENV=1
+            export RELEASE_TAG="$RELEASE_TAG"
+            scripts/deploy/write-env.sh
+            RELEASE_TAG="$RELEASE_TAG" scripts/deploy/production.sh

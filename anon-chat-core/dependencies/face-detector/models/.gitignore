@@ -1,0 +1,3 @@
+# Downloaded at Docker build time (see Dockerfile). Keep directory for local runs.
+*
+!.gitignore

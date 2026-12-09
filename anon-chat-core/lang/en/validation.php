@@ -1,0 +1,41 @@
+<?php
+
+return [
+    'iranian_mobile' => 'Please enter a valid Iranian mobile number.',
+    'invalid_verification_code' => 'The verification code is incorrect.',
+    'required' => 'The :attribute field is required.',
+    'string' => 'The :attribute must be a string.',
+    'integer' => 'The :attribute must be an integer.',
+    'boolean' => 'The :attribute must be true or false.',
+    'array' => 'The :attribute must be an array.',
+    'min' => [
+        'string' => 'The :attribute must be at least :min characters.',
+        'numeric' => 'The :attribute must be at least :min.',
+        'array' => 'The :attribute must have at least :min items.',
+    ],
+    'max' => [
+        'string' => 'The :attribute must not exceed :max characters.',
+        'numeric' => 'The :attribute must not exceed :max.',
+        'array' => 'The :attribute must not have more than :max items.',
+    ],
+    'exists' => 'The selected :attribute is invalid.',
+    'unique' => 'The :attribute has already been taken.',
+    'date' => 'The :attribute is not a valid date.',
+    'before' => 'The :attribute must be a date before :date.',
+    'after' => 'The :attribute must be a date after :date.',
+    'in' => 'The selected :attribute is invalid.',
+    'email' => 'The :attribute must be a valid email address.',
+    'image' => 'The :attribute must be an image.',
+    'file' => 'The :attribute must be a file.',
+    'mimes' => 'The :attribute must be a file of type: :values.',
+    'display_name_charset' => 'The display name may only contain Persian or English letters (no spaces, digits, or symbols).',
+    'attributes' => [
+        'phone' => 'phone number',
+        'code' => 'verification code',
+        'display_name' => 'display name',
+        'gender' => 'gender',
+        'birth_date' => 'birth date',
+        'message' => 'message',
+        'referral_code' => 'referral code',
+    ],
+];

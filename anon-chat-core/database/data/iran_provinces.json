@@ -1,0 +1,1996 @@
+[
+    {
+        "name": "آذربایجان شرقی",
+        "slug": "east-azerbaijan",
+        "cities": [
+            {
+                "name": "تبریز",
+                "slug": "tabriz"
+            },
+            {
+                "name": "مراغه",
+                "slug": "maragheh"
+            },
+            {
+                "name": "مرند",
+                "slug": "marand"
+            },
+            {
+                "name": "اهر",
+                "slug": "ahar"
+            },
+            {
+                "name": "میانه",
+                "slug": "mianeh"
+            },
+            {
+                "name": "بناب",
+                "slug": "bonab"
+            },
+            {
+                "name": "سهند",
+                "slug": "sahand"
+            },
+            {
+                "name": "سراب",
+                "slug": "sarab"
+            },
+            {
+                "name": "آذرشهر",
+                "slug": "azarshahr"
+            },
+            {
+                "name": "هادیشهر",
+                "slug": "hadishahr"
+            },
+            {
+                "name": "عجب شیر",
+                "slug": "ajabshir"
+            },
+            {
+                "name": "سردرود",
+                "slug": "sardrud"
+            },
+            {
+                "name": "ملکان",
+                "slug": "malekan"
+            },
+            {
+                "name": "شبستر",
+                "slug": "shabestar"
+            },
+            {
+                "name": "خسروشاه",
+                "slug": "khosrowshah"
+            },
+            {
+                "name": "بستان آباد",
+                "slug": "bostanabad"
+            },
+            {
+                "name": "هشترود",
+                "slug": "hashtrud"
+            },
+            {
+                "name": "اسکو",
+                "slug": "osku"
+            },
+            {
+                "name": "ایلخچی",
+                "slug": "ilkhchi"
+            },
+            {
+                "name": "باسمنج",
+                "slug": "basmenj"
+            },
+            {
+                "name": "خمارلو",
+                "slug": "khamarlu"
+            },
+            {
+                "name": "کلیبر",
+                "slug": "kaleybar"
+            },
+            {
+                "name": "قره آغاج",
+                "slug": "qarah-aghaj"
+            },
+            {
+                "name": "ورزقان",
+                "slug": "varzeqan"
+            },
+            {
+                "name": "هریس",
+                "slug": "heris"
+            },
+            {
+                "name": "جلفا",
+                "slug": "jolfa"
+            }
+        ]
+    },
+    {
+        "name": "آذربایجان غربی",
+        "slug": "west-azerbaijan",
+        "cities": [
+            {
+                "name": "ارومیه",
+                "slug": "urmia"
+            },
+            {
+                "name": "خوی",
+                "slug": "khoy"
+            },
+            {
+                "name": "بوکان",
+                "slug": "bukan"
+            },
+            {
+                "name": "مهاباد",
+                "slug": "mahabad"
+            },
+            {
+                "name": "میاندوآب",
+                "slug": "miandoab"
+            },
+            {
+                "name": "سلماس",
+                "slug": "salmas"
+            },
+            {
+                "name": "پیرانشهر",
+                "slug": "piranshahr"
+            },
+            {
+                "name": "نقده",
+                "slug": "naqadeh"
+            },
+            {
+                "name": "تکاب",
+                "slug": "takab"
+            },
+            {
+                "name": "ماکو",
+                "slug": "maku"
+            },
+            {
+                "name": "سردشت",
+                "slug": "sardasht"
+            },
+            {
+                "name": "شاهین دژ",
+                "slug": "shahin-dezh"
+            },
+            {
+                "name": "اشنویه",
+                "slug": "oshnavieh"
+            },
+            {
+                "name": "قره ضیاءالدین",
+                "slug": "qarah-zia-od-din"
+            },
+            {
+                "name": "شوط",
+                "slug": "showt"
+            },
+            {
+                "name": "ربط",
+                "slug": "rabat"
+            },
+            {
+                "name": "پلدشت",
+                "slug": "poldasht"
+            },
+            {
+                "name": "چهاربرج",
+                "slug": "chahar-borj"
+            }
+        ]
+    },
+    {
+        "name": "اردبیل",
+        "slug": "ardabil",
+        "cities": [
+            {
+                "name": "اردبیل",
+                "slug": "ardabil"
+            },
+            {
+                "name": "پارس آباد",
+                "slug": "parsabad"
+            },
+            {
+                "name": "مشگین شهر",
+                "slug": "meshgin-shahr"
+            },
+            {
+                "name": "خلخال",
+                "slug": "khalkhal"
+            },
+            {
+                "name": "گرمی",
+                "slug": "germi"
+            },
+            {
+                "name": "بیله سوار",
+                "slug": "bileh-savar"
+            },
+            {
+                "name": "نمین",
+                "slug": "namin"
+            },
+            {
+                "name": "سرعین",
+                "slug": "sareyn"
+            },
+            {
+                "name": "اصلاندوز",
+                "slug": "aslanduz"
+            },
+            {
+                "name": "گیوی",
+                "slug": "givi"
+            },
+            {
+                "name": "نیر",
+                "slug": "nir"
+            }
+        ]
+    },
+    {
+        "name": "اصفهان",
+        "slug": "isfahan",
+        "cities": [
+            {
+                "name": "اصفهان",
+                "slug": "isfahan"
+            },
+            {
+                "name": "کاشان",
+                "slug": "kashan"
+            },
+            {
+                "name": "خمینی شهر",
+                "slug": "khomeyni-shahr"
+            },
+            {
+                "name": "نجف آباد",
+                "slug": "najafabad"
+            },
+            {
+                "name": "شاهین شهر",
+                "slug": "shahin-shahr"
+            },
+            {
+                "name": "شهرضا",
+                "slug": "shahreza"
+            },
+            {
+                "name": "فولاد شهر",
+                "slug": "fuladshahr"
+            },
+            {
+                "name": "بهارستان",
+                "slug": "baharestan"
+            },
+            {
+                "name": "مبارکه",
+                "slug": "mobarakah"
+            },
+            {
+                "name": "آران و بیدگل",
+                "slug": "aran-va-bidgol"
+            },
+            {
+                "name": "گلپایگان",
+                "slug": "golpayegan"
+            },
+            {
+                "name": "زرین شهر",
+                "slug": "zarrinshahr"
+            },
+            {
+                "name": "درچه",
+                "slug": "darcheh"
+            },
+            {
+                "name": "دولت آباد",
+                "slug": "dowlatabad"
+            },
+            {
+                "name": "فلاورجان",
+                "slug": "falavarjan"
+            },
+            {
+                "name": "قهدریجان",
+                "slug": "qahdarijan"
+            },
+            {
+                "name": "خورزوق",
+                "slug": "khurzuq"
+            },
+            {
+                "name": "نائین",
+                "slug": "nain"
+            },
+            {
+                "name": "سمیرم",
+                "slug": "semirom"
+            },
+            {
+                "name": "کلیشاد و سودرجان",
+                "slug": "kelishad-va-sudarjan"
+            },
+            {
+                "name": "گل دشت",
+                "slug": "goldasht"
+            },
+            {
+                "name": "گز",
+                "slug": "gaz"
+            },
+            {
+                "name": "ابریشم",
+                "slug": "abrisham"
+            },
+            {
+                "name": "خوانسار",
+                "slug": "khansar"
+            },
+            {
+                "name": "تیران",
+                "slug": "tiran"
+            },
+            {
+                "name": "داران",
+                "slug": "daran"
+            },
+            {
+                "name": "فریدون شهر",
+                "slug": "fereydunshahr"
+            },
+            {
+                "name": "چادگان",
+                "slug": "chadegan"
+            },
+            {
+                "name": "اردستان",
+                "slug": "ardestan"
+            },
+            {
+                "name": "نطنز",
+                "slug": "natanz"
+            },
+            {
+                "name": "زیباشهر",
+                "slug": "zibashahr"
+            },
+            {
+                "name": "ورزنه",
+                "slug": "varzaneh"
+            }
+        ]
+    },
+    {
+        "name": "البرز",
+        "slug": "alborz",
+        "cities": [
+            {
+                "name": "کرج",
+                "slug": "karaj"
+            },
+            {
+                "name": "فردیس",
+                "slug": "fardis"
+            },
+            {
+                "name": "کمال شهر",
+                "slug": "kamalshahr"
+            },
+            {
+                "name": "نظرآباد",
+                "slug": "nazarabad"
+            },
+            {
+                "name": "محمد شهر",
+                "slug": "mohammadshahr"
+            },
+            {
+                "name": "ماهدشت",
+                "slug": "mahdasht"
+            },
+            {
+                "name": "مشکین دشت",
+                "slug": "meshkin-dasht"
+            },
+            {
+                "name": "هشتگرد",
+                "slug": "hashtgerd"
+            },
+            {
+                "name": "چهارباغ",
+                "slug": "chaharbagh"
+            },
+            {
+                "name": "اشتهارد",
+                "slug": "eshtehard"
+            },
+            {
+                "name": "گرمدره",
+                "slug": "garmdarreh"
+            },
+            {
+                "name": "گلسار",
+                "slug": "golsar"
+            },
+            {
+                "name": "کوهسار",
+                "slug": "kuhsar"
+            },
+            {
+                "name": "شهر جدید هشتگرد",
+                "slug": "new-hashtgerd"
+            }
+        ]
+    },
+    {
+        "name": "ایلام",
+        "slug": "ilam",
+        "cities": [
+            {
+                "name": "ایلام",
+                "slug": "ilam"
+            },
+            {
+                "name": "دهلران",
+                "slug": "dehloran"
+            },
+            {
+                "name": "ایوان",
+                "slug": "eyvan"
+            },
+            {
+                "name": "آبدانان",
+                "slug": "abdanan"
+            },
+            {
+                "name": "دره شهر",
+                "slug": "darreh-shahr"
+            },
+            {
+                "name": "مهران",
+                "slug": "mehran"
+            },
+            {
+                "name": "سرابله",
+                "slug": "sarabaleh"
+            },
+            {
+                "name": "سیروان",
+                "slug": "sirvan"
+            }
+        ]
+    },
+    {
+        "name": "بوشهر",
+        "slug": "bushehr",
+        "cities": [
+            {
+                "name": "بوشهر",
+                "slug": "bushehr"
+            },
+            {
+                "name": "برازجان",
+                "slug": "borazjan"
+            },
+            {
+                "name": "بندر گناوه",
+                "slug": "bandar-genaveh"
+            },
+            {
+                "name": "بندرکنگان",
+                "slug": "bandar-kangan"
+            },
+            {
+                "name": "خورموج",
+                "slug": "khormoj"
+            },
+            {
+                "name": "جم",
+                "slug": "jam"
+            },
+            {
+                "name": "بندر دیلم",
+                "slug": "bandar-deylam"
+            },
+            {
+                "name": "بندر دیر",
+                "slug": "bandar-deyr"
+            },
+            {
+                "name": "عالی شهر",
+                "slug": "alishahr"
+            },
+            {
+                "name": "آب پخش",
+                "slug": "ab-pakhsh"
+            },
+            {
+                "name": "نخل تقی",
+                "slug": "nakhl-taqi"
+            },
+            {
+                "name": "چغادک",
+                "slug": "choghadak"
+            },
+            {
+                "name": "اهرم",
+                "slug": "ahram"
+            },
+            {
+                "name": "بندر عسلویه",
+                "slug": "bandar-asaluyeh"
+            },
+            {
+                "name": "کاکی",
+                "slug": "kaki"
+            }
+        ]
+    },
+    {
+        "name": "تهران",
+        "slug": "tehran",
+        "cities": [
+            {
+                "name": "تهران",
+                "slug": "tehran"
+            },
+            {
+                "name": "اسلامشهر",
+                "slug": "eslamshahr"
+            },
+            {
+                "name": "شهریار",
+                "slug": "shahr-e-yar"
+            },
+            {
+                "name": "قدس",
+                "slug": "qods"
+            },
+            {
+                "name": "ملارد",
+                "slug": "malard"
+            },
+            {
+                "name": "گلستان",
+                "slug": "golestan"
+            },
+            {
+                "name": "پاکدشت",
+                "slug": "pakdasht"
+            },
+            {
+                "name": "قرچک",
+                "slug": "qarchak"
+            },
+            {
+                "name": "ورامین",
+                "slug": "varamin"
+            },
+            {
+                "name": "نسیم شهر",
+                "slug": "nasimshahr"
+            },
+            {
+                "name": "اندیشه",
+                "slug": "andisheh"
+            },
+            {
+                "name": "رباط کریم",
+                "slug": "robat-karim"
+            },
+            {
+                "name": "پرند",
+                "slug": "parand"
+            },
+            {
+                "name": "باغستان",
+                "slug": "baghestan"
+            },
+            {
+                "name": "بومهن",
+                "slug": "bumahen"
+            },
+            {
+                "name": "پردیس",
+                "slug": "pardis"
+            },
+            {
+                "name": "باقر شهر",
+                "slug": "baqershahr"
+            },
+            {
+                "name": "پیشوا",
+                "slug": "pishva"
+            },
+            {
+                "name": "صالحیه",
+                "slug": "salehieh"
+            },
+            {
+                "name": "صباشهر",
+                "slug": "sabashahr"
+            },
+            {
+                "name": "چهاردانگه",
+                "slug": "chahardangeh"
+            },
+            {
+                "name": "دماوند",
+                "slug": "damavand"
+            },
+            {
+                "name": "حسن آباد",
+                "slug": "hasanabad"
+            },
+            {
+                "name": "کهریزک",
+                "slug": "kahrizak"
+            },
+            {
+                "name": "فردوسیه",
+                "slug": "ferdowsieh"
+            },
+            {
+                "name": "وحیدیه",
+                "slug": "vahidieh"
+            },
+            {
+                "name": "صفادشت",
+                "slug": "safadasht"
+            },
+            {
+                "name": "نصیر شهر",
+                "slug": "nasirshahr"
+            },
+            {
+                "name": "رودهن",
+                "slug": "rudhen"
+            },
+            {
+                "name": "شاهد شهر",
+                "slug": "shahedshahr"
+            },
+            {
+                "name": "ری",
+                "slug": "rey"
+            },
+            {
+                "name": "فیروزکوه",
+                "slug": "firuzkuh"
+            },
+            {
+                "name": "آبسرد",
+                "slug": "absard"
+            },
+            {
+                "name": "لواسان",
+                "slug": "lavasan"
+            }
+        ]
+    },
+    {
+        "name": "چهارمحال و بختیاری",
+        "slug": "chaharmahal-bakhtiari",
+        "cities": [
+            {
+                "name": "شهرکرد",
+                "slug": "shahrekord"
+            },
+            {
+                "name": "بروجن",
+                "slug": "borujen"
+            },
+            {
+                "name": "لردگان",
+                "slug": "lordegan"
+            },
+            {
+                "name": "فرخ شهر",
+                "slug": "farrokh-shahr"
+            },
+            {
+                "name": "فارسان",
+                "slug": "farsan"
+            },
+            {
+                "name": "هفشنجان",
+                "slug": "hafshejan"
+            },
+            {
+                "name": "سامان",
+                "slug": "saman"
+            },
+            {
+                "name": "فراد بنه",
+                "slug": "farad-beneh"
+            },
+            {
+                "name": "بن",
+                "slug": "ben"
+            },
+            {
+                "name": "مالخلیفه",
+                "slug": "malkhalifeh"
+            }
+        ]
+    },
+    {
+        "name": "خراسان جنوبی",
+        "slug": "south-khorasan",
+        "cities": [
+            {
+                "name": "بیرجند",
+                "slug": "birjand"
+            },
+            {
+                "name": "قائن",
+                "slug": "qaen"
+            },
+            {
+                "name": "طبس",
+                "slug": "tabas"
+            },
+            {
+                "name": "فردوس",
+                "slug": "ferdows"
+            },
+            {
+                "name": "نهبندان",
+                "slug": "nehbandan"
+            },
+            {
+                "name": "بشرویه",
+                "slug": "boshruyeh"
+            },
+            {
+                "name": "سرایان",
+                "slug": "sarayan"
+            },
+            {
+                "name": "سربیشه",
+                "slug": "sarbisheh"
+            }
+        ]
+    },
+    {
+        "name": "خراسان رضوی",
+        "slug": "razavi-khorasan",
+        "cities": [
+            {
+                "name": "مشهد",
+                "slug": "mashhad"
+            },
+            {
+                "name": "نیشابور",
+                "slug": "neyshabur"
+            },
+            {
+                "name": "سبزوار",
+                "slug": "sabzevar"
+            },
+            {
+                "name": "تربت حیدریه",
+                "slug": "torbat-e-heydarieh"
+            },
+            {
+                "name": "کاشمر",
+                "slug": "kashmar"
+            },
+            {
+                "name": "قوچان",
+                "slug": "quchan"
+            },
+            {
+                "name": "تربت جام",
+                "slug": "torbat-e-jam"
+            },
+            {
+                "name": "تایباد",
+                "slug": "taybad"
+            },
+            {
+                "name": "چناران",
+                "slug": "chenaran"
+            },
+            {
+                "name": "سرخس",
+                "slug": "sarakhs"
+            },
+            {
+                "name": "گناباد",
+                "slug": "gonabad"
+            },
+            {
+                "name": "فریمان",
+                "slug": "fariman"
+            },
+            {
+                "name": "گلبهار",
+                "slug": "golbahar"
+            },
+            {
+                "name": "درگز",
+                "slug": "dargaz"
+            },
+            {
+                "name": "خواف",
+                "slug": "khwaf"
+            },
+            {
+                "name": "برداسکن",
+                "slug": "bardaskan"
+            },
+            {
+                "name": "طرقبه",
+                "slug": "torqabeh"
+            },
+            {
+                "name": "بجستان",
+                "slug": "bajestan"
+            },
+            {
+                "name": "کلات نادر",
+                "slug": "kalat-e-naderi"
+            }
+        ]
+    },
+    {
+        "name": "خراسان شمالی",
+        "slug": "north-khorasan",
+        "cities": [
+            {
+                "name": "بجنورد",
+                "slug": "bojnurd"
+            },
+            {
+                "name": "شیروان",
+                "slug": "shirvan"
+            },
+            {
+                "name": "اسفراین",
+                "slug": "esfarayen"
+            },
+            {
+                "name": "آشخانه",
+                "slug": "ashkhaneh"
+            },
+            {
+                "name": "گرمه",
+                "slug": "garmeh"
+            },
+            {
+                "name": "جاجرم",
+                "slug": "jajarm"
+            },
+            {
+                "name": "فاروج",
+                "slug": "faruj"
+            }
+        ]
+    },
+    {
+        "name": "خوزستان",
+        "slug": "khuzestan",
+        "cities": [
+            {
+                "name": "اهواز",
+                "slug": "ahvaz"
+            },
+            {
+                "name": "دزفول",
+                "slug": "dezful"
+            },
+            {
+                "name": "آبادان",
+                "slug": "abadan"
+            },
+            {
+                "name": "اندیمشک",
+                "slug": "andimeshk"
+            },
+            {
+                "name": "خرمشهر",
+                "slug": "khorramshahr"
+            },
+            {
+                "name": "بهبهان",
+                "slug": "behbahan"
+            },
+            {
+                "name": "ایذه",
+                "slug": "izeh"
+            },
+            {
+                "name": "شوشتر",
+                "slug": "shushtar"
+            },
+            {
+                "name": "مسجد سلیمان",
+                "slug": "masjed-soleyman"
+            },
+            {
+                "name": "بندر امام خمینی",
+                "slug": "bandar-e-emam-khomeyni"
+            },
+            {
+                "name": "شوش",
+                "slug": "shush"
+            },
+            {
+                "name": "رامهرمز",
+                "slug": "ramhormoz"
+            },
+            {
+                "name": "امیدیه",
+                "slug": "omidiyeh"
+            },
+            {
+                "name": "کوت عبدالله",
+                "slug": "kut-e-abdollah"
+            },
+            {
+                "name": "سوسنگرد",
+                "slug": "susangerd"
+            },
+            {
+                "name": "شادگان",
+                "slug": "shadegan"
+            },
+            {
+                "name": "شیبان",
+                "slug": "shayban"
+            },
+            {
+                "name": "چمران",
+                "slug": "chamran"
+            },
+            {
+                "name": "هندیجان",
+                "slug": "hendijan"
+            },
+            {
+                "name": "باغ ملک",
+                "slug": "bagh-e-malek"
+            },
+            {
+                "name": "رامشیر",
+                "slug": "ramshir"
+            },
+            {
+                "name": "گتوند",
+                "slug": "gotvand"
+            },
+            {
+                "name": "حمیدیه",
+                "slug": "hamidiyeh"
+            },
+            {
+                "name": "ماهشهر",
+                "slug": "mahshahr"
+            },
+            {
+                "name": "لالی",
+                "slug": "lali"
+            },
+            {
+                "name": "هویزه",
+                "slug": "hoveyzeh"
+            },
+            {
+                "name": "هفتکل",
+                "slug": "haftkel"
+            },
+            {
+                "name": "ویس",
+                "slug": "veys"
+            }
+        ]
+    },
+    {
+        "name": "زنجان",
+        "slug": "zanjan",
+        "cities": [
+            {
+                "name": "زنجان",
+                "slug": "zanjan"
+            },
+            {
+                "name": "ابهر",
+                "slug": "abhar"
+            },
+            {
+                "name": "خرمدره",
+                "slug": "khorramdarreh"
+            },
+            {
+                "name": "قیدار",
+                "slug": "qeydar"
+            },
+            {
+                "name": "سلطانیه",
+                "slug": "soltaniyeh"
+            },
+            {
+                "name": "طارم",
+                "slug": "tarom"
+            }
+        ]
+    },
+    {
+        "name": "سمنان",
+        "slug": "semnan",
+        "cities": [
+            {
+                "name": "سمنان",
+                "slug": "semnan"
+            },
+            {
+                "name": "شاهرود",
+                "slug": "shahroud"
+            },
+            {
+                "name": "دامغان",
+                "slug": "damghan"
+            },
+            {
+                "name": "گرمسار",
+                "slug": "garmsar"
+            },
+            {
+                "name": "مهدی شهر",
+                "slug": "mahdi-shahr"
+            },
+            {
+                "name": "سرخه",
+                "slug": "sorkheh"
+            },
+            {
+                "name": "بسطام",
+                "slug": "bastam"
+            }
+        ]
+    },
+    {
+        "name": "سیستان و بلوچستان",
+        "slug": "sistan-baluchestan",
+        "cities": [
+            {
+                "name": "زاهدان",
+                "slug": "zahedan"
+            },
+            {
+                "name": "زابل",
+                "slug": "zabol"
+            },
+            {
+                "name": "ایرانشهر",
+                "slug": "iranshahr"
+            },
+            {
+                "name": "چابهار",
+                "slug": "chabahar"
+            },
+            {
+                "name": "سراوان",
+                "slug": "saravan"
+            },
+            {
+                "name": "خاش",
+                "slug": "khash"
+            },
+            {
+                "name": "کنارک",
+                "slug": "konarak"
+            },
+            {
+                "name": "فنوج",
+                "slug": "fanuj"
+            },
+            {
+                "name": "سرباز",
+                "slug": "sarbaz"
+            },
+            {
+                "name": "نیکشهر",
+                "slug": "nikshahr"
+            },
+            {
+                "name": "سوران",
+                "slug": "suran"
+            }
+        ]
+    },
+    {
+        "name": "فارس",
+        "slug": "fars",
+        "cities": [
+            {
+                "name": "شیراز",
+                "slug": "shiraz"
+            },
+            {
+                "name": "مرودشت",
+                "slug": "marvdasht"
+            },
+            {
+                "name": "جهرم",
+                "slug": "jahrom"
+            },
+            {
+                "name": "فسا",
+                "slug": "fasa"
+            },
+            {
+                "name": "کازرون",
+                "slug": "kazerun"
+            },
+            {
+                "name": "صدرا",
+                "slug": "sadra"
+            },
+            {
+                "name": "داراب",
+                "slug": "darab"
+            },
+            {
+                "name": "فیروزآباد",
+                "slug": "firuzabad"
+            },
+            {
+                "name": "لار",
+                "slug": "lar"
+            },
+            {
+                "name": "آباده",
+                "slug": "abadeh"
+            },
+            {
+                "name": "نورآباد (فارس)",
+                "slug": "nurabad-fars"
+            },
+            {
+                "name": "نی ریز",
+                "slug": "neyriz"
+            },
+            {
+                "name": "اقلید",
+                "slug": "eqlid"
+            },
+            {
+                "name": "استهبان",
+                "slug": "estahban"
+            },
+            {
+                "name": "گراش",
+                "slug": "gerash"
+            },
+            {
+                "name": "زرقان",
+                "slug": "zarqan"
+            },
+            {
+                "name": "کوار",
+                "slug": "kavar"
+            },
+            {
+                "name": "لامرد",
+                "slug": "lamerd"
+            },
+            {
+                "name": "صفاشهر",
+                "slug": "safashahr"
+            },
+            {
+                "name": "قائمیه",
+                "slug": "qaemiyeh"
+            },
+            {
+                "name": "حاجی آباد (فارس)",
+                "slug": "hajiabad-fars"
+            },
+            {
+                "name": "فراشبند",
+                "slug": "farashband"
+            },
+            {
+                "name": "قیر",
+                "slug": "qir"
+            },
+            {
+                "name": "اوز",
+                "slug": "evaz"
+            },
+            {
+                "name": "خنج",
+                "slug": "khonj"
+            },
+            {
+                "name": "خرامه",
+                "slug": "kharameh"
+            },
+            {
+                "name": "سروستان",
+                "slug": "sarvestan"
+            },
+            {
+                "name": "ارسنجان",
+                "slug": "arsanjan"
+            },
+            {
+                "name": "سعادت شهر",
+                "slug": "saadat-shahr"
+            },
+            {
+                "name": "نورآباد",
+                "slug": "nurabad"
+            }
+        ]
+    },
+    {
+        "name": "قزوین",
+        "slug": "qazvin",
+        "cities": [
+            {
+                "name": "قزوین",
+                "slug": "qazvin"
+            },
+            {
+                "name": "الوند",
+                "slug": "alvand"
+            },
+            {
+                "name": "محمدیه",
+                "slug": "mohammadiyeh"
+            },
+            {
+                "name": "تاکستان",
+                "slug": "takestan"
+            },
+            {
+                "name": "آبیک",
+                "slug": "abyek"
+            },
+            {
+                "name": "اقبالیه",
+                "slug": "eqbaliyeh"
+            },
+            {
+                "name": "محمودآبادنمونه",
+                "slug": "mahmudabad-nemuneh"
+            },
+            {
+                "name": "بوئین زهرا",
+                "slug": "buein-zahra"
+            },
+            {
+                "name": "شریفیه",
+                "slug": "sharifiyeh"
+            },
+            {
+                "name": "بیدستان",
+                "slug": "bidestan"
+            }
+        ]
+    },
+    {
+        "name": "قم",
+        "slug": "qom",
+        "cities": [
+            {
+                "name": "قم",
+                "slug": "qom"
+            }
+        ]
+    },
+    {
+        "name": "کردستان",
+        "slug": "kurdistan",
+        "cities": [
+            {
+                "name": "سنندج",
+                "slug": "sanandaj"
+            },
+            {
+                "name": "سقز",
+                "slug": "saqqez"
+            },
+            {
+                "name": "مریوان",
+                "slug": "marivan"
+            },
+            {
+                "name": "بانه",
+                "slug": "baneh"
+            },
+            {
+                "name": "قروه",
+                "slug": "qorveh"
+            },
+            {
+                "name": "کامیاران",
+                "slug": "kamyaran"
+            },
+            {
+                "name": "بیجار",
+                "slug": "bijar"
+            },
+            {
+                "name": "دیواندره",
+                "slug": "divandarreh"
+            },
+            {
+                "name": "دهگلان",
+                "slug": "dehgolan"
+            }
+        ]
+    },
+    {
+        "name": "کرمان",
+        "slug": "kerman",
+        "cities": [
+            {
+                "name": "کرمان",
+                "slug": "kerman"
+            },
+            {
+                "name": "سیرجان",
+                "slug": "sirjan"
+            },
+            {
+                "name": "رفسنجان",
+                "slug": "rafsanjan"
+            },
+            {
+                "name": "جیرفت",
+                "slug": "jiroft"
+            },
+            {
+                "name": "بم",
+                "slug": "bam"
+            },
+            {
+                "name": "زرند",
+                "slug": "zarand"
+            },
+            {
+                "name": "کهنوج",
+                "slug": "kahnuj"
+            },
+            {
+                "name": "شهربابک",
+                "slug": "shahr-e-babak"
+            },
+            {
+                "name": "بافت",
+                "slug": "baft"
+            },
+            {
+                "name": "بردسیر",
+                "slug": "bardsir"
+            },
+            {
+                "name": "بروات",
+                "slug": "beravat"
+            },
+            {
+                "name": "راور",
+                "slug": "ravar"
+            },
+            {
+                "name": "محمدآباد",
+                "slug": "mohammadabad"
+            },
+            {
+                "name": "نجف شهر",
+                "slug": "najafshahr"
+            },
+            {
+                "name": "ماهان",
+                "slug": "mahan"
+            },
+            {
+                "name": "منوجان",
+                "slug": "manujan"
+            },
+            {
+                "name": "عنبر آباد",
+                "slug": "anbarabad"
+            },
+            {
+                "name": "انار",
+                "slug": "anar"
+            },
+            {
+                "name": "رودبار",
+                "slug": "rudbar"
+            },
+            {
+                "name": "رودبار (جنوب)",
+                "slug": "rudbar-south"
+            },
+            {
+                "name": "نرماشیر",
+                "slug": "narmashir"
+            },
+            {
+                "name": "سرچشمه",
+                "slug": "sarchashmeh"
+            }
+        ]
+    },
+    {
+        "name": "کرمانشاه",
+        "slug": "kermanshah",
+        "cities": [
+            {
+                "name": "کرمانشاه",
+                "slug": "kermanshah"
+            },
+            {
+                "name": "اسلام آباد غرب",
+                "slug": "eslamabad-e-gharb"
+            },
+            {
+                "name": "جوانرود",
+                "slug": "javanrud"
+            },
+            {
+                "name": "کنگاور",
+                "slug": "kangavar"
+            },
+            {
+                "name": "سرپل ذهاب",
+                "slug": "sarpol-e-zahab"
+            },
+            {
+                "name": "سنقر",
+                "slug": "sonqor"
+            },
+            {
+                "name": "هرسین",
+                "slug": "harsin"
+            },
+            {
+                "name": "صحنه",
+                "slug": "sahneh"
+            },
+            {
+                "name": "پاوه",
+                "slug": "paveh"
+            },
+            {
+                "name": "روانسر",
+                "slug": "ravansar"
+            },
+            {
+                "name": "گیلانغرب",
+                "slug": "gilan-e-gharb"
+            },
+            {
+                "name": "قصر شیرین",
+                "slug": "qasr-e-shirin"
+            },
+            {
+                "name": "تازه آباد",
+                "slug": "tazehabad"
+            },
+            {
+                "name": "کرند غرب",
+                "slug": "kerend-e-gharb"
+            }
+        ]
+    },
+    {
+        "name": "کهگیلویه و بویراحمد",
+        "slug": "kohgiluyeh-boyer-ahmad",
+        "cities": [
+            {
+                "name": "یاسوج",
+                "slug": "yasuj"
+            },
+            {
+                "name": "دوگنبدان",
+                "slug": "dogonbadan"
+            },
+            {
+                "name": "دهدشت",
+                "slug": "dehdasht"
+            },
+            {
+                "name": "لیکک",
+                "slug": "likak"
+            },
+            {
+                "name": "گچساران",
+                "slug": "gachsaran"
+            },
+            {
+                "name": "دنا",
+                "slug": "dena"
+            }
+        ]
+    },
+    {
+        "name": "گلستان",
+        "slug": "golestan",
+        "cities": [
+            {
+                "name": "گرگان",
+                "slug": "gorgan"
+            },
+            {
+                "name": "گنبد کاووس",
+                "slug": "gonbad-e-kavus"
+            },
+            {
+                "name": "بندرترکمن",
+                "slug": "bandar-turkmen"
+            },
+            {
+                "name": "علی آباد کتول",
+                "slug": "aliabad-katul"
+            },
+            {
+                "name": "آزاد شهر",
+                "slug": "azadshahr"
+            },
+            {
+                "name": "کردکوی",
+                "slug": "kordkuy"
+            },
+            {
+                "name": "کلاله",
+                "slug": "kalaleh"
+            },
+            {
+                "name": "آق قلا",
+                "slug": "aq-qala"
+            },
+            {
+                "name": "مینودشت",
+                "slug": "minudasht"
+            },
+            {
+                "name": "گالیکش",
+                "slug": "galikash"
+            },
+            {
+                "name": "بندرگز",
+                "slug": "bandar-gaz"
+            },
+            {
+                "name": "فاضل آباد",
+                "slug": "fazelabad"
+            },
+            {
+                "name": "گمیشان",
+                "slug": "gomishan"
+            },
+            {
+                "name": "رامیان",
+                "slug": "ramian"
+            },
+            {
+                "name": "مراوه تپه",
+                "slug": "maraveh-tappeh"
+            },
+            {
+                "name": "سیمین شهر",
+                "slug": "siminshahr"
+            }
+        ]
+    },
+    {
+        "name": "گیلان",
+        "slug": "gilan",
+        "cities": [
+            {
+                "name": "رشت",
+                "slug": "rasht"
+            },
+            {
+                "name": "بندر انزلی",
+                "slug": "bandar-e-anzali"
+            },
+            {
+                "name": "لاهیجان",
+                "slug": "lahijan"
+            },
+            {
+                "name": "لنگرود",
+                "slug": "langarud"
+            },
+            {
+                "name": "هشتپر",
+                "slug": "hashtpar"
+            },
+            {
+                "name": "آستارا",
+                "slug": "astara"
+            },
+            {
+                "name": "صومعه سرا",
+                "slug": "someh-sara"
+            },
+            {
+                "name": "آستانه اشرفیه",
+                "slug": "astaneh-ye-ashrafiyeh"
+            },
+            {
+                "name": "رودسر",
+                "slug": "rudsar"
+            },
+            {
+                "name": "فومن",
+                "slug": "fuman"
+            },
+            {
+                "name": "خمام",
+                "slug": "khomam"
+            },
+            {
+                "name": "ماسال",
+                "slug": "masal"
+            },
+            {
+                "name": "رضوانشهر",
+                "slug": "rezvanshahr"
+            },
+            {
+                "name": "سیاهکل",
+                "slug": "siahkal"
+            },
+            {
+                "name": "املش",
+                "slug": "amlash"
+            }
+        ]
+    },
+    {
+        "name": "لرستان",
+        "slug": "lorestan",
+        "cities": [
+            {
+                "name": "خرم‌آباد",
+                "slug": "khorramabad"
+            },
+            {
+                "name": "بروجرد",
+                "slug": "borujerd"
+            },
+            {
+                "name": "دورود",
+                "slug": "dorud"
+            },
+            {
+                "name": "الیگودرز",
+                "slug": "aligudarz"
+            },
+            {
+                "name": "کوهدشت",
+                "slug": "kuhdasht"
+            },
+            {
+                "name": "نورآباد",
+                "slug": "nurabad"
+            },
+            {
+                "name": "ازنا",
+                "slug": "azna"
+            },
+            {
+                "name": "الشتر",
+                "slug": "alshtar"
+            },
+            {
+                "name": "پلدختر",
+                "slug": "poldokhtar"
+            }
+        ]
+    },
+    {
+        "name": "مازندران",
+        "slug": "mazandaran",
+        "cities": [
+            {
+                "name": "ساری",
+                "slug": "sari"
+            },
+            {
+                "name": "بابل",
+                "slug": "babol"
+            },
+            {
+                "name": "آمل",
+                "slug": "amol"
+            },
+            {
+                "name": "قائم شهر",
+                "slug": "qaemshahr"
+            },
+            {
+                "name": "بهشهر",
+                "slug": "behshahr"
+            },
+            {
+                "name": "چالوس",
+                "slug": "chalus"
+            },
+            {
+                "name": "نکا",
+                "slug": "neka"
+            },
+            {
+                "name": "بابلسر",
+                "slug": "babolsar"
+            },
+            {
+                "name": "تنکابن",
+                "slug": "tonekabon"
+            },
+            {
+                "name": "نوشهر",
+                "slug": "noshahr"
+            },
+            {
+                "name": "فریدونکنار",
+                "slug": "fereydunkenar"
+            },
+            {
+                "name": "رامسر",
+                "slug": "ramsar"
+            },
+            {
+                "name": "جویبار",
+                "slug": "juybar"
+            },
+            {
+                "name": "محمود آباد",
+                "slug": "mahmudabad"
+            },
+            {
+                "name": "امیرکلا",
+                "slug": "amirkala"
+            },
+            {
+                "name": "نور",
+                "slug": "nur"
+            },
+            {
+                "name": "گلوگاه",
+                "slug": "galugah"
+            },
+            {
+                "name": "کتالم و سادات شهر",
+                "slug": "katalem-va-sadatshahr"
+            },
+            {
+                "name": "عباس آباد",
+                "slug": "abbasabad"
+            },
+            {
+                "name": "سیمرغ",
+                "slug": "simorgh"
+            },
+            {
+                "name": "سلمان شهر (متل قو)",
+                "slug": "salman-shahr-metel-ghoo"
+            }
+        ]
+    },
+    {
+        "name": "مرکزی",
+        "slug": "markazi",
+        "cities": [
+            {
+                "name": "اراک",
+                "slug": "arak"
+            },
+            {
+                "name": "ساوه",
+                "slug": "saveh"
+            },
+            {
+                "name": "خمین",
+                "slug": "khomeyn"
+            },
+            {
+                "name": "محلات",
+                "slug": "mahallat"
+            },
+            {
+                "name": "دلیجان",
+                "slug": "delijan"
+            },
+            {
+                "name": "مأمونیه",
+                "slug": "mamuniyeh"
+            },
+            {
+                "name": "شازند",
+                "slug": "shazand"
+            },
+            {
+                "name": "مهاجران",
+                "slug": "mohajeran"
+            },
+            {
+                "name": "تفرش",
+                "slug": "tafresh"
+            },
+            {
+                "name": "کمیجان",
+                "slug": "komijan"
+            },
+            {
+                "name": "آشتیان",
+                "slug": "ashtian"
+            },
+            {
+                "name": "زرندیه",
+                "slug": "zarandiyeh"
+            }
+        ]
+    },
+    {
+        "name": "هرمزگان",
+        "slug": "hormozgan",
+        "cities": [
+            {
+                "name": "بندرعباس",
+                "slug": "bandar-abbas"
+            },
+            {
+                "name": "میناب",
+                "slug": "minab"
+            },
+            {
+                "name": "قشم",
+                "slug": "qeshm"
+            },
+            {
+                "name": "کیش",
+                "slug": "kish"
+            },
+            {
+                "name": "دهبارز",
+                "slug": "dehbarez"
+            },
+            {
+                "name": "بندر لنگه",
+                "slug": "bandar-lengeh"
+            },
+            {
+                "name": "حاجی آباد (هرمزگان)",
+                "slug": "hajiabad-hormozgan"
+            },
+            {
+                "name": "بستک",
+                "slug": "bastak"
+            },
+            {
+                "name": "بندر جاسک",
+                "slug": "bandar-jask"
+            },
+            {
+                "name": "پارسیان",
+                "slug": "parsian"
+            },
+            {
+                "name": "بندر خمیر",
+                "slug": "bandar-khamir"
+            },
+            {
+                "name": "بندر کنگ",
+                "slug": "bandar-kong"
+            }
+        ]
+    },
+    {
+        "name": "همدان",
+        "slug": "hamadan",
+        "cities": [
+            {
+                "name": "همدان",
+                "slug": "hamadan"
+            },
+            {
+                "name": "ملایر",
+                "slug": "malayer"
+            },
+            {
+                "name": "نهاوند",
+                "slug": "nahavand"
+            },
+            {
+                "name": "اسدآباد",
+                "slug": "asadabad"
+            },
+            {
+                "name": "تویسرکان",
+                "slug": "tuyserkan"
+            },
+            {
+                "name": "بهار",
+                "slug": "bahar"
+            },
+            {
+                "name": "کبودرآهنگ",
+                "slug": "kabudrahang"
+            },
+            {
+                "name": "رزن",
+                "slug": "razan"
+            },
+            {
+                "name": "فامنین",
+                "slug": "famenin"
+            }
+        ]
+    },
+    {
+        "name": "یزد",
+        "slug": "yazd",
+        "cities": [
+            {
+                "name": "یزد",
+                "slug": "yazd"
+            },
+            {
+                "name": "میبد",
+                "slug": "meybod"
+            },
+            {
+                "name": "اردکان (یزد)",
+                "slug": "ardakan-yazd"
+            },
+            {
+                "name": "حمیدیا",
+                "slug": "hamidia"
+            },
+            {
+                "name": "بافق",
+                "slug": "bafq"
+            },
+            {
+                "name": "مهریز",
+                "slug": "mehriz"
+            },
+            {
+                "name": "ابرکوه",
+                "slug": "abarkuh"
+            },
+            {
+                "name": "اشکذر",
+                "slug": "ashkezar"
+            },
+            {
+                "name": "تفت",
+                "slug": "taft"
+            },
+            {
+                "name": "شاهدیه",
+                "slug": "shahdieh"
+            },
+            {
+                "name": "هرات",
+                "slug": "herat"
+            },
+            {
+                "name": "فهرج",
+                "slug": "fahruj"
+            }
+        ]
+    }
+]

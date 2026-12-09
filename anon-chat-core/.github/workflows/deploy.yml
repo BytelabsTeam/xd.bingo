@@ -1,0 +1,111 @@
+name: Deploy
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, redis, gd, exif, intl, bcmath
+          coverage: none
+
+      - name: Install PHP dependencies
+        run: |
+          composer config --global --unset repos.packagist 2>/dev/null || true
+          composer config --unset repos.packagist 2>/dev/null || true
+          composer install --no-interaction --prefer-dist
+
+      - name: Run PHPUnit
+        run: php artisan test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Prepare SSH key
+        uses: ./.github/actions/prepare-ssh
+        with:
+          ssh-private-key: ${{ secrets.PARSPACK_CORE_SERVER_PRIVATE_KEY }}
+
+      - name: Sync release to production server
+        env:
+          DEPLOY_PATH: ${{ secrets.PARSPACK_CORE_SERVER_DEPLOY_PATH }}
+          DEPLOY_HOST: ${{ secrets.PARSPACK_CORE_SERVER_HOST }}
+          DEPLOY_USER: ${{ secrets.PARSPACK_CORE_SERVER_USER }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          ssh -i "$DEPLOY_KEY" -o StrictHostKeyChecking=accept-new \
+            "$DEPLOY_USER@$DEPLOY_HOST" "mkdir -p '$DEPLOY_PATH'"
+          rsync -avz --delete \
+            --exclude '.git' \
+            --exclude 'node_modules' \
+            --exclude 'vendor' \
+            --exclude '.env' \
+            -e "ssh -i $DEPLOY_KEY -o StrictHostKeyChecking=accept-new" \
+            ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"
+
+      - name: Deploy to production server
+        uses: appleboy/ssh-action@v1.2.2
+        env:
+          APP_NAME: ${{ vars.APP_NAME }}
+          APP_URL: ${{ vars.APP_URL }}
+          APP_KEY: ${{ secrets.APP_KEY }}
+          APP_LOCALE: ${{ vars.APP_LOCALE }}
+          APP_FALLBACK_LOCALE: ${{ vars.APP_FALLBACK_LOCALE }}
+          APP_FAKER_LOCALE: ${{ vars.APP_FAKER_LOCALE }}
+          DB_DATABASE: ${{ vars.DB_DATABASE }}
+          DB_USERNAME: ${{ vars.DB_USERNAME }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_ROOT_PASSWORD: ${{ secrets.DB_ROOT_PASSWORD }}
+          REDIS_PASSWORD: ${{ secrets.REDIS_PASSWORD }}
+          MAIL_FROM_ADDRESS: ${{ vars.MAIL_FROM_ADDRESS }}
+          NAHSENAS_BALE_INTEGRATION_SECRET: ${{ secrets.NAHSENAS_BALE_INTEGRATION_SECRET }}
+          NAHSENAS_BALE_WEBHOOK_URL: ${{ vars.NAHSENAS_BALE_WEBHOOK_URL }}
+          NAHSENAS_TELEGRAM_INTEGRATION_SECRET: ${{ secrets.NAHSENAS_TELEGRAM_INTEGRATION_SECRET }}
+          NAHSENAS_TELEGRAM_WEBHOOK_URL: ${{ vars.NAHSENAS_TELEGRAM_WEBHOOK_URL }}
+          GRAFANA_ADMIN_USER: ${{ vars.GRAFANA_ADMIN_USER }}
+          GRAFANA_ADMIN_PASSWORD: ${{ secrets.GRAFANA_ADMIN_PASSWORD }}
+          OTP_MOCK: ${{ vars.OTP_MOCK }}
+          TRUSTED_PROXIES: ${{ vars.TRUSTED_PROXIES }}
+          REVERB_APP_ID: ${{ vars.REVERB_APP_ID }}
+          REVERB_APP_KEY: ${{ secrets.REVERB_APP_KEY }}
+          REVERB_APP_SECRET: ${{ secrets.REVERB_APP_SECRET }}
+          REVERB_CLIENT_HOST: ${{ vars.REVERB_CLIENT_HOST }}
+          REVERB_CLIENT_PORT: ${{ vars.REVERB_CLIENT_PORT }}
+          REVERB_CLIENT_SCHEME: ${{ vars.REVERB_CLIENT_SCHEME }}
+          VITE_REVERB_HOST: ${{ vars.VITE_REVERB_HOST }}
+          VITE_REVERB_PORT: ${{ vars.VITE_REVERB_PORT }}
+          VITE_REVERB_SCHEME: ${{ vars.VITE_REVERB_SCHEME }}
+          WRITE_PRODUCTION_ENV: '1'
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          GIT_SHA: ${{ github.sha }}
+          PARSPACK_CORE_SERVER_DEPLOY_PATH: ${{ secrets.PARSPACK_CORE_SERVER_DEPLOY_PATH }}
+        with:
+          host: ${{ secrets.PARSPACK_CORE_SERVER_HOST }}
+          username: ${{ secrets.PARSPACK_CORE_SERVER_USER }}
+          key_path: ${{ env.DEPLOY_KEY }}
+          command_timeout: 30m
+          envs: APP_NAME,APP_URL,APP_KEY,APP_LOCALE,APP_FALLBACK_LOCALE,APP_FAKER_LOCALE,DB_DATABASE,DB_USERNAME,DB_PASSWORD,DB_ROOT_PASSWORD,REDIS_PASSWORD,MAIL_FROM_ADDRESS,NAHSENAS_BALE_INTEGRATION_SECRET,NAHSENAS_BALE_WEBHOOK_URL,NAHSENAS_TELEGRAM_INTEGRATION_SECRET,NAHSENAS_TELEGRAM_WEBHOOK_URL,GRAFANA_ADMIN_USER,GRAFANA_ADMIN_PASSWORD,OTP_MOCK,TRUSTED_PROXIES,REVERB_APP_ID,REVERB_APP_KEY,REVERB_APP_SECRET,REVERB_CLIENT_HOST,REVERB_CLIENT_PORT,REVERB_CLIENT_SCHEME,VITE_REVERB_HOST,VITE_REVERB_PORT,VITE_REVERB_SCHEME,WRITE_PRODUCTION_ENV,RELEASE_TAG,GIT_SHA,PARSPACK_CORE_SERVER_DEPLOY_PATH
+          script: |
+            cd "$PARSPACK_CORE_SERVER_DEPLOY_PATH"
+            export WRITE_PRODUCTION_ENV=1
+            export RELEASE_TAG="$RELEASE_TAG"
+            export GIT_SHA="${GIT_SHA:0:7}"
+            bash scripts/deploy/production.sh

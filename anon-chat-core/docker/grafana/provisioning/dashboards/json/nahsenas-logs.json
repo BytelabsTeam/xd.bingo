@@ -1,0 +1,287 @@
+{
+  "uid": "nahsenas-logs",
+  "title": "Nahsenas — Logs explorer",
+  "description": "Loki log triage: errors, slow HTTP/DB, webhook failures, queue failures. Filter by request_id, level, scope, or route_group.",
+  "tags": ["nahsenas", "logs"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 2,
+  "refresh": "30s",
+  "graphTooltip": 1,
+  "time": { "from": "now-1h", "to": "now" },
+  "links": [
+    { "title": "API health", "type": "link", "url": "/d/nahsenas-api-health", "icon": "dashboard" },
+    { "title": "Performance", "type": "link", "url": "/d/nahsenas-performance", "icon": "dashboard" },
+    { "title": "Integration", "type": "link", "url": "/d/nahsenas-integration", "icon": "dashboard" },
+    { "title": "Queue", "type": "link", "url": "/d/nahsenas-queue", "icon": "dashboard" }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "request_id",
+        "type": "textbox",
+        "label": "request_id",
+        "description": "UUID from structured logs. Example: {app=\"nahsenas\"} | json | request_id=\"<uuid>\"",
+        "current": { "value": "", "text": "" }
+      },
+      {
+        "name": "level",
+        "type": "custom",
+        "label": "Level",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "query": "debug,info,warning,error,critical",
+        "current": { "text": "All", "value": "$__all" },
+        "options": [
+          { "text": "All", "value": "$__all", "selected": true },
+          { "text": "error", "value": "error", "selected": false },
+          { "text": "critical", "value": "critical", "selected": false },
+          { "text": "warning", "value": "warning", "selected": false }
+        ]
+      },
+      {
+        "name": "scope",
+        "type": "custom",
+        "label": "Scope",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "query": "http,queue,console",
+        "current": { "text": "All", "value": "$__all" },
+        "options": [
+          { "text": "All", "value": "$__all", "selected": true },
+          { "text": "http", "value": "http", "selected": false },
+          { "text": "queue", "value": "queue", "selected": false },
+          { "text": "console", "value": "console", "selected": false }
+        ]
+      },
+      {
+        "name": "route_group",
+        "type": "textbox",
+        "label": "route_group",
+        "description": "Optional regex filter on route_group field.",
+        "current": { "value": ".*", "text": ".*" }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 100,
+      "type": "row",
+      "title": "Volume",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 }
+    },
+    {
+      "id": 1,
+      "title": "Log volume",
+      "type": "timeseries",
+      "gridPos": { "h": 5, "w": 12, "x": 0, "y": 1 },
+      "datasource": { "type": "loki", "uid": "Loki" },
+      "fieldConfig": {
+        "defaults": { "unit": "short", "custom": { "drawStyle": "bars", "fillOpacity": 50, "showPoints": "never" } },
+        "overrides": []
+      },
+      "options": { "tooltip": { "mode": "multi", "sort": "desc" }, "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({app=\"nahsenas\"} | json | level=~\"$level\" | scope=~\"$scope\" | route_group=~\"$route_group\" [1m]))",
+          "legendFormat": "logs/min",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Error log rate",
+      "type": "timeseries",
+      "gridPos": { "h": 5, "w": 12, "x": 12, "y": 1 },
+      "datasource": { "type": "loki", "uid": "Loki" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "drawStyle": "line", "fillOpacity": 20, "showPoints": "never" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 5 },
+              { "color": "red", "value": 20 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "tooltip": { "mode": "single" }, "legend": { "displayMode": "list", "placement": "bottom" } },
+      "targets": [
+        {
+          "expr": "sum(count_over_time({app=\"nahsenas\"} | json | level=~\"error|critical\" | scope=~\"$scope\" [1m]))",
+          "legendFormat": "errors/min",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "type": "row",
+      "title": "Errors & slow paths",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 6 }
+    },
+    {
+      "id": 3,
+      "title": "Error logs",
+      "description": "LogQL: {app=\"nahsenas\"} | json | level=~\"error|critical\"",
+      "type": "logs",
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 7 },
+      "datasource": { "type": "loki", "uid": "Loki" },
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "showCommonLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending",
+        "dedupStrategy": "none"
+      },
+      "targets": [
+        {
+          "expr": "{app=\"nahsenas\"} | json | level=~\"$level\" | scope=~\"$scope\" | route_group=~\"$route_group\" | level=~\"error|critical\"",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Slow HTTP (performance channel)",
+      "description": "LogQL: {app=\"nahsenas\"} |= \"Slow HTTP request\"",
+      "type": "logs",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 17 },
+      "datasource": { "type": "loki", "uid": "Loki" },
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending"
+      },
+      "targets": [
+        {
+          "expr": "{app=\"nahsenas\"} |= \"Slow HTTP request\" | json | scope=~\"$scope\" | route_group=~\"$route_group\"",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Slow DB queries",
+      "description": "LogQL: {app=\"nahsenas\"} |= \"slow_db_query\"",
+      "type": "logs",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 17 },
+      "datasource": { "type": "loki", "uid": "Loki" },
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending"
+      },
+      "targets": [
+        {
+          "expr": "{app=\"nahsenas\"} |= \"slow_db_query\" | json | scope=~\"$scope\"",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "type": "row",
+      "title": "Integration & queue",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 26 }
+    },
+    {
+      "id": 6,
+      "title": "Integration webhook failures",
+      "description": "LogQL: {app=\"nahsenas\"} |= \"Integration webhook failed\"",
+      "type": "logs",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 27 },
+      "datasource": { "type": "loki", "uid": "Loki" },
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending"
+      },
+      "targets": [
+        {
+          "expr": "{app=\"nahsenas\"} |= \"Integration webhook failed\"",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Queue job failures",
+      "description": "LogQL: {app=\"nahsenas\"} |= \"Queue job failed\"",
+      "type": "logs",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 27 },
+      "datasource": { "type": "loki", "uid": "Loki" },
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Descending"
+      },
+      "targets": [
+        {
+          "expr": "{app=\"nahsenas\"} |= \"Queue job failed\" | json | scope=~\"$scope\"",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "type": "row",
+      "title": "Request trace",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 36 }
+    },
+    {
+      "id": 8,
+      "title": "Filter by request_id",
+      "description": "Enter a request_id UUID to trace a single HTTP or queue request across all log lines.",
+      "type": "logs",
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 37 },
+      "datasource": { "type": "loki", "uid": "Loki" },
+      "options": {
+        "showTime": true,
+        "showLabels": false,
+        "wrapLogMessage": true,
+        "prettifyLogMessage": true,
+        "enableLogDetails": true,
+        "sortOrder": "Ascending"
+      },
+      "targets": [
+        {
+          "expr": "{app=\"nahsenas\"} | json | request_id=~\"$request_id\" | level=~\"$level\" | scope=~\"$scope\"",
+          "legendFormat": "",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}

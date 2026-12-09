@@ -1,0 +1,266 @@
+.dcs-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background: var(--bg, #0e181e);
+    color: var(--text, #e8f0ec);
+    font-family: Vazirmatn, sans-serif;
+}
+
+.dcs-header {
+    padding: 0.85rem 1rem;
+    background: var(--surface, #111a1f);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.dcs-header-btn {
+    border: 1px solid rgba(255, 120, 120, 0.45);
+    background: rgba(255, 80, 80, 0.12);
+    color: inherit;
+    border-radius: 0.45rem;
+    padding: 0.35rem 0.65rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dcs-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--muted, #8a9b7a);
+}
+
+.dcs-empty-title {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--text, #e8f0ec);
+}
+
+.dcs-empty-hint {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.dcs-empty-inline {
+    align-self: center;
+    color: var(--muted, #8a9b7a);
+    font-size: 0.85rem;
+}
+
+.dcs-error,
+.dcs-error-bar {
+    color: #ff8a8a;
+    font-size: 0.85rem;
+}
+
+.dcs-error-bar {
+    padding: 0.35rem 1rem;
+    border-top: 1px solid rgba(255, 120, 120, 0.2);
+    background: rgba(255, 80, 80, 0.08);
+}
+
+.dcs-partner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.dcs-partner-avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.dcs-partner-info {
+    min-width: 0;
+}
+
+.dcs-partner-name {
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.dcs-partner-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.65rem;
+    font-size: 0.75rem;
+    color: var(--muted, #8a9b7a);
+}
+
+.dcs-partner-badge {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 0.05rem 0.45rem;
+}
+
+.dcs-message--partner {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.dcs-message--system {
+    align-self: center;
+    max-width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted, #8a9b7a);
+    font-size: 0.8rem;
+}
+
+.dcs-bot-toggle-wrap {
+    padding: 0.5rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dcs-bot-toggle {
+    width: 100%;
+    border: 1px dashed rgba(255, 255, 255, 0.18);
+    background: transparent;
+    color: var(--muted, #8a9b7a);
+    border-radius: 0.45rem;
+    padding: 0.45rem 0.65rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dcs-bot-panel {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    max-height: 40dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.dcs-messages--bot {
+    flex: 1;
+    max-height: 24dvh;
+}
+
+.dcs-send--ghost {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.dcs-meta {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    color: var(--muted, #8a9b7a);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.dcs-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.dcs-message {
+    max-width: 85%;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.75rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.dcs-message--bot {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.dcs-message--user {
+    align-self: flex-end;
+    background: rgba(42, 171, 159, 0.25);
+}
+
+.dcs-inline-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.35rem;
+}
+
+.dcs-inline-btn {
+    border: 1px solid rgba(42, 171, 159, 0.45);
+    background: rgba(42, 171, 159, 0.15);
+    color: inherit;
+    border-radius: 0.45rem;
+    padding: 0.35rem 0.6rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dcs-composer {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.65rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--surface, #111a1f);
+}
+
+.dcs-input {
+    flex: 1;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(0, 0, 0, 0.2);
+    color: inherit;
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    font-family: inherit;
+    font-size: var(--input-font-size);
+}
+
+.dcs-send {
+    border: none;
+    background: var(--accent, #2aab9f);
+    color: #fff;
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.9rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dcs-keyboard {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.5rem;
+    background: rgba(0, 0, 0, 0.25);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dcs-keyboard-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+.dcs-keyboard-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: inherit;
+    border-radius: 0.45rem;
+    padding: 0.65rem 0.4rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.dcs-keyboard-btn:active,
+.dcs-inline-btn:active,
+.dcs-send:active {
+    transform: scale(0.98);
+}

@@ -1,0 +1,40 @@
+name: Test
+
+on:
+  push:
+    branches: ['**']
+    tags: ['*']
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, redis, gd, exif, intl, bcmath
+          coverage: none
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      - name: Install PHP dependencies
+        run: |
+          composer config --global --unset repos.packagist 2>/dev/null || true
+          composer config --unset repos.packagist 2>/dev/null || true
+          composer install --no-interaction --prefer-dist
+
+      - name: Run PHPUnit
+        run: php artisan test

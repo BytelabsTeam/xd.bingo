@@ -1,0 +1,2032 @@
+{
+    "rows": [
+        {
+            "name": "قد بلند",
+            "category": "Appearance",
+            "group_slug": "height",
+            "is_active": true,
+            "sort_order": 10
+        },
+        {
+            "name": "قد متوسط",
+            "category": "Appearance",
+            "group_slug": "height",
+            "is_active": true,
+            "sort_order": 20
+        },
+        {
+            "name": "قد کوتاه",
+            "category": "Appearance",
+            "group_slug": "height",
+            "is_active": true,
+            "sort_order": 30
+        },
+        {
+            "name": "ریزنقش",
+            "category": "Appearance",
+            "group_slug": "body_type",
+            "is_active": true,
+            "sort_order": 40
+        },
+        {
+            "name": "هیکل متناسب",
+            "category": "Appearance",
+            "group_slug": "body_type",
+            "is_active": true,
+            "sort_order": 50
+        },
+        {
+            "name": "درشت‌اندام",
+            "category": "Appearance",
+            "group_slug": "body_type",
+            "is_active": true,
+            "sort_order": 60
+        },
+        {
+            "name": "اندام ورزشی",
+            "category": "Appearance",
+            "group_slug": "body_type",
+            "is_active": true,
+            "sort_order": 70
+        },
+        {
+            "name": "عضلانی",
+            "category": "Appearance",
+            "group_slug": "body_type",
+            "is_active": true,
+            "sort_order": 80
+        },
+        {
+            "name": "لاغر و خوش‌فرم",
+            "category": "Appearance",
+            "group_slug": "body_type",
+            "is_active": true,
+            "sort_order": 90
+        },
+        {
+            "name": "پوست روشن",
+            "category": "Appearance",
+            "group_slug": "skin_tone",
+            "is_active": true,
+            "sort_order": 100
+        },
+        {
+            "name": "پوست گندمی",
+            "category": "Appearance",
+            "group_slug": "skin_tone",
+            "is_active": true,
+            "sort_order": 110
+        },
+        {
+            "name": "پوست برنزه",
+            "category": "Appearance",
+            "group_slug": "skin_tone",
+            "is_active": true,
+            "sort_order": 120
+        },
+        {
+            "name": "پوست تیره",
+            "category": "Appearance",
+            "group_slug": "skin_tone",
+            "is_active": true,
+            "sort_order": 130
+        },
+        {
+            "name": "چشم مشکی",
+            "category": "Appearance",
+            "group_slug": "eye_color",
+            "is_active": true,
+            "sort_order": 140
+        },
+        {
+            "name": "چشم عسلی",
+            "category": "Appearance",
+            "group_slug": "eye_color",
+            "is_active": true,
+            "sort_order": 150
+        },
+        {
+            "name": "چشم سبز",
+            "category": "Appearance",
+            "group_slug": "eye_color",
+            "is_active": true,
+            "sort_order": 160
+        },
+        {
+            "name": "چشم رنگی",
+            "category": "Appearance",
+            "group_slug": "eye_color",
+            "is_active": true,
+            "sort_order": 170
+        },
+        {
+            "name": "موی کوتاه",
+            "category": "Appearance",
+            "group_slug": "hair",
+            "is_active": true,
+            "sort_order": 180
+        },
+        {
+            "name": "موی بلند",
+            "category": "Appearance",
+            "group_slug": "hair",
+            "is_active": true,
+            "sort_order": 190
+        },
+        {
+            "name": "موی فر",
+            "category": "Appearance",
+            "group_slug": "hair",
+            "is_active": true,
+            "sort_order": 200
+        },
+        {
+            "name": "موی صاف",
+            "category": "Appearance",
+            "group_slug": "hair",
+            "is_active": true,
+            "sort_order": 210
+        },
+        {
+            "name": "موی مواج",
+            "category": "Appearance",
+            "group_slug": "hair",
+            "is_active": true,
+            "sort_order": 220
+        },
+        {
+            "name": "کچل",
+            "category": "Appearance",
+            "group_slug": "hair",
+            "is_active": true,
+            "sort_order": 230
+        },
+        {
+            "name": "بدون ریش",
+            "category": "Appearance",
+            "group_slug": "beard",
+            "is_active": true,
+            "sort_order": 240
+        },
+        {
+            "name": "ته‌ریش",
+            "category": "Appearance",
+            "group_slug": "beard",
+            "is_active": true,
+            "sort_order": 250
+        },
+        {
+            "name": "ریش کوتاه",
+            "category": "Appearance",
+            "group_slug": "beard",
+            "is_active": true,
+            "sort_order": 260
+        },
+        {
+            "name": "ریش بلند",
+            "category": "Appearance",
+            "group_slug": "beard",
+            "is_active": true,
+            "sort_order": 270
+        },
+        {
+            "name": "بدون آرایش",
+            "category": "Appearance",
+            "group_slug": "makeup",
+            "is_active": true,
+            "sort_order": 280
+        },
+        {
+            "name": "آرایش ملایم",
+            "category": "Appearance",
+            "group_slug": "makeup",
+            "is_active": true,
+            "sort_order": 290
+        },
+        {
+            "name": "آرایش زیاد",
+            "category": "Appearance",
+            "group_slug": "makeup",
+            "is_active": true,
+            "sort_order": 300
+        },
+        {
+            "name": "تیپ اسپرت",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 310
+        },
+        {
+            "name": "تیپ رسمی",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 320
+        },
+        {
+            "name": "استایل خیابانی",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 330
+        },
+        {
+            "name": "استایل مینیمال",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 340
+        },
+        {
+            "name": "استایل کژوال",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 350
+        },
+        {
+            "name": "استایل روزمره",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 360
+        },
+        {
+            "name": "ساده و شیک",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 370
+        },
+        {
+            "name": "کلاسیک",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 380
+        },
+        {
+            "name": "تاتو دارم",
+            "category": "Appearance",
+            "group_slug": "tattoo",
+            "is_active": true,
+            "sort_order": 390
+        },
+        {
+            "name": "تاتو ندارم",
+            "category": "Appearance",
+            "group_slug": "tattoo",
+            "is_active": true,
+            "sort_order": 400
+        },
+        {
+            "name": "پیرسینگ دارم",
+            "category": "Appearance",
+            "group_slug": "piercing",
+            "is_active": true,
+            "sort_order": 410
+        },
+        {
+            "name": "پیرسینگ ندارم",
+            "category": "Appearance",
+            "group_slug": "piercing",
+            "is_active": true,
+            "sort_order": 420
+        },
+        {
+            "name": "برون‌گرا",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 10
+        },
+        {
+            "name": "درون‌گرا",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 20
+        },
+        {
+            "name": "بامزه و شوخ",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 30
+        },
+        {
+            "name": "آرام و صبور",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 40
+        },
+        {
+            "name": "احساساتی",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 50
+        },
+        {
+            "name": "اهل منطق",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 60
+        },
+        {
+            "name": "خلاق",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 70
+        },
+        {
+            "name": "رک و صریح",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 80
+        },
+        {
+            "name": "اجتماعی",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 90
+        },
+        {
+            "name": "مستقل‌فکر",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 100
+        },
+        {
+            "name": "کنجکاو",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 110
+        },
+        {
+            "name": "رویاپرداز",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 120
+        },
+        {
+            "name": "واقع‌بین",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 130
+        },
+        {
+            "name": "با اعتمادبه‌نفس",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 140
+        },
+        {
+            "name": "خجالتی",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 150
+        },
+        {
+            "name": "مهربون",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 160
+        },
+        {
+            "name": "حساس",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 170
+        },
+        {
+            "name": "سرسخت",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 180
+        },
+        {
+            "name": "صبور",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 190
+        },
+        {
+            "name": "پرانرژی",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 200
+        },
+        {
+            "name": "آروم‌گیر",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 210
+        },
+        {
+            "name": "جدی",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 220
+        },
+        {
+            "name": "بامزه در جمع",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 230
+        },
+        {
+            "name": "تنهایی‌دوست",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 240
+        },
+        {
+            "name": "جمع‌دوست",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 250
+        },
+        {
+            "name": "حاضرجواب",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 260
+        },
+        {
+            "name": "آروم و متین",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 270
+        },
+        {
+            "name": "پرشور",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 280
+        },
+        {
+            "name": "کله‌شق",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 290
+        },
+        {
+            "name": "انعطاف‌پذیر",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 300
+        },
+        {
+            "name": "دقیق و منظم",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 310
+        },
+        {
+            "name": "خودجوش",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 320
+        },
+        {
+            "name": "رهبر جمع",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 330
+        },
+        {
+            "name": "شنونده خوب",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 340
+        },
+        {
+            "name": "همدل",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 350
+        },
+        {
+            "name": "بذله‌گو",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 360
+        },
+        {
+            "name": "رمانتیک",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 370
+        },
+        {
+            "name": "عاقل",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 380
+        },
+        {
+            "name": "پرحرف",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 390
+        },
+        {
+            "name": "کم‌حرف و عمیق",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 400
+        },
+        {
+            "name": "ماجراجو",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 410
+        },
+        {
+            "name": "محتاط",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 420
+        },
+        {
+            "name": "خوش‌بین",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 430
+        },
+        {
+            "name": "واقع‌گرا در روابط",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 440
+        },
+        {
+            "name": "حسود نیستم",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 450
+        },
+        {
+            "name": "صادق در احساسات",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 460
+        },
+        {
+            "name": "اهل شوخی خشک",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 470
+        },
+        {
+            "name": "دلسوز",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 480
+        },
+        {
+            "name": "بامسئولیت",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 490
+        },
+        {
+            "name": "خودانگیخته",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 500
+        },
+        {
+            "name": "کمال‌گرا",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 510
+        },
+        {
+            "name": "آسان‌گیر",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 520
+        },
+        {
+            "name": "سختگیر با خودم",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 530
+        },
+        {
+            "name": "اهل ریسک",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 540
+        },
+        {
+            "name": "باثبات",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 550
+        },
+        {
+            "name": "پرانگیزه",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 560
+        },
+        {
+            "name": "اهل تحلیل",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 570
+        },
+        {
+            "name": "رک ولی مهربون",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 580
+        },
+        {
+            "name": "شاد و سرزنده",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 590
+        },
+        {
+            "name": "آروم ولی قوی",
+            "category": "Personality",
+            "is_active": true,
+            "sort_order": 600
+        },
+        {
+            "name": "سحرخیز",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 10
+        },
+        {
+            "name": "شب‌ زنده‌دار",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 20
+        },
+        {
+            "name": "اهل باشگاه",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 30
+        },
+        {
+            "name": "پادکستر",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 40
+        },
+        {
+            "name": "سریال بین",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 50
+        },
+        {
+            "name": "فیلم باز",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 60
+        },
+        {
+            "name": "چای سکشوال",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 70
+        },
+        {
+            "name": "منظم",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 80
+        },
+        {
+            "name": "گیمر",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 90
+        },
+        {
+            "name": "قهرمان پیاده‌روی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 100
+        },
+        {
+            "name": "دوچرخه سوار",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 110
+        },
+        {
+            "name": "یوگاک",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 120
+        },
+        {
+            "name": "مدیتیشن",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 130
+        },
+        {
+            "name": "فریک برنامه‌ریزی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 140
+        },
+        {
+            "name": "کتاب خون",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 150
+        },
+        {
+            "name": "نظافت روزانه",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 160
+        },
+        {
+            "name": "دویدن صبحگاهی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 170
+        },
+        {
+            "name": "آشپز خونگی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 180
+        },
+        {
+            "name": "کمپینگ آخر هفته",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 190
+        },
+        {
+            "name": "قهوه سکشوال",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 200
+        },
+        {
+            "name": "اسکرول شبکه‌های اجتماعی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 220
+        },
+        {
+            "name": "عکاس لحظه‌ای",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 230
+        },
+        {
+            "name": "اهل چرت بعدازظهر",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 240
+        },
+        {
+            "name": "برنامه‌ریز هفتگی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 250
+        },
+        {
+            "name": "آخرین لحظه‌ای",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 300
+        },
+        {
+            "name": "تعویق انداز",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 310
+        },
+        {
+            "name": "سلطان قهوه خونه",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 330
+        },
+        {
+            "name": "کافه نشین",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 340
+        },
+        {
+            "name": "خوره زبان انگلیسی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 350
+        },
+        {
+            "name": "یادگیرنده آنلاین",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 360
+        },
+        {
+            "name": "بازی موبایلی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 380
+        },
+        {
+            "name": "استریم فن",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 390
+        },
+        {
+            "name": "اهل ورزش صبحگاهی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 400
+        },
+        {
+            "name": "اهل کشش بدنی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 410
+        },
+        {
+            "name": "تمرین قدرتی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 420
+        },
+        {
+            "name": "پیاده‌روی شبانه",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 430
+        },
+        {
+            "name": "انیمه 24\/7",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 440
+        },
+        {
+            "name": "پیام طولانی نویس",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 450
+        },
+        {
+            "name": "پیام کوتاه نویس",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 460
+        },
+        {
+            "name": "تماس صوتی person",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 470
+        },
+        {
+            "name": "ویس person",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 480
+        },
+        {
+            "name": "خوره اخبار",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 500
+        },
+        {
+            "name": "خوره کتاب صوتی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 510
+        },
+        {
+            "name": "عاشق یادگیری مهارت‌های جدید",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 520
+        },
+        {
+            "name": "نقاش",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 530
+        },
+        {
+            "name": "پت دوست",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 540
+        },
+        {
+            "name": "عشق گیاه خونگی",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 550
+        },
+        {
+            "name": "کلکسیونر",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 580
+        },
+        {
+            "name": "خواب دو روزه آخر هفته",
+            "category": "Habits",
+            "is_active": true,
+            "sort_order": 600
+        },
+        {
+            "name": "دانشجو",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 10
+        },
+        {
+            "name": "فریلنسر",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 20
+        },
+        {
+            "name": "اهل سفر",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 30
+        },
+        {
+            "name": "مینیمالیست",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 40
+        },
+        {
+            "name": "کافه‌گرد",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 50
+        },
+        {
+            "name": "طبیعت‌دوست",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 60
+        },
+        {
+            "name": "اهل کمپینگ",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 70
+        },
+        {
+            "name": "حیوان‌خونگی‌دار",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 80
+        },
+        {
+            "name": "رژیم‌غذایی‌سالم",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 90
+        },
+        {
+            "name": "شب‌های تهران‌گرد",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 100
+        },
+        {
+            "name": "شاغل تمام‌وقت",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 110
+        },
+        {
+            "name": "کارآفرین",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 120
+        },
+        {
+            "name": "دانش‌آموز",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 130
+        },
+        {
+            "name": "مجرد و مستقل",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 140
+        },
+        {
+            "name": "اهل زندگی با خانواده",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 150
+        },
+        {
+            "name": "تنها زندگی می‌کنم",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 160
+        },
+        {
+            "name": "هم‌خونه‌دار",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 170
+        },
+        {
+            "name": "اهل کوهنوردی",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 180
+        },
+        {
+            "name": "اهل دریا رفتن",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 190
+        },
+        {
+            "name": "اهل جنگل‌گردی",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 200
+        },
+        {
+            "name": "شهرنشین پرمشغله",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 210
+        },
+        {
+            "name": "روستایی‌دوست",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 220
+        },
+        {
+            "name": "اهل مسافرت داخلی",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 230
+        },
+        {
+            "name": "اهل مسافرت خارجی",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 240
+        },
+        {
+            "name": "اهل زندگی ساده",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 250
+        },
+        {
+            "name": "اهل تجمل",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 260
+        },
+        {
+            "name": "صرفه‌جو",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 270
+        },
+        {
+            "name": "خرج‌کن راحت",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 280
+        },
+        {
+            "name": "اهل پس‌انداز",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 290
+        },
+        {
+            "name": "اهل سرمایه‌گذاری",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 300
+        },
+        {
+            "name": "اهل کار از خانه",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 310
+        },
+        {
+            "name": "اهل کار در دفتر",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 320
+        },
+        {
+            "name": "اهل شیفت شب",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 330
+        },
+        {
+            "name": "اهل کسب‌وکار آنلاین",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 340
+        },
+        {
+            "name": "اهل تدریس خصوصی",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 350
+        },
+        {
+            "name": "اهل هنرهای دستی",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 360
+        },
+        {
+            "name": "گیاه‌خوار",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 370
+        },
+        {
+            "name": "رژیم کتو",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 380
+        },
+        {
+            "name": "اهل ورزش حرفه‌ای",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 390
+        },
+        {
+            "name": "اهل باشگاه بدنسازی",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 400
+        },
+        {
+            "name": "اهل شنا",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 410
+        },
+        {
+            "name": "اهل فوتسال",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 420
+        },
+        {
+            "name": "اهل دوچرخه‌سواری روزانه",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 430
+        },
+        {
+            "name": "اهل کوچ به شهر جدید",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 440
+        },
+        {
+            "name": "اهل زندگی مجردی",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 450
+        },
+        {
+            "name": "اهل زندگی مشترک آینده",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 460
+        },
+        {
+            "name": "اهل جشن گرفتن کوچیک",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 470
+        },
+        {
+            "name": "اهل مهمونی‌های خانوادگی",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 480
+        },
+        {
+            "name": "اهل دورهمی دوستانه",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 490
+        },
+        {
+            "name": "اهل زندگی آروم",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 500
+        },
+        {
+            "name": "اهل هیجان و تغییر",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 510
+        },
+        {
+            "name": "اهل برنامه‌ریزی آینده",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 520
+        },
+        {
+            "name": "اهل زندگی روز به روز",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 530
+        },
+        {
+            "name": "اهل کار داوطلبانه",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 540
+        },
+        {
+            "name": "اهل فعالیت‌های محیط‌زیستی",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 550
+        },
+        {
+            "name": "اهل بازیافت",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 560
+        },
+        {
+            "name": "اهل خرید محلی",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 570
+        },
+        {
+            "name": "اهل حمایت از کسب‌وکار کوچک",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 580
+        },
+        {
+            "name": "اهل زندگی دیجیتال",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 590
+        },
+        {
+            "name": "اهل قطع ارتباط دوره‌ای از گوشی",
+            "category": "Lifestyle",
+            "is_active": true,
+            "sort_order": 600
+        },
+        {
+            "name": "گیمر",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 10
+        },
+        {
+            "name": "انیمه‌باز",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 20
+        },
+        {
+            "name": "عاشق سینما",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 30
+        },
+        {
+            "name": "کتاب‌خوان",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 40
+        },
+        {
+            "name": "اهل موزیک زیرزمینی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 50
+        },
+        {
+            "name": "طرفدار فوتبال",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 60
+        },
+        {
+            "name": "عکاسی‌دوست",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 70
+        },
+        {
+            "name": "هنر دیجیتال",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 80
+        },
+        {
+            "name": "کی‌پاپ‌دوست",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 90
+        },
+        {
+            "name": "پادکست‌ساز",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 100
+        },
+        {
+            "name": "طرفدار بسکتبال",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 110
+        },
+        {
+            "name": "طرفدار والیبال",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 120
+        },
+        {
+            "name": "اهل شطرنج",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 130
+        },
+        {
+            "name": "اهل پازل و معما",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 140
+        },
+        {
+            "name": "طراح گرافیک آماتور",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 150
+        },
+        {
+            "name": "نوازنده",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 160
+        },
+        {
+            "name": "خواننده آماتور",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 170
+        },
+        {
+            "name": "اهل رقص",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 180
+        },
+        {
+            "name": "اهل تئاتر",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 190
+        },
+        {
+            "name": "اهل کمدی استندآپ",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 200
+        },
+        {
+            "name": "طرفدار مارول و دی‌سی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 210
+        },
+        {
+            "name": "طرفدار سریال کره‌ای",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 220
+        },
+        {
+            "name": "طرفدار سریال ترکی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 230
+        },
+        {
+            "name": "اهل بازی‌های رومیزی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 240
+        },
+        {
+            "name": "اهل بازی‌های کنسولی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 250
+        },
+        {
+            "name": "طرفدار پی‌سی‌گیمینگ",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 260
+        },
+        {
+            "name": "اهل موبایل‌گیمینگ",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 270
+        },
+        {
+            "name": "علاقه‌مند به هوش مصنوعی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 280
+        },
+        {
+            "name": "برنامه‌نویس آماتور",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 290
+        },
+        {
+            "name": "علاقه‌مند به علم و فناوری",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 300
+        },
+        {
+            "name": "اهل نجوم",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 310
+        },
+        {
+            "name": "اهل تاریخ",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 320
+        },
+        {
+            "name": "علاقه‌مند به روانشناسی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 330
+        },
+        {
+            "name": "اهل فلسفه",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 340
+        },
+        {
+            "name": "طرفدار مد و فشن",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 350
+        },
+        {
+            "name": "اهل خیاطی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 360
+        },
+        {
+            "name": "اهل آشپزی خلاقانه",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 370
+        },
+        {
+            "name": "اهل قهوه‌دم‌کردن حرفه‌ای",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 380
+        },
+        {
+            "name": "اهل چای‌دم‌کردن سنتی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 390
+        },
+        {
+            "name": "طرفدار موسیقی پاپ فارسی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 400
+        },
+        {
+            "name": "طرفدار رپ فارسی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 410
+        },
+        {
+            "name": "طرفدار موسیقی سنتی ایرانی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 420
+        },
+        {
+            "name": "طرفدار جاز",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 430
+        },
+        {
+            "name": "طرفدار راک",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 440
+        },
+        {
+            "name": "اهل کارائوکه",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 450
+        },
+        {
+            "name": "اهل خطاطی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 460
+        },
+        {
+            "name": "اهل نقاشی دیجیتال",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 470
+        },
+        {
+            "name": "اهل مجسمه‌سازی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 480
+        },
+        {
+            "name": "اهل باغبانی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 490
+        },
+        {
+            "name": "اهل ماهیگیری",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 500
+        },
+        {
+            "name": "اهل تیراندازی ورزشی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 510
+        },
+        {
+            "name": "اهل هنرهای رزمی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 520
+        },
+        {
+            "name": "اهل یوگا و پیلاتس",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 530
+        },
+        {
+            "name": "طرفدار فرمول یک",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 540
+        },
+        {
+            "name": "اهل موتورسواری",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 550
+        },
+        {
+            "name": "اهل دوچرخه‌سواری کوهستان",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 560
+        },
+        {
+            "name": "علاقه‌مند به مد خیابونی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 570
+        },
+        {
+            "name": "اهل کالکشن کارت",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 580
+        },
+        {
+            "name": "اهل زبان‌های خارجی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 590
+        },
+        {
+            "name": "اهل سفرهای عکاسی",
+            "category": "Interests",
+            "is_active": true,
+            "sort_order": 600
+        },
+        {
+            "name": "صداقت مهمه",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 10
+        },
+        {
+            "name": "خانواده‌محور",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 20
+        },
+        {
+            "name": "اهل احترام متقابل",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 30
+        },
+        {
+            "name": "استقلال‌طلب",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 40
+        },
+        {
+            "name": "هدف‌گرا",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 50
+        },
+        {
+            "name": "وفادار",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 60
+        },
+        {
+            "name": "صادق با خودم",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 70
+        },
+        {
+            "name": "حامی برابری",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 80
+        },
+        {
+            "name": "اهل گفتگو",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 90
+        },
+        {
+            "name": "رشد فردی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 100
+        },
+        {
+            "name": "اهمیت به اعتماد",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 110
+        },
+        {
+            "name": "اهل مسئولیت‌پذیری",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 120
+        },
+        {
+            "name": "اهمیت به آزادی فردی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 130
+        },
+        {
+            "name": "اهل صبر در روابط",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 140
+        },
+        {
+            "name": "اهمیت به همدلی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 150
+        },
+        {
+            "name": "اهل بخشش",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 160
+        },
+        {
+            "name": "اهمیت به شفافیت",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 170
+        },
+        {
+            "name": "اهل قدردانی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 180
+        },
+        {
+            "name": "اهمیت به سلامت روان",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 190
+        },
+        {
+            "name": "حامی محیط‌زیست",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 200
+        },
+        {
+            "name": "اهمیت به عدالت",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 210
+        },
+        {
+            "name": "اهل کمک به دیگران",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 220
+        },
+        {
+            "name": "اهمیت به تعهد",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 230
+        },
+        {
+            "name": "اهل احترام به حریم خصوصی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 240
+        },
+        {
+            "name": "اهمیت به تعادل کار و زندگی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 250
+        },
+        {
+            "name": "اهل صداقت عاطفی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 260
+        },
+        {
+            "name": "اهمیت به رشد مشترک در رابطه",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 270
+        },
+        {
+            "name": "حامی حقوق حیوانات",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 280
+        },
+        {
+            "name": "اهمیت به یادگیری مداوم",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 290
+        },
+        {
+            "name": "اهل فروتنی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 300
+        },
+        {
+            "name": "اهمیت به خلاقیت",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 310
+        },
+        {
+            "name": "اهل استقلال مالی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 320
+        },
+        {
+            "name": "اهمیت به سلامت جسمی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 330
+        },
+        {
+            "name": "اهل ارتباط باز و صادقانه",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 340
+        },
+        {
+            "name": "اهمیت به اعتماد به نفس سالم",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 350
+        },
+        {
+            "name": "اهل احترام به تفاوت‌ها",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 360
+        },
+        {
+            "name": "اهمیت به معنویت شخصی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 370
+        },
+        {
+            "name": "اهل زندگی بدون قضاوت",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 380
+        },
+        {
+            "name": "اهمیت به دوستی‌های عمیق",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 390
+        },
+        {
+            "name": "اهل حمایت از رویاهای طرف مقابل",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 400
+        },
+        {
+            "name": "اهمیت به شوخ‌طبعی در رابطه",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 410
+        },
+        {
+            "name": "اهل تعهد بلندمدت",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 420
+        },
+        {
+            "name": "اهمیت به گفتگوی سالم در اختلاف‌نظر",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 430
+        },
+        {
+            "name": "اهل قدرشناسی از خانواده",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 440
+        },
+        {
+            "name": "اهمیت به برابری جنسیتی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 450
+        },
+        {
+            "name": "اهل احترام به مرزهای شخصی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 460
+        },
+        {
+            "name": "اهمیت به صداقت در ارتباط آنلاین",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 470
+        },
+        {
+            "name": "اهل زندگی هدفمند",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 480
+        },
+        {
+            "name": "اهمیت به تعادل استقلال و همراهی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 490
+        },
+        {
+            "name": "اهل مثبت‌اندیشی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 500
+        },
+        {
+            "name": "اهمیت به سازگاری",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 510
+        },
+        {
+            "name": "اهل انعطاف در برنامه‌ها",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 520
+        },
+        {
+            "name": "اهمیت به وفاداری در دوستی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 530
+        },
+        {
+            "name": "اهل قدردانی از لحظات کوچک",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 540
+        },
+        {
+            "name": "اهمیت به سلامت رابطه",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 550
+        },
+        {
+            "name": "اهل شفافیت مالی در رابطه",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 560
+        },
+        {
+            "name": "اهمیت به همراهی در سختی‌ها",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 570
+        },
+        {
+            "name": "اهل احترام به انتخاب‌های طرف مقابل",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 580
+        },
+        {
+            "name": "اهمیت به رشد معنوی",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 590
+        },
+        {
+            "name": "اهل زندگی متعادل",
+            "category": "Values",
+            "is_active": true,
+            "sort_order": 600
+        }
+    ]
+}

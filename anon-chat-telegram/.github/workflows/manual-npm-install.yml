@@ -1,0 +1,40 @@
+name: Manual NPM Install
+
+on:
+  workflow_dispatch:
+    inputs:
+      npm_registry:
+        description: 'Optional npm registry URL'
+        required: false
+        type: string
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: production-manual
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare SSH key
+        uses: ./.github/actions/prepare-ssh
+        with:
+          ssh-private-key: ${{ secrets.PARSPACK_TELEGRAM_SERVER_PRIVATE_KEY }}
+
+      - name: Run npm install stage on production
+        uses: appleboy/ssh-action@v1.2.2
+        env:
+          PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH: ${{ secrets.PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH }}
+        with:
+          host: ${{ secrets.PARSPACK_TELEGRAM_SERVER_HOST }}
+          username: ${{ secrets.PARSPACK_TELEGRAM_SERVER_USER }}
+          key_path: ${{ env.DEPLOY_KEY }}
+          envs: PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH
+          script: |
+            cd "$PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH"
+            REGISTRY="${{ inputs.npm_registry }}"
+            if [ -z "$REGISTRY" ] && [ -n "${{ vars.NPM_REGISTRY_DEFAULT }}" ]; then
+              REGISTRY="${{ vars.NPM_REGISTRY_DEFAULT }}"
+            fi
+            make prod-npm-install NPM_REGISTRY="$REGISTRY"
+            make prod-build
+            make prod-up

@@ -1,0 +1,31 @@
+name: Manual Composer Install
+
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: production-manual
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare SSH key
+        uses: ./.github/actions/prepare-ssh
+        with:
+          ssh-private-key: ${{ secrets.PARSPACK_CORE_SERVER_PRIVATE_KEY }}
+
+      - name: Run composer install stage on production
+        uses: appleboy/ssh-action@v1.2.2
+        env:
+          PARSPACK_CORE_SERVER_DEPLOY_PATH: ${{ secrets.PARSPACK_CORE_SERVER_DEPLOY_PATH }}
+        with:
+          host: ${{ secrets.PARSPACK_CORE_SERVER_HOST }}
+          username: ${{ secrets.PARSPACK_CORE_SERVER_USER }}
+          key_path: ${{ env.DEPLOY_KEY }}
+          envs: PARSPACK_CORE_SERVER_DEPLOY_PATH
+          script: |
+            cd "$PARSPACK_CORE_SERVER_DEPLOY_PATH"
+            make prod-composer-install
+            make prod-build
+            make prod-up

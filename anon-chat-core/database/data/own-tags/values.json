@@ -1,0 +1,364 @@
+{
+  "rows": [
+    {
+      "name": "صداقت مهمه",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 10
+    },
+    {
+      "name": "خانواده‌محور",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 20
+    },
+    {
+      "name": "اهل احترام متقابل",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 30
+    },
+    {
+      "name": "استقلال‌طلب",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 40
+    },
+    {
+      "name": "هدف‌گرا",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 50
+    },
+    {
+      "name": "وفادار",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 60
+    },
+    {
+      "name": "صادق با خودم",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 70
+    },
+    {
+      "name": "حامی برابری",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 80
+    },
+    {
+      "name": "اهل گفتگو",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 90
+    },
+    {
+      "name": "رشد فردی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 100
+    },
+    {
+      "name": "اهمیت به اعتماد",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 110
+    },
+    {
+      "name": "اهل مسئولیت‌پذیری",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 120
+    },
+    {
+      "name": "اهمیت به آزادی فردی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 130
+    },
+    {
+      "name": "اهل صبر در روابط",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 140
+    },
+    {
+      "name": "اهمیت به همدلی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 150
+    },
+    {
+      "name": "اهل بخشش",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 160
+    },
+    {
+      "name": "اهمیت به شفافیت",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 170
+    },
+    {
+      "name": "اهل قدردانی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 180
+    },
+    {
+      "name": "اهمیت به سلامت روان",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 190
+    },
+    {
+      "name": "حامی محیط‌زیست",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 200
+    },
+    {
+      "name": "اهمیت به عدالت",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 210
+    },
+    {
+      "name": "اهل کمک به دیگران",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 220
+    },
+    {
+      "name": "اهمیت به تعهد",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 230
+    },
+    {
+      "name": "اهل احترام به حریم خصوصی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 240
+    },
+    {
+      "name": "اهمیت به تعادل کار و زندگی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 250
+    },
+    {
+      "name": "اهل صداقت عاطفی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 260
+    },
+    {
+      "name": "اهمیت به رشد مشترک در رابطه",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 270
+    },
+    {
+      "name": "حامی حقوق حیوانات",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 280
+    },
+    {
+      "name": "اهمیت به یادگیری مداوم",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 290
+    },
+    {
+      "name": "اهل فروتنی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 300
+    },
+    {
+      "name": "اهمیت به خلاقیت",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 310
+    },
+    {
+      "name": "اهل استقلال مالی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 320
+    },
+    {
+      "name": "اهمیت به سلامت جسمی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 330
+    },
+    {
+      "name": "اهل ارتباط باز و صادقانه",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 340
+    },
+    {
+      "name": "اهمیت به اعتماد به نفس سالم",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 350
+    },
+    {
+      "name": "اهل احترام به تفاوت‌ها",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 360
+    },
+    {
+      "name": "اهمیت به معنویت شخصی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 370
+    },
+    {
+      "name": "اهل زندگی بدون قضاوت",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 380
+    },
+    {
+      "name": "اهمیت به دوستی‌های عمیق",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 390
+    },
+    {
+      "name": "اهل حمایت از رویاهای طرف مقابل",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 400
+    },
+    {
+      "name": "اهمیت به شوخ‌طبعی در رابطه",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 410
+    },
+    {
+      "name": "اهل تعهد بلندمدت",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 420
+    },
+    {
+      "name": "اهمیت به گفتگوی سالم در اختلاف‌نظر",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 430
+    },
+    {
+      "name": "اهل قدرشناسی از خانواده",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 440
+    },
+    {
+      "name": "اهمیت به برابری جنسیتی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 450
+    },
+    {
+      "name": "اهل احترام به مرزهای شخصی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 460
+    },
+    {
+      "name": "اهمیت به صداقت در ارتباط آنلاین",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 470
+    },
+    {
+      "name": "اهل زندگی هدفمند",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 480
+    },
+    {
+      "name": "اهمیت به تعادل استقلال و همراهی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 490
+    },
+    {
+      "name": "اهل مثبت‌اندیشی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 500
+    },
+    {
+      "name": "اهمیت به سازگاری",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 510
+    },
+    {
+      "name": "اهل انعطاف در برنامه‌ها",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 520
+    },
+    {
+      "name": "اهمیت به وفاداری در دوستی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 530
+    },
+    {
+      "name": "اهل قدردانی از لحظات کوچک",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 540
+    },
+    {
+      "name": "اهمیت به سلامت رابطه",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 550
+    },
+    {
+      "name": "اهل شفافیت مالی در رابطه",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 560
+    },
+    {
+      "name": "اهمیت به همراهی در سختی‌ها",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 570
+    },
+    {
+      "name": "اهل احترام به انتخاب‌های طرف مقابل",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 580
+    },
+    {
+      "name": "اهمیت به رشد معنوی",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 590
+    },
+    {
+      "name": "اهل زندگی متعادل",
+      "category": "Values",
+      "is_active": true,
+      "sort_order": 600
+    }
+  ]
+}

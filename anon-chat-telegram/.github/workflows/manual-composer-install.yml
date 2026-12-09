@@ -1,0 +1,40 @@
+name: Manual Composer Install
+
+on:
+  workflow_dispatch:
+    inputs:
+      composer_mirror:
+        description: 'Optional Packagist mirror (e.g. https://packagist.ir)'
+        required: false
+        type: string
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: production-manual
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare SSH key
+        uses: ./.github/actions/prepare-ssh
+        with:
+          ssh-private-key: ${{ secrets.PARSPACK_TELEGRAM_SERVER_PRIVATE_KEY }}
+
+      - name: Run composer install stage on production
+        uses: appleboy/ssh-action@v1.2.2
+        env:
+          PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH: ${{ secrets.PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH }}
+        with:
+          host: ${{ secrets.PARSPACK_TELEGRAM_SERVER_HOST }}
+          username: ${{ secrets.PARSPACK_TELEGRAM_SERVER_USER }}
+          key_path: ${{ env.DEPLOY_KEY }}
+          envs: PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH
+          script: |
+            cd "$PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH"
+            MIRROR="${{ inputs.composer_mirror }}"
+            if [ -z "$MIRROR" ] && [ -n "${{ vars.COMPOSER_MIRROR_DEFAULT }}" ]; then
+              MIRROR="${{ vars.COMPOSER_MIRROR_DEFAULT }}"
+            fi
+            make prod-composer-install COMPOSER_MIRROR="$MIRROR"
+            make prod-build
+            make prod-up

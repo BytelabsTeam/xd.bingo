@@ -1,0 +1,111 @@
+openapi: 3.0.3
+info:
+  title: Nahsenas Telegram Platform — Telegram-only Mini App APIs
+  version: "5.17.0"
+  description: |
+    Platform-owned Telegram-only routes after Core contract 5.0.0+ (member product over
+    WebSocket `client-member-rpc`). Product JSON lives on Core via the Mini App WS client —
+    see docs/Core/openapi/swagger.yaml.
+    Auth returns a Core Sanctum member token; the same Bearer authorizes these routes via
+    a server-side token→external_user_id map.
+    Onboarding photo helpers use Bot API + allowlisted Core multipart only — they must not
+    call retired member HTTP (e.g. GET /ai-onboarding/status).
+servers:
+  - url: /api
+security:
+  - miniAppMemberToken: []
+components:
+  securitySchemes:
+    miniAppMemberToken:
+      type: http
+      scheme: bearer
+      description: Core Sanctum member token from POST /api/auth/telegram (minted via Core /account/member-token).
+  schemas:
+    Envelope:
+      type: object
+      properties:
+        success: { type: boolean }
+        message: { type: string, nullable: true }
+        errors: { type: object, nullable: true }
+        data: {}
+paths:
+  /auth/telegram:
+    post:
+      summary: Validate Telegram initData and mint a Core member token
+      description: |
+        First-register referral uses member_sync.referral_code on mint.
+        Returning-member grace apply is Mini App FE via WS RPC (not this BFF).
+      security: []
+      responses:
+        '200':
+          description: '{ token, member? }'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '401':
+          description: Invalid or missing initData
+
+  /miniapp/onboarding/photos/telegram-check:
+    get:
+      summary: Check whether Telegram profile photos are available to import
+      description: |
+        Bot API only. Download cap from Platform nahsenas.max_profile_photos.
+        Does not call Core GET /ai-onboarding/status (retired).
+        Contract 7.3.0: suggestions hide Telegram photos with a clean no-face
+        detect-faces result; detector errors stay visible.
+      responses:
+        '200':
+          description: '{ available, photos[] }'
+
+  /miniapp/onboarding/photos/telegram-import:
+    post:
+      summary: Import Telegram / gallery photos into Core AI onboarding
+      description: |
+        Downloads selected Telegram photos and/or accepts gallery multipart, then
+        POSTs allowlisted Core multipart /ai-onboarding/photos (contract 7.3.0
+        soft-accept: no-face photos persist; Core auto-primaries the first face).
+        Never returns face_preflight_rejected. Empty degrade returns
+        { imported: false } without nested Core status.
+        Primary gallery upload after onboarding is Core-direct HTTP
+        POST /profile/photos/primary (not this BFF).
+      responses:
+        '200':
+          description: '{ imported, status?, photos? }'
+
+  /miniapp/stranger/support/contact:
+    post:
+      summary: Arm Telegram bot support hand-off and close the Mini App
+      description: |
+        Telegram-only. Does not call Core GET /support/session (retired member HTTP).
+      responses:
+        '200':
+          description: '{ session_id, support_url, close_miniapp }'
+
+  /miniapp/stranger/profile/random-search-incomplete-ack:
+    patch:
+      summary: Local ack that the incomplete-profile random-search notice was shown
+      responses:
+        '200':
+          description: Ack stored for this external user
+
+  /miniapp/chat/presence:
+    put:
+      summary: Mark member as viewing a chat session (suppresses Telegram new-message push)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [session_id]
+              properties:
+                session_id: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: '{ ok: true }'
+    delete:
+      summary: Clear chat presence
+      responses:
+        '200':
+          description: '{ ok: true }'

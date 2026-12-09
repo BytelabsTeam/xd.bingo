@@ -1,0 +1,506 @@
+/* ================================================================
+   blue-tick-info.css — صفحه توضیحات تیک آبی
+   ⚠️  نیاز به theme.css دارد — مستقلاً کار نمی‌کند
+   ================================================================ */
+
+/* ── رنگ‌های اختصاصی این صفحه ── */
+:root {
+    --btc:        #4aa8ff;
+    --btc-light:  #7fc0ff;
+    --btc-soft:   rgba(74, 168, 255, 0.10);
+    --btc-border: rgba(74, 168, 255, 0.22);
+    --btc-glow:   rgba(74, 168, 255, 0.22);
+    --btc-deep:   #2281e8;
+}
+
+/* [hidden] override */
+[hidden] { display: none !important; }
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--base-bg);
+    color: var(--base-text);
+    direction: rtl;
+    font-family: "Vazirmatn", "Tahoma", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* نویز بافت — غیرفعال برای تم OLED */
+body::before {
+    display: none;
+}
+
+/* ================================================================
+   HEADER
+   ================================================================ */
+.bti-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--app-header);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.75rem 1rem;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--base-text);
+}
+
+.bti-header-badge {
+    display: inline-flex;
+    align-items: center;
+    color: var(--btc);
+    filter: drop-shadow(0 0 5px var(--btc-glow));
+}
+
+/* ================================================================
+   WRAPPER
+   ================================================================ */
+.bti-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 16px calc(40px + env(safe-area-inset-bottom));
+    position: relative;
+    z-index: 1;
+}
+
+/* ================================================================
+   HERO
+   ================================================================ */
+.bti-hero {
+    text-align: center;
+    padding: 36px 16px 28px;
+    position: relative;
+}
+
+.bti-hero-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--btc-soft);
+    border: 1.5px solid var(--btc-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    color: var(--btc);
+    box-shadow: 0 0 40px var(--btc-glow), 0 0 0 8px rgba(74,168,255,0.05);
+    position: relative;
+    animation: heroIconGlow 3s ease-in-out infinite;
+}
+
+@keyframes heroIconGlow {
+    0%, 100% { box-shadow: 0 0 28px var(--btc-glow), 0 0 0 8px rgba(74,168,255,0.05); }
+    50%       { box-shadow: 0 0 48px rgba(74,168,255,0.35), 0 0 0 14px rgba(74,168,255,0.07); }
+}
+
+.bti-hero-icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(74,168,255,0.15), transparent);
+}
+
+.bti-hero h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--base-text);
+}
+
+.bti-badge-inline {
+    display: inline-flex;
+    align-items: center;
+    color: var(--btc);
+    filter: drop-shadow(0 0 6px var(--btc-glow));
+}
+
+.bti-hero p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--base-muted);
+    line-height: 1.7;
+}
+
+/* ================================================================
+   OPTIONAL NOTICE
+   ================================================================ */
+.bti-optional-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 28px;
+    border-radius: var(--radius-sm);
+    background: rgba(94, 203, 161, 0.08);
+    border: 1px solid rgba(94, 203, 161, 0.22);
+    animation: fadeSlideUp 0.4s 0.1s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.bti-optional-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(94, 203, 161, 0.15);
+    color: var(--success);
+    margin-top: 1px;
+}
+
+.bti-optional-notice strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--success);
+    margin-bottom: 3px;
+}
+
+.bti-optional-notice p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--base-muted);
+    line-height: 1.65;
+}
+
+/* ================================================================
+   SECTIONS
+   ================================================================ */
+.bti-section {
+    margin-bottom: 28px;
+    animation: fadeSlideUp 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.bti-section:nth-child(3) { animation-delay: 0.05s; }
+.bti-section:nth-child(4) { animation-delay: 0.10s; }
+.bti-section:nth-child(5) { animation-delay: 0.15s; }
+.bti-section:nth-child(6) { animation-delay: 0.20s; }
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.bti-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--base-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin: 0 0 12px;
+}
+
+.bti-section-icon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--btc);
+    opacity: 0.85;
+}
+
+/* ================================================================
+   CARDS
+   ================================================================ */
+.bti-card {
+    background: var(--base-surface);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+}
+
+.bti-card::before {
+    display: none;
+}
+
+.bti-card-text {
+    margin: 0 0 14px;
+    font-size: 0.88rem;
+    color: var(--base-muted);
+    line-height: 1.75;
+}
+
+.bti-card-text:last-child { margin-bottom: 0; }
+
+.bti-card-text strong { color: var(--base-text); font-weight: 600; }
+.bti-card-text em     { color: var(--btc-light); font-style: normal; font-weight: 500; }
+
+.bti-card-text--sub {
+    font-size: 0.83rem;
+    padding-top: 12px;
+    border-top: 1px solid rgba(74,168,255,0.10);
+}
+
+/* ── دموی بج ── */
+.bti-demo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: var(--radius-xs);
+    background: var(--btc-soft);
+    border: 1px solid var(--btc-border);
+    margin: 12px 0;
+    width: fit-content;
+}
+
+.bti-demo-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--base-text);
+}
+
+.bti-demo-badge {
+    display: inline-flex;
+    align-items: center;
+    color: var(--btc);
+    filter: drop-shadow(0 0 5px var(--btc-glow));
+}
+
+.bti-demo-label {
+    font-size: 0.72rem;
+    color: var(--btc-light);
+    border: 1px solid var(--btc-border);
+    border-radius: 999px;
+    padding: 2px 8px;
+    margin-right: auto;
+    background: rgba(74,168,255,0.07);
+}
+
+/* ── کارت داستان ── */
+.bti-card--story {
+    background: linear-gradient(145deg, var(--base-surface) 0%, var(--base-surface-2) 100%);
+}
+
+.bti-story-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--btc-border), transparent);
+    margin: 14px 0;
+}
+
+/* ================================================================
+   BENEFITS
+   ================================================================ */
+.bti-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bti-benefit {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    background: var(--base-surface);
+    border: 1px solid rgba(127, 168, 184, 0.10);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.bti-benefit:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+}
+
+.bti-benefit-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bti-benefit-icon--blue {
+    background: rgba(74, 168, 255, 0.12);
+    color: var(--btc);
+    border: 1px solid rgba(74,168,255,0.20);
+}
+
+.bti-benefit-icon--gold {
+    background: rgba(224, 185, 106, 0.12);
+    color: var(--warning);
+    border: 1px solid rgba(224,185,106,0.22);
+}
+
+.bti-benefit-icon--teal {
+    background: var(--primary-soft);
+    color: var(--primary-light);
+    border: 1px solid var(--primary-border);
+}
+
+.bti-benefit-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.bti-benefit-body strong {
+    display: block;
+    font-size: 0.93rem;
+    font-weight: 700;
+    color: var(--base-text);
+    margin-bottom: 4px;
+}
+
+.bti-benefit-body p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--base-muted);
+    line-height: 1.65;
+}
+
+/* ── برچسب عدد (برای ۱۰۰ سکه) ── */
+.bti-benefit-num {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(224,185,106,0.15);
+    color: var(--warning);
+    border: 1px solid rgba(224,185,106,0.25);
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+/* ================================================================
+   PRIVACY NOTE
+   ================================================================ */
+.bti-privacy-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px 14px;
+    margin-bottom: 28px;
+    border-radius: var(--radius-sm);
+    background: var(--base-surface);
+    border: 1px solid rgba(127,168,184,0.12);
+    font-size: 0.78rem;
+    color: var(--base-subtle);
+    line-height: 1.65;
+}
+
+.bti-privacy-note > span {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    color: var(--base-subtle);
+    margin-top: 1px;
+}
+
+.bti-privacy-note p {
+    margin: 0;
+}
+
+.bti-privacy-note strong {
+    color: var(--base-muted);
+    font-weight: 600;
+}
+
+.bti-privacy-note--prominent {
+    margin-top: 16px;
+    margin-bottom: 0;
+    padding: 14px 16px;
+    background: rgba(74, 168, 255, 0.14);
+    border: 2px solid rgba(74, 168, 255, 0.45);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #e8f4ff;
+    line-height: 1.75;
+    box-shadow: 0 0 0 1px rgba(74, 168, 255, 0.12), 0 8px 24px rgba(74, 168, 255, 0.12);
+}
+
+.bti-privacy-note--prominent > span {
+    color: var(--btc-light);
+    margin-top: 2px;
+}
+
+.bti-privacy-note--prominent strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* ================================================================
+   CTA
+   ================================================================ */
+.bti-cta {
+    padding: 0 0 8px;
+}
+
+.bti-cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 17px 20px;
+    border-radius: var(--radius-pill);
+    border: none;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    background: var(--primary);
+    transition: transform 0.15s, opacity 0.15s;
+}
+
+.bti-cta-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.15s;
+}
+
+.bti-cta-btn:hover::after { background: rgba(255,255,255,0.07); }
+.bti-cta-btn:active { transform: scale(0.975); }
+
+.bti-cta-btn > span {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.bti-cta-btn > span + span,
+.bti-cta-btn > span:only-child { position: static; }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 360px) {
+    .bti-hero h1   { font-size: 1.6rem; }
+    .bti-hero-icon { width: 68px; height: 68px; }
+}
+
+/* ── Light mode tweaks ── */
+@media (prefers-color-scheme: light) {
+    .bti-card {
+        border-color: rgba(74,168,255,0.15);
+    }
+    .bti-benefit {
+        border-color: rgba(74,168,255,0.12);
+    }
+}

@@ -1,0 +1,364 @@
+{
+  "rows": [
+    {
+      "name": "دانشجو",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 10
+    },
+    {
+      "name": "فریلنسر",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 20
+    },
+    {
+      "name": "اهل سفر",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 30
+    },
+    {
+      "name": "مینیمالیست",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 40
+    },
+    {
+      "name": "کافه‌گرد",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 50
+    },
+    {
+      "name": "طبیعت‌دوست",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 60
+    },
+    {
+      "name": "اهل کمپینگ",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 70
+    },
+    {
+      "name": "حیوان‌خونگی‌دار",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 80
+    },
+    {
+      "name": "رژیم‌غذایی‌سالم",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 90
+    },
+    {
+      "name": "شب‌های تهران‌گرد",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 100
+    },
+    {
+      "name": "شاغل تمام‌وقت",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 110
+    },
+    {
+      "name": "کارآفرین",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 120
+    },
+    {
+      "name": "دانش‌آموز",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 130
+    },
+    {
+      "name": "مجرد و مستقل",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 140
+    },
+    {
+      "name": "اهل زندگی با خانواده",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 150
+    },
+    {
+      "name": "تنها زندگی می‌کنم",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 160
+    },
+    {
+      "name": "هم‌خونه‌دار",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 170
+    },
+    {
+      "name": "اهل کوهنوردی",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 180
+    },
+    {
+      "name": "اهل دریا رفتن",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 190
+    },
+    {
+      "name": "اهل جنگل‌گردی",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 200
+    },
+    {
+      "name": "شهرنشین پرمشغله",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 210
+    },
+    {
+      "name": "روستایی‌دوست",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 220
+    },
+    {
+      "name": "اهل مسافرت داخلی",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 230
+    },
+    {
+      "name": "اهل مسافرت خارجی",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 240
+    },
+    {
+      "name": "اهل زندگی ساده",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 250
+    },
+    {
+      "name": "اهل تجمل",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 260
+    },
+    {
+      "name": "صرفه‌جو",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 270
+    },
+    {
+      "name": "خرج‌کن راحت",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 280
+    },
+    {
+      "name": "اهل پس‌انداز",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 290
+    },
+    {
+      "name": "اهل سرمایه‌گذاری",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 300
+    },
+    {
+      "name": "اهل کار از خانه",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 310
+    },
+    {
+      "name": "اهل کار در دفتر",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 320
+    },
+    {
+      "name": "اهل شیفت شب",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 330
+    },
+    {
+      "name": "اهل کسب‌وکار آنلاین",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 340
+    },
+    {
+      "name": "اهل تدریس خصوصی",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 350
+    },
+    {
+      "name": "اهل هنرهای دستی",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 360
+    },
+    {
+      "name": "گیاه‌خوار",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 370
+    },
+    {
+      "name": "رژیم کتو",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 380
+    },
+    {
+      "name": "اهل ورزش حرفه‌ای",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 390
+    },
+    {
+      "name": "اهل باشگاه بدنسازی",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 400
+    },
+    {
+      "name": "اهل شنا",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 410
+    },
+    {
+      "name": "اهل فوتسال",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 420
+    },
+    {
+      "name": "اهل دوچرخه‌سواری روزانه",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 430
+    },
+    {
+      "name": "اهل کوچ به شهر جدید",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 440
+    },
+    {
+      "name": "اهل زندگی مجردی",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 450
+    },
+    {
+      "name": "اهل زندگی مشترک آینده",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 460
+    },
+    {
+      "name": "اهل جشن گرفتن کوچیک",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 470
+    },
+    {
+      "name": "اهل مهمونی‌های خانوادگی",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 480
+    },
+    {
+      "name": "اهل دورهمی دوستانه",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 490
+    },
+    {
+      "name": "اهل زندگی آروم",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 500
+    },
+    {
+      "name": "اهل هیجان و تغییر",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 510
+    },
+    {
+      "name": "اهل برنامه‌ریزی آینده",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 520
+    },
+    {
+      "name": "اهل زندگی روز به روز",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 530
+    },
+    {
+      "name": "اهل کار داوطلبانه",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 540
+    },
+    {
+      "name": "اهل فعالیت‌های محیط‌زیستی",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 550
+    },
+    {
+      "name": "اهل بازیافت",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 560
+    },
+    {
+      "name": "اهل خرید محلی",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 570
+    },
+    {
+      "name": "اهل حمایت از کسب‌وکار کوچک",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 580
+    },
+    {
+      "name": "اهل زندگی دیجیتال",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 590
+    },
+    {
+      "name": "اهل قطع ارتباط دوره‌ای از گوشی",
+      "category": "Lifestyle",
+      "is_active": true,
+      "sort_order": 600
+    }
+  ]
+}

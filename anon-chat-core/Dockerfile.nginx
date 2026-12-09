@@ -1,0 +1,10 @@
+ARG DOCKER_REGISTRY=
+
+FROM php AS app
+
+FROM ${DOCKER_REGISTRY}nginx
+
+RUN mkdir -p /var/cache/nginx/location \
+    && chown -R nginx:nginx /var/cache/nginx
+
+COPY --from=app /var/www/html/public /var/www/html/public

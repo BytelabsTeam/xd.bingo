@@ -1,0 +1,51 @@
+services:
+  php:
+    build:
+      target: php-base
+    image: anon-telegram-platform-php:local
+    env_file:
+      - .env.docker
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./:/var/www/html:rw
+      # Keep node_modules off the macOS bind mount (pnpm/OrbStack corruption).
+      - node_modules_data:/var/www/html/node_modules
+      - storage_data:/var/www/html/storage
+      - ./docker/php/99-memory.ini:/etc/php84/conf.d/zzz-memory.ini:ro
+    dns:
+      - 178.22.122.100
+      - 185.51.200.2
+
+  queue:
+    image: anon-telegram-platform-php:local
+    env_file:
+      - .env.docker
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./:/var/www/html:rw
+      - node_modules_data:/var/www/html/node_modules
+      - storage_data:/var/www/html/storage
+      - ./docker/php/99-memory.ini:/etc/php84/conf.d/zzz-memory.ini:ro
+    dns:
+      - 127.0.0.11
+      - 195.177.255.170
+      - 178.239.151.228
+
+  nginx:
+    ports:
+      - "18762:80"
+    volumes:
+      - ./:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - storage_data:/var/www/html/storage
+
+  db:
+    env_file:
+      - .env.docker
+
+volumes:
+  node_modules_data:

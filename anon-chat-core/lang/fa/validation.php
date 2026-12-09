@@ -1,0 +1,41 @@
+<?php
+
+return [
+    'iranian_mobile' => 'لطفاً یک شماره موبایل معتبر ایرانی وارد کنید.',
+    'invalid_verification_code' => 'کد تأیید اشتباه است.',
+    'required' => 'فیلد :attribute الزامی است.',
+    'string' => 'فیلد :attribute باید متن باشد.',
+    'integer' => 'فیلد :attribute باید عدد صحیح باشد.',
+    'boolean' => 'فیلد :attribute باید درست یا نادرست باشد.',
+    'array' => 'فیلد :attribute باید آرایه باشد.',
+    'min' => [
+        'string' => 'فیلد :attribute باید حداقل :min کاراکتر باشد.',
+        'numeric' => 'فیلد :attribute باید حداقل :min باشد.',
+        'array' => 'فیلد :attribute باید حداقل :min مورد داشته باشد.',
+    ],
+    'max' => [
+        'string' => 'فیلد :attribute نباید بیشتر از :max کاراکتر باشد.',
+        'numeric' => 'فیلد :attribute نباید بیشتر از :max باشد.',
+        'array' => 'فیلد :attribute نباید بیشتر از :max مورد داشته باشد.',
+    ],
+    'exists' => 'مقدار انتخاب‌شده برای :attribute معتبر نیست.',
+    'unique' => 'این :attribute قبلاً ثبت شده است.',
+    'date' => 'فیلد :attribute تاریخ معتبری نیست.',
+    'before' => 'فیلد :attribute باید تاریخی قبل از :date باشد.',
+    'after' => 'فیلد :attribute باید تاریخی بعد از :date باشد.',
+    'in' => 'مقدار انتخاب‌شده برای :attribute معتبر نیست.',
+    'email' => 'فیلد :attribute باید یک ایمیل معتبر باشد.',
+    'image' => 'فیلد :attribute باید تصویر باشد.',
+    'file' => 'فیلد :attribute باید فایل باشد.',
+    'mimes' => 'فیلد :attribute باید از نوع: :values باشد.',
+    'display_name_charset' => 'نام نمایشی باید فقط شامل حروف فارسی یا انگلیسی باشد (بدون فاصله، عدد یا علامت).',
+    'attributes' => [
+        'phone' => 'شماره موبایل',
+        'code' => 'کد تأیید',
+        'display_name' => 'نام نمایشی',
+        'gender' => 'جنسیت',
+        'birth_date' => 'تاریخ تولد',
+        'message' => 'پیام',
+        'referral_code' => 'کد معرف',
+    ],
+];

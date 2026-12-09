@@ -1,0 +1,74 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  redis:
+    image: docker.arvancloud.ir/redis
+    restart: unless-stopped
+    logging: *default-logging
+    command: redis-server --maxmemory 32mb --maxmemory-policy allkeys-lru
+
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+      args:
+        ENVIRONMENT: prod
+        GIT_SHA: ${GIT_SHA:-prod}
+        COMPOSER_MIRROR: ${COMPOSER_MIRROR:-}
+        NPM_REGISTRY: ${NPM_REGISTRY:-}
+        VITE_NAHSENAS_CORE_BASE_URL: ${VITE_NAHSENAS_CORE_BASE_URL:-}
+        VITE_NAHSENAS_REALTIME_HOST: ${VITE_NAHSENAS_REALTIME_HOST:-}
+        VITE_NAHSENAS_REALTIME_PORT: ${VITE_NAHSENAS_REALTIME_PORT:-}
+        VITE_NAHSENAS_REALTIME_SCHEME: ${VITE_NAHSENAS_REALTIME_SCHEME:-}
+        VITE_NAHSENAS_REALTIME_AUTH_ENDPOINT: ${VITE_NAHSENAS_REALTIME_AUTH_ENDPOINT:-}
+        VITE_TELEGRAM_MOCK: ${VITE_TELEGRAM_MOCK:-}
+        VITE_APP_NAME: ${VITE_APP_NAME:-}
+    image: anon-telegram-platform-php:${GIT_SHA:-prod}
+    restart: unless-stopped
+    logging: *default-logging
+    depends_on:
+      - redis
+      - db
+
+  queue:
+    image: anon-telegram-platform-php:${GIT_SHA:-prod}
+    restart: unless-stopped
+    logging: *default-logging
+    command: php artisan queue:work --tries=3 --sleep=3
+    depends_on:
+      - redis
+      - db
+
+  nginx:
+    image: docker.arvancloud.ir/nginx
+    restart: unless-stopped
+    logging: *default-logging
+    depends_on:
+      - php
+
+  db:
+    image: docker.arvancloud.ir/mariadb
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE:-anon_telegram_platform}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpass}
+      MARIADB_AUTO_UPGRADE: 1
+    command:
+      [
+        "--character-set-server=utf8mb4",
+        "--collation-server=utf8mb4_unicode_ci",
+        "--bind-address=0.0.0.0",
+        "--skip-name-resolve",
+      ]
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  db_data:
+  storage_data:

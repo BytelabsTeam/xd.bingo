@@ -1,0 +1,193 @@
+/* ================================================================
+   theme.css — design tokens from Telegram Mini App themeParams
+   https://core.telegram.org/bots/webapps#themeparams
+
+   Telegram injects --tg-theme-* on :root; applyTelegramTheme() also
+   syncs them + semantic aliases. Soft variants use color-mix so they
+   track whatever palette the client (or custom theme) provides.
+   ================================================================ */
+
+:root {
+    /*
+     * Fallbacks only when WebApp themeParams are missing (dev outside TG).
+     * Light brutalism defaults — shell chrome is overridden per-tab at runtime.
+     */
+    --tg-theme-bg-color: #E1F8A6;
+    --tg-theme-secondary-bg-color: #ffffff;
+    --tg-theme-text-color: #111111;
+    --tg-theme-hint-color: #555555;
+    --tg-theme-link-color: #7CB518;
+    --tg-theme-button-color: #E1F8A6;
+    --tg-theme-button-text-color: #111111;
+    --tg-theme-header-bg-color: #E1F8A6;
+    --tg-theme-bottom-bar-bg-color: #E1F8A6;
+    --tg-theme-accent-text-color: #7CB518;
+    --tg-theme-section-bg-color: #ffffff;
+    --tg-theme-section-header-text-color: #111111;
+    --tg-theme-section-separator-color: #E1F8A6;
+    --tg-theme-subtitle-text-color: #555555;
+    --tg-theme-destructive-text-color: #e53935;
+
+    /* Brutalism page shells (synced with brutalTheme.ts) — defined first so shell tokens can reference them */
+    --brutal-page-discover: #E1F8A6;
+    --brutal-page-match: #F7A8A8;
+    --brutal-page-profile: #FFB7EB;
+    --brutal-page-edit: #FDBBFF;
+    --brutal-page-desired: #B8F0E8;
+    --brutal-page-wallet: #FFC5F3;
+    --brutal-page-payment: #D4F5E8;
+    --brutal-page-plans: #FFC5F3;
+    --brutal-page-friends: #C5CEF9;
+    --brutal-page-settings: #FFB6F1;
+    --brutal-page-search: #C8D1FF;
+    --brutal-page-inbox: #D1D7FF;
+    --brutal-page-thread: #F0EEFF;
+    --brutal-page-onboarding: #E8E8FF;
+    --brutal-accent: #E1F8A6;
+    --brutal-ink: #111111;
+
+    /*
+     * App shell is owned by the brutalism redesign — NOT Telegram themeParams.
+     * Telegram dark clients still inject navy --tg-theme-bg-color; following that
+     * leaked the old #0e1621 chrome behind pastel pages. Per-tab overrides come
+     * from applyBrutalShellChrome() → --brutal-shell-bg / --base-bg.
+     */
+    --brutal-shell-bg: var(--brutal-page-discover);
+    --base-bg: var(--brutal-shell-bg);
+    --base-surface: #ffffff;
+    --base-surface-2: #ffffff;
+    --base-surface-3: color-mix(in srgb, #111111 12%, var(--base-surface-2));
+    --app-header: var(--brutal-shell-bg);
+    --bottom-bar-bg: var(--brutal-shell-bg);
+    --section-separator: var(--brutal-shell-bg);
+
+    /* ── Text ── */
+    --base-text: #111111;
+    --base-muted: #555555;
+    --base-subtle: #555555;
+    --section-header-text: #111111;
+    --link: #7CB518;
+    --button-text: #111111;
+    --primary-contrast: #111111;
+    --hairline: color-mix(in srgb, var(--base-text) 12%, transparent);
+    --hairline-strong: color-mix(in srgb, var(--base-text) 22%, transparent);
+
+    /* ── Primary / accent (lime CTA — synced with brutalTheme.ts) ── */
+    --primary: var(--brutal-accent);
+    --primary-light: #7CB518;
+    --primary-dark: #9BCF2E;
+    --primary-soft: color-mix(in srgb, var(--primary) 35%, transparent);
+    --primary-border: color-mix(in srgb, #111111 35%, transparent);
+    --primary-glow: color-mix(in srgb, var(--primary) 40%, transparent);
+
+    --accent-blue: #7CB518;
+    --accent-blue-soft: color-mix(in srgb, var(--accent-blue) 18%, transparent);
+
+    --base-accent: var(--primary);
+    --base-accent-light: var(--primary-light);
+    --base-accent-soft: var(--primary-soft);
+    --base-accent-border: var(--primary-border);
+    --base-accent-glow: var(--primary-glow);
+
+    /* ── Status ── */
+    --danger: #e53935;
+    --danger-soft: color-mix(in srgb, var(--danger) 15%, transparent);
+    --danger-border: color-mix(in srgb, var(--danger) 30%, transparent);
+    --like: #e53935;
+    --like-soft: color-mix(in srgb, var(--like) 18%, transparent);
+    --success: #3DDC84;
+    --warning: color-mix(in srgb, var(--primary-light) 40%, #ffd60a);
+    --info: var(--accent-blue);
+
+    /* Typography scale (non-color) */
+    --font-size-base: 18px;
+    --input-font-size: 17px;
+    --text-body: 1rem;
+    --text-body-sm: 0.9rem;
+    --text-caption: 0.78rem;
+
+    /* Shape */
+    --radius-lg: 22px;
+    --radius: 20px;
+    --radius-sm: 14px;
+    --radius-xs: 10px;
+    --radius-pill: 999px;
+
+    --shadow: 0 8px 32px color-mix(in srgb, var(--base-text) 18%, transparent);
+    --shadow-sm: 0 2px 12px color-mix(in srgb, var(--base-text) 14%, transparent);
+
+    /* Layout — synced from Telegram safe areas in TelegramWebAppProvider.
+       Fallback sums device + content insets (notch + Mini App chrome). */
+    --safe-top: var(
+        --app-safe-top,
+        calc(
+            var(--tg-content-safe-area-inset-top, 0px) +
+                var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px))
+        )
+    );
+    /* Breathing gap below Telegram window controls so headers never sit flush
+       against the native minimize/close buttons. */
+    --safe-gap: 10px;
+    --safe-left: var(
+        --app-safe-left,
+        calc(
+            var(--tg-content-safe-area-inset-left, 0px) +
+                var(--tg-safe-area-inset-left, env(safe-area-inset-left, 0px))
+        )
+    );
+    --safe-right: var(
+        --app-safe-right,
+        calc(
+            var(--tg-content-safe-area-inset-right, 0px) +
+                var(--tg-safe-area-inset-right, env(safe-area-inset-right, 0px))
+        )
+    );
+    --header-body-height: 44px;
+    --middle-header-height: 3rem;
+    --chat-header-height: calc(var(--middle-header-height) + var(--safe-top) + var(--safe-gap) + 1rem);
+    --chat-safe-bottom: var(--safe-bottom);
+    --chat-bottom-lift: 0px;
+    --nav-height: 72px;
+    --nav-lift: 12px;
+    /*
+     * Extra clearance above the fixed bottom-nav for the coin stack that sits
+     * on top of the pill (overflows the nav box) + a small breathing gap so
+     * discovery card actions never sit under the chrome.
+     */
+    --nav-coin-clearance: 52px;
+    --brutal-nav-clearance: calc(
+        var(--nav-height) + var(--safe-bottom) + var(--nav-lift, 12px) + var(--nav-coin-clearance)
+    );
+    /* Phone home indicator / system nav — from Telegram safeAreaInset.bottom */
+    --safe-bottom: var(
+        --app-safe-bottom,
+        calc(
+            var(--tg-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) +
+                var(--tg-content-safe-area-inset-bottom, 0px)
+        )
+    );
+    --app-viewport-height: var(--tg-viewport-height, 100dvh);
+    --keyboard-inset: 0px;
+    --shell-max-width: 480px;
+
+    /* Chat wallpaper fallbacks (light — old navy greens removed) */
+    --chat-wallpaper-base: #f0eeff;
+    --chat-wallpaper-base-2: #e8e8ff;
+    --chat-wallpaper-a: hsla(250 55% 72% / 0.45);
+    --chat-wallpaper-b: hsla(28 70% 70% / 0.35);
+    --chat-wallpaper-c: hsla(85 65% 70% / 0.35);
+    --chat-wallpaper-pattern: hsla(250 20% 30% / 0.22);
+    --pattern-intensity: 0.35;
+
+    /* Shared chrome for all brutal page headers */
+    --brutal-header-pad-x: 20px;
+    --brutal-header-btn: 48px;
+    --brutal-header-gap: 12px;
+    --brutal-content-max: 420px;
+
+    font-family: "Vazirmatn", "Tahoma", system-ui, sans-serif;
+}
+
+a {
+    color: var(--link);
+}

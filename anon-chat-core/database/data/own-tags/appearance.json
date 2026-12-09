@@ -1,0 +1,298 @@
+{
+    "rows": [
+        {
+            "name": "قد بلند",
+            "category": "Appearance",
+            "group_slug": "height",
+            "is_active": true,
+            "sort_order": 10
+        },
+        {
+            "name": "قد متوسط",
+            "category": "Appearance",
+            "group_slug": "height",
+            "is_active": true,
+            "sort_order": 20
+        },
+        {
+            "name": "قد کوتاه",
+            "category": "Appearance",
+            "group_slug": "height",
+            "is_active": true,
+            "sort_order": 30
+        },
+        {
+            "name": "ریزنقش",
+            "category": "Appearance",
+            "group_slug": "body_type",
+            "is_active": true,
+            "sort_order": 40
+        },
+        {
+            "name": "هیکل متناسب",
+            "category": "Appearance",
+            "group_slug": "body_type",
+            "is_active": true,
+            "sort_order": 50
+        },
+        {
+            "name": "درشت‌اندام",
+            "category": "Appearance",
+            "group_slug": "body_type",
+            "is_active": true,
+            "sort_order": 60
+        },
+        {
+            "name": "اندام ورزشی",
+            "category": "Appearance",
+            "group_slug": "body_type",
+            "is_active": true,
+            "sort_order": 70
+        },
+        {
+            "name": "عضلانی",
+            "category": "Appearance",
+            "group_slug": "body_type",
+            "is_active": true,
+            "sort_order": 80
+        },
+        {
+            "name": "لاغر و خوش‌فرم",
+            "category": "Appearance",
+            "group_slug": "body_type",
+            "is_active": true,
+            "sort_order": 90
+        },
+        {
+            "name": "پوست روشن",
+            "category": "Appearance",
+            "group_slug": "skin_tone",
+            "is_active": true,
+            "sort_order": 100
+        },
+        {
+            "name": "پوست گندمی",
+            "category": "Appearance",
+            "group_slug": "skin_tone",
+            "is_active": true,
+            "sort_order": 110
+        },
+        {
+            "name": "پوست برنزه",
+            "category": "Appearance",
+            "group_slug": "skin_tone",
+            "is_active": true,
+            "sort_order": 120
+        },
+        {
+            "name": "پوست تیره",
+            "category": "Appearance",
+            "group_slug": "skin_tone",
+            "is_active": true,
+            "sort_order": 130
+        },
+        {
+            "name": "چشم مشکی",
+            "category": "Appearance",
+            "group_slug": "eye_color",
+            "is_active": true,
+            "sort_order": 140
+        },
+        {
+            "name": "چشم عسلی",
+            "category": "Appearance",
+            "group_slug": "eye_color",
+            "is_active": true,
+            "sort_order": 150
+        },
+        {
+            "name": "چشم سبز",
+            "category": "Appearance",
+            "group_slug": "eye_color",
+            "is_active": true,
+            "sort_order": 160
+        },
+        {
+            "name": "چشم رنگی",
+            "category": "Appearance",
+            "group_slug": "eye_color",
+            "is_active": true,
+            "sort_order": 170
+        },
+        {
+            "name": "موی کوتاه",
+            "category": "Appearance",
+            "group_slug": "hair",
+            "is_active": true,
+            "sort_order": 180
+        },
+        {
+            "name": "موی بلند",
+            "category": "Appearance",
+            "group_slug": "hair",
+            "is_active": true,
+            "sort_order": 190
+        },
+        {
+            "name": "موی فر",
+            "category": "Appearance",
+            "group_slug": "hair",
+            "is_active": true,
+            "sort_order": 200
+        },
+        {
+            "name": "موی صاف",
+            "category": "Appearance",
+            "group_slug": "hair",
+            "is_active": true,
+            "sort_order": 210
+        },
+        {
+            "name": "موی مواج",
+            "category": "Appearance",
+            "group_slug": "hair",
+            "is_active": true,
+            "sort_order": 220
+        },
+        {
+            "name": "کچل",
+            "category": "Appearance",
+            "group_slug": "hair",
+            "is_active": true,
+            "sort_order": 230
+        },
+        {
+            "name": "بدون ریش",
+            "category": "Appearance",
+            "group_slug": "beard",
+            "is_active": true,
+            "sort_order": 240
+        },
+        {
+            "name": "ته‌ریش",
+            "category": "Appearance",
+            "group_slug": "beard",
+            "is_active": true,
+            "sort_order": 250
+        },
+        {
+            "name": "ریش کوتاه",
+            "category": "Appearance",
+            "group_slug": "beard",
+            "is_active": true,
+            "sort_order": 260
+        },
+        {
+            "name": "ریش بلند",
+            "category": "Appearance",
+            "group_slug": "beard",
+            "is_active": true,
+            "sort_order": 270
+        },
+        {
+            "name": "بدون آرایش",
+            "category": "Appearance",
+            "group_slug": "makeup",
+            "is_active": true,
+            "sort_order": 280
+        },
+        {
+            "name": "آرایش ملایم",
+            "category": "Appearance",
+            "group_slug": "makeup",
+            "is_active": true,
+            "sort_order": 290
+        },
+        {
+            "name": "آرایش زیاد",
+            "category": "Appearance",
+            "group_slug": "makeup",
+            "is_active": true,
+            "sort_order": 300
+        },
+        {
+            "name": "تیپ اسپرت",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 310
+        },
+        {
+            "name": "تیپ رسمی",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 320
+        },
+        {
+            "name": "استایل خیابانی",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 330
+        },
+        {
+            "name": "استایل مینیمال",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 340
+        },
+        {
+            "name": "استایل کژوال",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 350
+        },
+        {
+            "name": "استایل روزمره",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 360
+        },
+        {
+            "name": "ساده و شیک",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 370
+        },
+        {
+            "name": "کلاسیک",
+            "category": "Appearance",
+            "group_slug": "style",
+            "is_active": true,
+            "sort_order": 380
+        },
+        {
+            "name": "تاتو دارم",
+            "category": "Appearance",
+            "group_slug": "tattoo",
+            "is_active": true,
+            "sort_order": 390
+        },
+        {
+            "name": "تاتو ندارم",
+            "category": "Appearance",
+            "group_slug": "tattoo",
+            "is_active": true,
+            "sort_order": 400
+        },
+        {
+            "name": "پیرسینگ دارم",
+            "category": "Appearance",
+            "group_slug": "piercing",
+            "is_active": true,
+            "sort_order": 410
+        },
+        {
+            "name": "پیرسینگ ندارم",
+            "category": "Appearance",
+            "group_slug": "piercing",
+            "is_active": true,
+            "sort_order": 420
+        }
+    ]
+}

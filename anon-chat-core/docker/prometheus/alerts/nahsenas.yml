@@ -1,0 +1,155 @@
+groups:
+  - name: nahsenas_api
+    rules:
+      - alert: NahsenasHigh5xxRate
+        expr: |
+          (
+            sum(rate(nahsenas_http_requests_total{status_class="5xx"}[5m]))
+            /
+            sum(rate(nahsenas_http_requests_total[5m]))
+          ) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High HTTP 5xx error rate"
+          description: "More than 1% of HTTP requests are returning 5xx for the last 5 minutes."
+
+      - alert: NahsenasHighP95Latency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(nahsenas_http_request_duration_seconds_bucket[5m])) by (le)
+          ) > 2
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High HTTP p95 latency"
+          description: "HTTP p95 latency has exceeded 2 seconds for 10 minutes."
+
+  - name: nahsenas_compute
+    rules:
+      - alert: NahsenasPhpFpmListenQueue
+        expr: phpfpm_listen_queue > 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "PHP-FPM listen queue is backing up"
+          description: "phpfpm_listen_queue > 0 for 2 minutes — workers may be saturated."
+
+  - name: nahsenas_queue
+    rules:
+      - alert: NahsenasQueueBacklogMatching
+        expr: nahsenas_queue_depth{queue="core_matching_random_match_process"} > 50
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Random match queue backlog is high"
+          description: "core_matching_random_match_process depth has exceeded 50 for 5 minutes."
+
+      - alert: NahsenasQueueBacklogWebhook
+        expr: nahsenas_queue_depth{queue="core_integration_webhook_dispatch"} > 200
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Integration webhook retry backlog is high"
+          description: "core_integration_webhook_dispatch depth has exceeded 200 for 5 minutes."
+
+      - alert: NahsenasQueueBacklogOther
+        expr: |
+          nahsenas_queue_depth{queue=~"core_direct_request_expire|core_admin_broadcast_deliver|core_admin_face_detection_scan|core_chat_cold_side_effects"} > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Action queue backlog is high ({{ $labels.queue }})"
+          description: "{{ $labels.queue }} depth has exceeded 100 for 5 minutes."
+
+      - alert: NahsenasRealtimeQueueBacklogWarn
+        expr: nahsenas_queue_depth{queue="core_realtime_broadcast"} > 50
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Realtime broadcast queue backlog is elevated"
+          description: "core_realtime_broadcast depth has exceeded 50 for 2 minutes — chat WS delivery may lag."
+
+      - alert: NahsenasRealtimeQueueBacklog
+        expr: nahsenas_queue_depth{queue="core_realtime_broadcast"} > 100
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Realtime broadcast queue backlog is critical"
+          description: "core_realtime_broadcast depth has exceeded 100 for 1 minute — scale NAHSENAS_QUEUE_WORKERS_REALTIME_BROADCAST or add queue replicas."
+
+      - alert: NahsenasChatPersistLatencyHigh
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum(rate(nahsenas_chat_persist_latency_seconds_bucket[5m])) by (le)
+          ) > 2
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High chat persist latency (accept to ChatMessagePersisted)"
+          description: "p95 chat_persist_latency_seconds exceeded 2s for 10 minutes — check core_chat_cold_side_effects workers and Reverb load."
+
+      - alert: NahsenasQueueJobFailures
+        expr: sum(rate(nahsenas_queue_jobs_total{status="failed"}[5m])) > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Queue jobs are failing"
+          description: "At least one queue job failure per second (5m rate) detected."
+
+  - name: nahsenas_integration
+    rules:
+      - alert: NahsenasWebhookSyncFailures
+        expr: sum(rate(nahsenas_integration_webhook_sync_failures_total[5m])) > 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Integration webhook sync failures"
+          description: "Webhook sync failures are occurring — events are being queued for retry."
+
+      - alert: NahsenasWebhookLowSuccessRate
+        expr: |
+          (
+            sum(rate(nahsenas_integration_webhook_http_requests_total{status_class="2xx"}[5m])) by (platform)
+            /
+            sum(rate(nahsenas_integration_webhook_http_requests_total[5m])) by (platform)
+          ) < 0.95
+          and
+          sum(rate(nahsenas_integration_webhook_http_requests_total[5m])) by (platform) > 0.01
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low webhook success rate for {{ $labels.platform }}"
+          description: "Webhook HTTP success rate for platform {{ $labels.platform }} is below 95%."
+
+  - name: nahsenas_database
+    rules:
+      - alert: NahsenasDbOtherHighRate
+        expr: |
+          (
+            sum(rate(nahsenas_db_query_duration_by_table_seconds_count{table_group="other"}[5m]))
+            /
+            sum(rate(nahsenas_db_query_duration_by_table_seconds_count[5m]))
+          ) > 0.1
+          and
+          sum(rate(nahsenas_db_query_duration_by_table_seconds_count[5m])) > 0.1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High share of unclassified DB queries (table_group=other)"
+          description: "More than 10% of DB queries map to table_group=other — check monitoring.db_table_whitelist."

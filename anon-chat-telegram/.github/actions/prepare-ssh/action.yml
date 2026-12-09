@@ -1,0 +1,30 @@
+name: Prepare SSH key
+description: Write and validate the deploy SSH private key for appleboy/ssh-action
+inputs:
+  ssh-private-key:
+    description: PEM or OpenSSH private key
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SSH_PRIVATE_KEY: ${{ inputs.ssh-private-key }}
+      run: |
+        set -euo pipefail
+
+        if [ -z "$SSH_PRIVATE_KEY" ]; then
+          echo "::error::SSH private key secret is empty. Add PARSPACK_TELEGRAM_SERVER_PRIVATE_KEY to this job's environment secrets."
+          exit 1
+        fi
+
+        deploy_key="${RUNNER_TEMP}/deploy_key"
+        printf '%s\n' "$SSH_PRIVATE_KEY" | tr -d '\r' > "$deploy_key"
+        chmod 600 "$deploy_key"
+
+        if ! ssh-keygen -y -f "$deploy_key" > /dev/null 2>&1; then
+          echo "::error::SSH private key is invalid. Paste the full key with BEGIN/END lines, without quotes or base64 encoding."
+          exit 1
+        fi
+
+        echo "DEPLOY_KEY=$deploy_key" >> "$GITHUB_ENV"

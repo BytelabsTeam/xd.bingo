@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" fill="#1a2830"/>
+  <!-- Ghost body -->
+  <path
+    d="M60 28c-16 0-28 12.5-28 28v36c0 2.2 1.5 3.2 3.2 2.2 3.2-1.8 5.8-1.8 9 0 3.2 1.8 5.8 1.8 9 0 3.2-1.8 5.8-1.8 9 0 3.2 1.8 5.8 1.8 9 0 3.2-1.8 5.8-1.8 9 0 1.7 1 3.2 0 3.2-2.2V56c0-15.5-12-28-28-28z"
+    fill="#3d5560"
+  />
+  <!-- Eyes -->
+  <circle cx="50" cy="54" r="5.5" fill="#1a2830"/>
+  <circle cx="70" cy="54" r="5.5" fill="#1a2830"/>
+  <!-- Eye highlights -->
+  <circle cx="52" cy="52" r="1.8" fill="#5a7380"/>
+  <circle cx="72" cy="52" r="1.8" fill="#5a7380"/>
+  <!-- Soft mouth -->
+  <path
+    d="M54 66c2.5 3.5 9.5 3.5 12 0"
+    stroke="#1a2830"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    fill="none"
+  />
+</svg>

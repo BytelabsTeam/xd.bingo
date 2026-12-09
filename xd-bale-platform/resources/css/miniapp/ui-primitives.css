@@ -1,0 +1,1717 @@
+/* ================================================================
+   ui-primitives.css — shared Dategram-style UI building blocks
+   ================================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    font-family: "Vazirmatn", "Tahoma", system-ui, sans-serif;
+}
+
+html {
+    font-size: var(--font-size-base);
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: var(--app-viewport-height);
+    max-height: var(--app-viewport-height);
+    overflow: hidden;
+    background: var(--brutal-shell-bg, var(--base-bg));
+    color: var(--base-text);
+    direction: rtl;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/*
+ * Mixed Persian + Latin fix.
+ * Many screens keep direction:ltr for chrome (back on physical left) and only
+ * use text-align:right — that aligns glyphs but keeps an LTR bidi base, so
+ * FA/EN mixes reorder wrong. Leaf copy needs an isolated RTL embedding.
+ * Do NOT put direction:rtl on flex/grid chrome rows (it mirrors children).
+ */
+:where(
+    p,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    label,
+    legend,
+    blockquote,
+    figcaption,
+    dd,
+    dt,
+    textarea,
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="password"],
+    input:not([type])
+) {
+    direction: rtl;
+    unicode-bidi: isolate;
+}
+
+:where(
+    [class$="__text"],
+    [class$="__label"],
+    [class$="__desc"],
+    [class$="__title"],
+    [class$="__subtitle"],
+    [class$="__name"],
+    [class$="__meta"],
+    [class$="__hint"],
+    [class$="__copy"],
+    [class$="__empty"],
+    [class$="__why"],
+    [class$="__bio"],
+    [class$="__message"],
+    [class$="__caption"],
+    [class$="__helper"],
+    [class$="__error"],
+    [class$="__value"],
+    [class$="__amount"],
+    [class$="__tag"],
+    [class$="__mbti"],
+    [class$="__place"],
+    [class$="__tx-body"],
+    [class$="__blocked-copy"],
+    [class$="__plan-price"],
+    [class$="__menu-item"],
+    [class$="__option-label"],
+    [class*="__header-title"],
+    .menu-row__label,
+    .menu-row__desc,
+    .settings-option__label,
+    .alert-toast__text,
+    .like-notification__title,
+    .like-notification__subtitle,
+    .dc-brutal-card__info,
+    .tpm-cta-stack,
+    .tpm-why
+) {
+    direction: rtl;
+    unicode-bidi: isolate;
+}
+
+/* User-authored / chat lines: base from first strong character */
+:where(.chat-bubble__text, .ai-ob-bubble__text) {
+    direction: rtl;
+    unicode-bidi: plaintext;
+}
+
+#root {
+    height: var(--app-viewport-height);
+    max-height: var(--app-viewport-height);
+    overflow: hidden;
+    background: var(--brutal-shell-bg, var(--base-bg));
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+}
+
+::selection {
+    background: transparent;
+}
+
+::-moz-selection {
+    background: transparent;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+    -moz-user-select: text !important;
+    -webkit-touch-callout: default;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="range"]):not([type="color"]),
+textarea,
+select {
+    font-size: var(--input-font-size);
+}
+
+input::selection,
+textarea::selection,
+[contenteditable="true"]::selection {
+    background: color-mix(in srgb, var(--primary) 35%, transparent);
+    color: inherit;
+}
+
+input::-moz-selection,
+textarea::-moz-selection,
+[contenteditable="true"]::-moz-selection {
+    background: color-mix(in srgb, var(--primary) 35%, transparent);
+    color: inherit;
+}
+
+img,
+video {
+    -webkit-user-drag: none;
+    user-drag: none;
+}
+
+/* Hide scrollbars app-wide — scrolling still works, the bar is just not drawn.
+   The only place a scrollbar is intentionally shown is the chat message list
+   (see .chat-list in chat.css), which opts back in. */
+* {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    background: transparent;
+}
+
+/* ── Safe area spacer (no title header) ── */
+.app-safe-zone {
+    height: calc(var(--safe-top) + var(--safe-gap));
+    flex-shrink: 0;
+    width: 100%;
+    max-width: var(--shell-max-width);
+    margin: 0 auto;
+    pointer-events: none;
+    background: var(--app-header, var(--chat-header-bg, var(--chat-bg, var(--base-bg))));
+}
+
+/* ── App shell ── */
+.app-shell {
+    max-width: var(--shell-max-width);
+    margin: 0 auto;
+    min-height: calc(var(--app-viewport-height) - var(--safe-top) - var(--safe-gap));
+    max-height: calc(var(--app-viewport-height) - var(--safe-top) - var(--safe-gap));
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Bottom nav floats over content — no theme-colored chrome strip under the shell.
+   Scroll clearance lives in content padding (or per-screen padding for full-bleed). */
+.app-shell--with-nav {
+    padding-bottom: 0;
+}
+
+.app-shell--with-nav .app-shell__content {
+    padding-bottom: calc(12px + var(--nav-height) + var(--safe-bottom) + var(--nav-lift, 12px));
+}
+
+/* Full-bleed tabs paint edge-to-edge and clear the floating nav themselves. */
+.app-shell--with-nav.app-shell--full-bleed .app-shell__content {
+    padding-bottom: 0;
+}
+
+.app-shell--no-header {
+    min-height: calc(var(--app-viewport-height) - var(--safe-top) - var(--safe-gap));
+}
+
+/* Full-bleed screens (single profile, card discovery) render no SafeAreaTop
+   spacer, so the shell must reclaim the safe-top + safe-gap it normally yields
+   to that spacer. Otherwise the shell stays shorter than the viewport and,
+   being top-aligned, leaves that height as an empty gap at the bottom — which
+   pushed the profile action buttons up off the bottom edge. */
+.app-shell--full-bleed {
+    min-height: var(--app-viewport-height);
+    max-height: var(--app-viewport-height);
+}
+
+/* Brutal full-bleed tabs own their horizontal inset — don’t stack shell pad on top. */
+.app-shell--full-bleed .app-shell__content {
+    padding-inline: 0;
+    padding-top: 0;
+}
+
+.app-shell__content {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 16px 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ── Header ── */
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--app-header);
+    padding: calc(var(--safe-top) + var(--safe-gap)) var(--header-pad-right) 0 var(--header-pad-left);
+    box-sizing: border-box;
+}
+
+.app-header__row {
+    height: var(--header-body-height);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.header-back-btn,
+.header-close-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 4px;
+    border: none;
+    background: transparent;
+    color: var(--base-text);
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.header-back-btn:active,
+.header-close-btn:active {
+    opacity: 0.65;
+}
+
+.header-title {
+    flex: 1;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--base-text);
+    letter-spacing: -0.01em;
+}
+
+.header-spacer {
+    width: 44px;
+    flex-shrink: 0;
+}
+
+/* ── Screens ── */
+.screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+    animation: screenIn 0.22s ease-out both;
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Surfaces ── */
+.surface {
+    background: var(--base-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.surface-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.surface-group + .surface-group {
+    margin-top: 12px;
+}
+
+/* ── Buttons ── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: var(--radius-pill);
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.12s;
+    text-decoration: none;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--button-text);
+}
+
+.btn-primary:hover {
+    background: var(--primary-light);
+}
+
+.btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-ghost {
+    background: var(--base-surface-2);
+    color: var(--base-text);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--base-text);
+    border: 1px solid var(--hairline-strong);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* ── Menu rows ── */
+.menu-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 16px;
+    border: none;
+    background: transparent;
+    color: var(--base-text);
+    cursor: pointer;
+    text-align: right;
+    direction: rtl;
+    unicode-bidi: isolate;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+/* Title-only rows: match height of rows that include a description */
+.menu-row:not(:has(.menu-row__desc)) {
+    padding-block: 24px;
+}
+
+.menu-row + .menu-row,
+.menu-row + .menu-divider {
+    border-top: 1px solid var(--hairline);
+}
+
+.menu-row__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: var(--base-muted);
+    flex-shrink: 0;
+}
+
+.menu-row__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.menu-row__label {
+    display: block;
+    font-weight: 500;
+}
+
+.menu-row__desc {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.8rem;
+    color: var(--base-muted);
+}
+
+.menu-row__meta {
+    font-size: 0.85rem;
+    color: var(--base-muted);
+    flex-shrink: 0;
+}
+
+.menu-row__chevron {
+    color: var(--base-subtle);
+    flex-shrink: 0;
+}
+
+/* ── Segmented control ── */
+.segmented {
+    display: flex;
+    background: var(--base-surface);
+    border-radius: var(--radius-pill);
+    padding: 4px;
+    gap: 4px;
+}
+
+.segmented__item {
+    flex: 1;
+    min-height: 40px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--base-text);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.segmented__item--active {
+    background: var(--base-surface-2);
+}
+
+/* ── Chips ── */
+.chips-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 8px;
+    scrollbar-width: none;
+}
+
+.chips-row::-webkit-scrollbar {
+    display: none;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    background: var(--base-surface);
+    color: var(--base-text);
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.chip--active {
+    background: var(--base-surface-2);
+}
+
+.chip__badge {
+    font-size: 0.78rem;
+    color: var(--base-muted);
+}
+
+/* ── Empty state ── */
+.empty-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 56px 24px;
+    min-height: 320px;
+}
+
+/* Use inside block-level parents (e.g. the discovery panel) that don't stretch
+   as a flex column, so the empty state fills the visible screen area and its
+   content stays vertically centered instead of clinging to the top. */
+.empty-state--fill {
+    min-height: calc(var(--app-viewport-height) - var(--safe-top) - var(--safe-bottom) - var(--nav-height) - 32px);
+}
+
+/* Card-discovery viewport is a fixed, fully-sized box — fill it exactly. */
+.dc-viewport .empty-state--fill {
+    min-height: 100%;
+    height: 100%;
+}
+
+/* Soft circular halo behind the glyph so the empty state feels intentional and
+   branded rather than like a missing/broken screen. */
+.empty-state__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 108px;
+    height: 108px;
+    margin-bottom: 22px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 42%, var(--base-accent-soft) 0%, rgba(0, 0, 0, 0) 72%),
+        var(--base-surface-2);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+        0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.empty-state__icon-glyph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    color: var(--base-accent);
+    opacity: 0.92;
+}
+
+.empty-state__icon-glyph > svg {
+    width: 100%;
+    height: 100%;
+}
+
+.empty-state__title {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--base-text);
+}
+
+.empty-state__desc {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--base-muted);
+    max-width: 300px;
+}
+
+.empty-state__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 26px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.empty-state__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--base-accent);
+    color: var(--button-text);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 22px var(--base-accent-glow);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.empty-state__cta:active {
+    transform: translateY(1px) scale(0.99);
+    filter: brightness(0.97);
+    box-shadow: 0 4px 12px var(--base-accent-glow);
+}
+
+.empty-state__cta--ghost {
+    background: transparent;
+    color: var(--base-accent);
+    box-shadow: 0 0 0 1px var(--base-accent-border) inset;
+}
+
+.empty-state__cta--ghost:active {
+    background: var(--base-accent-soft);
+    box-shadow: 0 0 0 1px var(--base-accent-border) inset;
+}
+
+.empty-state__cta-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+}
+
+.empty-state__cta-icon > svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* ── Server-down gate (Core unreachable on startup) ── */
+.server-down {
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 26px calc(40px + var(--safe-bottom));
+    min-height: calc(var(--app-viewport-height) - var(--safe-top));
+}
+
+.server-down__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 340px;
+    animation: screenIn 0.28s ease-out both;
+}
+
+.server-down__icon {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 26px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 40%, var(--base-accent-soft) 0%, rgba(0, 0, 0, 0) 70%),
+        var(--base-surface-2);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+        0 14px 34px rgba(0, 0, 0, 0.3);
+    animation: serverDownFloat 3.4s ease-in-out infinite;
+}
+
+.server-down__icon > svg {
+    width: 64px;
+    height: 64px;
+}
+
+.server-down__rack {
+    fill: none;
+    stroke: var(--base-muted);
+    stroke-width: 3.5;
+}
+
+.server-down__slot {
+    stroke: var(--base-muted);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    opacity: 0.5;
+}
+
+.server-down__led {
+    fill: var(--danger);
+    animation: serverDownBlink 1.4s ease-in-out infinite;
+}
+
+.server-down__bolt {
+    fill: var(--base-accent);
+    stroke: var(--base-bg);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.server-down__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--base-text);
+    margin-bottom: 12px;
+}
+
+.server-down__desc {
+    font-size: 0.92rem;
+    line-height: 1.85;
+    color: var(--base-muted);
+    margin-bottom: 28px;
+}
+
+.server-down__retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--base-accent);
+    color: var(--button-text);
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 26px var(--base-accent-glow);
+    transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+}
+
+.server-down__retry:active {
+    transform: translateY(1px) scale(0.99);
+    filter: brightness(0.97);
+}
+
+.server-down__retry:disabled {
+    opacity: 0.65;
+    cursor: default;
+    box-shadow: none;
+}
+
+@keyframes serverDownFloat {
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes serverDownBlink {
+    50% {
+        opacity: 0.25;
+    }
+}
+
+/* ── Telegram entry gate (opened outside Telegram) ──
+   Shares the server-down gate's layout/typography; only the icon accent differs. */
+.telegram-gate {
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 26px calc(40px + var(--safe-bottom));
+    min-height: calc(var(--app-viewport-height) - var(--safe-top));
+}
+
+.telegram-gate__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 340px;
+    animation: screenIn 0.28s ease-out both;
+}
+
+.telegram-gate__icon {
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 26px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 50% 40%, var(--base-accent-soft) 0%, rgba(0, 0, 0, 0) 70%),
+        var(--base-surface-2);
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+        0 14px 34px rgba(0, 0, 0, 0.3);
+    animation: serverDownFloat 3.4s ease-in-out infinite;
+}
+
+.telegram-gate__icon > svg {
+    width: 66px;
+    height: 66px;
+}
+
+.telegram-gate__disc {
+    fill: var(--base-accent);
+    opacity: 0.16;
+}
+
+.telegram-gate__paper {
+    fill: var(--base-accent);
+}
+
+.telegram-gate__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--base-text);
+    margin-bottom: 12px;
+}
+
+.telegram-gate__desc {
+    font-size: 0.92rem;
+    line-height: 1.85;
+    color: var(--base-muted);
+    margin-bottom: 28px;
+}
+
+.telegram-gate__retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--base-accent);
+    color: var(--button-text);
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 26px var(--base-accent-glow);
+    transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+}
+
+.telegram-gate__retry:active {
+    transform: translateY(1px) scale(0.99);
+    filter: brightness(0.97);
+}
+
+.telegram-gate__retry:disabled {
+    opacity: 0.65;
+    cursor: default;
+    box-shadow: none;
+}
+
+/* ── Opener chips (ready-made ice-breakers) — neubrutalism ── */
+.opener-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.opener-chip {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 7px 12px;
+    border: 2px solid #111;
+    border-radius: 999px;
+    background: #FEF9E7;
+    color: #111;
+    box-shadow: 2px 2px 0 #111;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.opener-chip:active:not(:disabled) {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 #111;
+}
+
+.opener-chip:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.opener-chip.is-selected {
+    background: #E1F8A6;
+}
+
+/* In the composer the chips sit in a single horizontally-scrollable row so they
+   never push the input around on a small screen. */
+.opener-chips--composer {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 8px;
+    padding: 10px 14px 4px;
+    background: #fff;
+}
+
+.opener-chips--composer::-webkit-scrollbar {
+    display: none;
+}
+
+.opener-chips--composer .opener-chip {
+    flex-shrink: 0;
+}
+
+/* ── Promo card ── */
+.promo-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: var(--base-surface);
+    border-radius: var(--radius-lg);
+}
+
+.promo-card__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.promo-card__title {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.promo-card__desc {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--base-muted);
+}
+
+.promo-card__action {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    border: none;
+    background: var(--primary);
+    color: var(--button-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* ── Bottom nav ──
+   Anchored to the viewport bottom; Telegram device safe-area (home indicator /
+   system nav) is applied as padding so the pill never sits under phone buttons. */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: var(--shell-max-width);
+    height: calc(var(--nav-height) + var(--safe-bottom) + var(--nav-lift, 12px));
+    padding: 0 16px calc(var(--safe-bottom) + var(--nav-lift, 12px));
+    background: transparent;
+    border-top: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 40;
+    pointer-events: none;
+    overflow: visible;
+    box-sizing: border-box;
+}
+
+.bottom-nav[hidden] {
+    display: none !important;
+}
+
+.bottom-nav__cluster {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.bottom-nav__coin {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: -2.5px;
+    padding: 5px 10px 8px;
+    background: #fff;
+    border: 2.5px solid #111;
+    border-bottom: none;
+    border-radius: 16px 16px 0 0;
+    pointer-events: auto;
+    box-sizing: border-box;
+}
+
+.bottom-nav--brutal .bottom-nav__pill {
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+    width: 100%;
+    max-width: 360px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Keep visual LTR tab order even though the app shell is RTL. */
+    direction: ltr;
+    padding: 0 6px;
+    background: #fff;
+    border: 2.5px solid #111;
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 #111;
+}
+
+.bottom-nav__coin .discovery-coin-bar,
+.bottom-nav__coin .discovery-coin-bar--brutal,
+.bottom-nav__coin .discovery-coin-bar--nav {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    gap: 6px;
+    align-items: center;
+}
+
+.bottom-nav__coin .discovery-coin-bar__icon-wrap {
+    margin-inline-end: 0;
+}
+
+.bottom-nav__coin .discovery-coin-bar__track,
+.bottom-nav__coin .discovery-coin-bar--brutal .discovery-coin-bar__track {
+    min-width: 48px;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: #E8E8E8;
+    border: none;
+    box-shadow: none;
+}
+
+.bottom-nav__coin .discovery-coin-bar__icon {
+    width: 28px;
+    height: 28px;
+    filter: none;
+}
+
+.bottom-nav__coin .discovery-coin-bar__value {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #333;
+    padding-top: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.bottom-nav__coin .discovery-coin-bar__add {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: #3DDC84;
+    color: #fff;
+    box-shadow: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.bottom-nav__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    border: none;
+    background: transparent;
+    color: #111;
+    cursor: pointer;
+    padding: 6px 2px;
+    min-height: 44px;
+    min-width: 0;
+}
+
+.bottom-nav__item--active {
+    color: #111;
+}
+
+.bottom-nav__icon-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 40px;
+    border-radius: 14px;
+    transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.bottom-nav__item--active .bottom-nav__icon-wrap {
+    background: #E0E0E0;
+}
+
+.bottom-nav__icon {
+    width: 24px;
+    height: 24px;
+    display: block;
+    flex-shrink: 0;
+    color: #111;
+}
+
+.bottom-nav__item--active .bottom-nav__icon {
+    transform: none;
+}
+
+.bottom-nav__avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #111;
+    display: block;
+    background: #ddd;
+}
+
+.coin-balance-badge {
+    position: absolute;
+    top: -7px;
+    inset-inline-end: -6px;
+    transform: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    max-width: 48px;
+    height: 16px;
+    padding: 0 5px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, var(--warning) 0%, #F5A623 55%, #E8940A 100%);
+    color: #1A1200;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    border: 1.5px solid var(--base-bg);
+    box-shadow: 0 2px 8px rgba(255, 214, 10, 0.35);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.coin-balance-badge--md {
+    height: 18px;
+    padding: 0 6px;
+    font-size: 11px;
+    max-width: 64px;
+}
+
+.coin-balance-badge__icon {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    object-fit: contain;
+    display: block;
+}
+
+.coin-balance-badge--md .coin-balance-badge__icon {
+    width: 12px;
+    height: 12px;
+}
+
+.coin-balance-badge__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.coin-balance-badge--pulse {
+    animation: coinBalancePulse 500ms ease;
+}
+
+@keyframes coinBalancePulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(255, 214, 10, 0.35);
+    }
+    40% {
+        transform: scale(1.12);
+        box-shadow: 0 2px 14px rgba(255, 214, 10, 0.55);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(255, 214, 10, 0.35);
+    }
+}
+
+/* ── Coin cost chip (price inside CTAs) ── */
+.coin-cost-chip {
+    direction: ltr;
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+    vertical-align: middle;
+    pointer-events: none;
+}
+
+.coin-cost-chip__icon {
+    display: block;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    z-index: 1;
+    position: relative;
+    margin-inline-end: -14px;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+}
+
+.coin-cost-chip__track {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 44px;
+    height: 22px;
+    padding: 0 10px 0 18px;
+    /* Box-like open edge under the coin — distinct from balance pill */
+    border-radius: 0 10px 10px 0;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-left: none;
+}
+
+.coin-cost-chip__value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    padding-top: 1px;
+}
+
+/* ── Modal ── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.72);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px 16px calc(16px + var(--safe-bottom) + var(--keyboard-inset, 0px));
+    animation: fadeIn 0.2s ease;
+}
+
+.modal-overlay[hidden] {
+    display: none !important;
+}
+
+.modal-overlay--blocking {
+    z-index: 1000;
+    pointer-events: auto;
+}
+
+.modal-overlay--blocking .modal-card {
+    pointer-events: auto;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: var(--shell-max-width);
+    background: var(--base-surface);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    max-height: calc(var(--app-viewport-height) - 32px - var(--keyboard-inset, 0px));
+    overflow-y: auto;
+    animation: slideUp 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-card h2 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.modal-card p {
+    margin: 0 0 20px;
+    color: var(--base-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ── Toast ── */
+.toast {
+    position: fixed;
+    bottom: calc(var(--nav-height) + var(--safe-bottom) + var(--nav-lift, 12px) + 16px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    max-width: calc(var(--shell-max-width) - 32px);
+    width: calc(100% - 32px);
+    padding: 14px 18px;
+    background: var(--base-surface-2);
+    color: var(--base-text);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    animation: toastIn 0.25s ease;
+}
+
+.toast[hidden] {
+    display: none !important;
+}
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ── Spinner ── */
+.spinner {
+    width: 32px;
+    height: 32px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-top-color: var(--base-text);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+.spinner--sm {
+    width: 20px;
+    height: 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Profile hub ── */
+.profile-hub-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 16px 20px;
+}
+
+.profile-hub-avatar-btn {
+    display: block;
+    margin: 0 0 14px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 50%;
+    line-height: 0;
+}
+
+.profile-hub-avatar-btn:active {
+    transform: scale(0.97);
+}
+
+.profile-hub-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    display: block;
+}
+
+.profile-hub-name {
+    margin: 0 0 4px;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.profile-hub-location {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--base-muted);
+}
+
+.profile-hub-content {
+    padding: 0 16px 24px;
+}
+
+.profile-hub-content.surface-group {
+    gap: 16px;
+}
+
+/* ── Feature screen (Sparkles) ── */
+.feature-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    text-align: center;
+}
+
+.feature-card {
+    width: 100%;
+    padding: 28px 20px;
+    background: var(--base-surface);
+    border-radius: var(--radius-lg);
+    margin-bottom: 24px;
+}
+
+.feature-card__icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    color: var(--base-text);
+}
+
+.feature-card__title {
+    margin: 0 0 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.feature-card__desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--base-muted);
+    line-height: 1.6;
+}
+
+.feature-card__cost {
+    margin-top: 12px;
+    font-size: 0.82rem;
+    color: var(--base-muted);
+}
+
+/* ── Status card (Chat tab) ── */
+.status-card {
+    padding: 20px;
+    background: var(--base-surface);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.status-card__text {
+    margin: 0 0 16px;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--base-muted);
+}
+
+/* ── Searchable select (shared) ───────────────────────────────── */
+@keyframes searchable-select-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes searchable-select-in-above {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.searchable-select {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.searchable-select__label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--base-text);
+}
+
+.searchable-select__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--hairline);
+    background: var(--base-surface-2);
+    color: var(--base-text);
+    font: inherit;
+    font-size: var(--input-font-size);
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.searchable-select__trigger:focus-visible {
+    outline: none;
+    border-color: var(--primary-border);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.searchable-select--open .searchable-select__trigger {
+    border-color: var(--primary-border);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.searchable-select--disabled .searchable-select__trigger {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.field.invalid .searchable-select__trigger,
+.edit-field-row--invalid .searchable-select__trigger {
+    border-color: color-mix(in srgb, var(--danger) 55%, transparent);
+}
+
+.searchable-select__value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: start;
+}
+
+.searchable-select__value--placeholder {
+    color: var(--base-muted);
+}
+
+.searchable-select__chevron {
+    width: 18px;
+    height: 18px;
+    color: var(--base-muted);
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.searchable-select--open .searchable-select__chevron {
+    transform: rotate(180deg);
+}
+
+.searchable-select__panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    bottom: auto;
+    inset-inline: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--hairline);
+    background: var(--base-surface);
+    box-shadow: var(--shadow);
+    animation: searchable-select-in 0.18s ease both;
+}
+
+.searchable-select__panel--above {
+    top: auto;
+    bottom: calc(100% + 6px);
+    animation: searchable-select-in-above 0.18s ease both;
+}
+
+.searchable-select__search-wrap {
+    position: relative;
+}
+
+.searchable-select__search-icon {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 12px;
+    width: 16px;
+    height: 16px;
+    color: var(--base-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.searchable-select__search {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px 8px 36px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--hairline);
+    background: var(--base-surface-2);
+    color: var(--base-text);
+    font: inherit;
+    font-size: 0.88rem;
+}
+
+html[dir="rtl"] .searchable-select__search {
+    padding: 8px 36px 8px 12px;
+}
+
+.searchable-select__search:focus {
+    outline: none;
+    border-color: var(--primary-border);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.searchable-select__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 220px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.searchable-select__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: calc(var(--radius-xs) - 2px);
+    background: transparent;
+    color: var(--base-text);
+    font: inherit;
+    font-size: 0.88rem;
+    text-align: start;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.searchable-select__option:hover,
+.searchable-select__option--active {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.searchable-select__option--selected {
+    background: var(--primary-soft);
+    color: var(--primary-light);
+}
+
+.searchable-select__option-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.searchable-select__option-check {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.searchable-select__empty {
+    margin: 0;
+    padding: 12px 10px;
+    font-size: 0.82rem;
+    color: var(--base-muted);
+    text-align: center;
+}

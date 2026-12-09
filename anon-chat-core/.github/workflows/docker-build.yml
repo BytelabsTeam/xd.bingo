@@ -1,0 +1,24 @@
+name: Docker Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create dummy production env
+        run: |
+          cp -f .env.production.example .env
+          sed -i 's/^APP_KEY=$/APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=/' .env
+
+      - name: Validate production Docker build
+        env:
+          GIT_SHA: ci
+        run: |
+          docker compose -f docker-compose.yml -f docker-compose.prod.yml build \
+            --build-arg ENVIRONMENT=prod \
+            --build-arg GIT_SHA=ci \
+            nginx

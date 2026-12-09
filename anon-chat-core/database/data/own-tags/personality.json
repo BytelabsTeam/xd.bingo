@@ -1,0 +1,364 @@
+{
+  "rows": [
+    {
+      "name": "برون‌گرا",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 10
+    },
+    {
+      "name": "درون‌گرا",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 20
+    },
+    {
+      "name": "بامزه و شوخ",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 30
+    },
+    {
+      "name": "آرام و صبور",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 40
+    },
+    {
+      "name": "احساساتی",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 50
+    },
+    {
+      "name": "اهل منطق",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 60
+    },
+    {
+      "name": "خلاق",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 70
+    },
+    {
+      "name": "رک و صریح",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 80
+    },
+    {
+      "name": "اجتماعی",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 90
+    },
+    {
+      "name": "مستقل‌فکر",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 100
+    },
+    {
+      "name": "کنجکاو",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 110
+    },
+    {
+      "name": "رویاپرداز",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 120
+    },
+    {
+      "name": "واقع‌بین",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 130
+    },
+    {
+      "name": "با اعتمادبه‌نفس",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 140
+    },
+    {
+      "name": "خجالتی",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 150
+    },
+    {
+      "name": "مهربون",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 160
+    },
+    {
+      "name": "حساس",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 170
+    },
+    {
+      "name": "سرسخت",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 180
+    },
+    {
+      "name": "صبور",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 190
+    },
+    {
+      "name": "پرانرژی",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 200
+    },
+    {
+      "name": "آروم‌گیر",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 210
+    },
+    {
+      "name": "جدی",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 220
+    },
+    {
+      "name": "بامزه در جمع",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 230
+    },
+    {
+      "name": "تنهایی‌دوست",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 240
+    },
+    {
+      "name": "جمع‌دوست",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 250
+    },
+    {
+      "name": "حاضرجواب",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 260
+    },
+    {
+      "name": "آروم و متین",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 270
+    },
+    {
+      "name": "پرشور",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 280
+    },
+    {
+      "name": "کله‌شق",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 290
+    },
+    {
+      "name": "انعطاف‌پذیر",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 300
+    },
+    {
+      "name": "دقیق و منظم",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 310
+    },
+    {
+      "name": "خودجوش",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 320
+    },
+    {
+      "name": "رهبر جمع",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 330
+    },
+    {
+      "name": "شنونده خوب",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 340
+    },
+    {
+      "name": "همدل",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 350
+    },
+    {
+      "name": "بذله‌گو",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 360
+    },
+    {
+      "name": "رمانتیک",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 370
+    },
+    {
+      "name": "عاقل",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 380
+    },
+    {
+      "name": "پرحرف",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 390
+    },
+    {
+      "name": "کم‌حرف و عمیق",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 400
+    },
+    {
+      "name": "ماجراجو",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 410
+    },
+    {
+      "name": "محتاط",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 420
+    },
+    {
+      "name": "خوش‌بین",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 430
+    },
+    {
+      "name": "واقع‌گرا در روابط",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 440
+    },
+    {
+      "name": "حسود نیستم",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 450
+    },
+    {
+      "name": "صادق در احساسات",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 460
+    },
+    {
+      "name": "اهل شوخی خشک",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 470
+    },
+    {
+      "name": "دلسوز",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 480
+    },
+    {
+      "name": "بامسئولیت",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 490
+    },
+    {
+      "name": "خودانگیخته",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 500
+    },
+    {
+      "name": "کمال‌گرا",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 510
+    },
+    {
+      "name": "آسان‌گیر",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 520
+    },
+    {
+      "name": "سختگیر با خودم",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 530
+    },
+    {
+      "name": "اهل ریسک",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 540
+    },
+    {
+      "name": "باثبات",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 550
+    },
+    {
+      "name": "پرانگیزه",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 560
+    },
+    {
+      "name": "اهل تحلیل",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 570
+    },
+    {
+      "name": "رک ولی مهربون",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 580
+    },
+    {
+      "name": "شاد و سرزنده",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 590
+    },
+    {
+      "name": "آروم ولی قوی",
+      "category": "Personality",
+      "is_active": true,
+      "sort_order": 600
+    }
+  ]
+}

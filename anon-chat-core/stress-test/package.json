@@ -1,0 +1,15 @@
+{
+    "name": "nahsenas-stress-test",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "bootstrap": "node setup/bootstrap.mjs",
+        "ws": "node ws/load.mjs",
+        "stress": "./run.sh"
+    },
+    "dependencies": {
+        "dotenv": "^16.4.7",
+        "pusher-js": "^8.4.0",
+        "uuid": "^11.1.0"
+    }
+}

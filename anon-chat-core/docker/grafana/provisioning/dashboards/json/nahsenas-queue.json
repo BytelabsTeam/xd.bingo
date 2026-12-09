@@ -1,0 +1,279 @@
+{
+  "uid": "nahsenas-queue",
+  "title": "Nahsenas — Queue",
+  "description": "Queue depth, job throughput, failure ratio, and latency. Requires queue worker with MONITORING_ENABLED=true.",
+  "tags": ["nahsenas", "queue"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 3,
+  "refresh": "30s",
+  "graphTooltip": 1,
+  "time": { "from": "now-6h", "to": "now" },
+  "links": [
+    { "title": "Performance", "type": "link", "url": "/d/nahsenas-performance", "icon": "dashboard" },
+    { "title": "Integration", "type": "link", "url": "/d/nahsenas-integration", "icon": "dashboard" },
+    { "title": "Logs", "type": "link", "url": "/d/nahsenas-logs?var-scope=queue", "icon": "doc" }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "interval",
+        "type": "interval",
+        "label": "Interval",
+        "auto": false,
+        "query": "1m,5m,15m,1h",
+        "current": { "text": "5m", "value": "5m" },
+        "options": [
+          { "text": "1m", "value": "1m", "selected": false },
+          { "text": "5m", "value": "5m", "selected": true },
+          { "text": "15m", "value": "15m", "selected": false },
+          { "text": "1h", "value": "1h", "selected": false }
+        ]
+      },
+      {
+        "name": "queue",
+        "type": "query",
+        "label": "Queue",
+        "datasource": { "type": "prometheus", "uid": "Prometheus" },
+        "query": "label_values(nahsenas_queue_depth, queue)",
+        "refresh": 2,
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": false,
+        "current": { "text": "All", "value": "$__all" }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 100,
+      "type": "row",
+      "title": "Overview",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 }
+    },
+    {
+      "id": 1,
+      "title": "Queue depth",
+      "description": "Per action queue. Alerts: matching > 50, webhook > 200, others > 100.",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 1 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 10 },
+              { "color": "red", "value": 100 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area" },
+      "targets": [{ "expr": "sum(nahsenas_queue_depth{queue=~\"$queue\"})", "legendFormat": "total", "refId": "A" }]
+    },
+    {
+      "id": 2,
+      "title": "Jobs processed/s",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 1 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "ops", "decimals": 3, "color": { "mode": "palette-classic" }, "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] } },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area" },
+      "targets": [{ "expr": "sum(rate(nahsenas_queue_jobs_total{status=\"processed\",queue=~\"$queue\"}[$interval]))", "legendFormat": "processed/s", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "title": "Jobs failed/s",
+      "description": "Alert: NahsenasQueueJobFailures.",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 1 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "decimals": 4,
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 0.001 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "background", "graphMode": "area" },
+      "targets": [{ "expr": "sum(rate(nahsenas_queue_jobs_total{status=\"failed\",queue=~\"$queue\"}[$interval]))", "legendFormat": "failed/s", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "title": "Failure ratio",
+      "type": "stat",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 1 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 3,
+          "min": 0,
+          "max": 1,
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 0.01 },
+              { "color": "red", "value": 0.05 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area" },
+      "targets": [
+        {
+          "expr": "sum(rate(nahsenas_queue_jobs_total{status=\"failed\",queue=~\"$queue\"}[$interval])) / sum(rate(nahsenas_queue_jobs_total{queue=~\"$queue\"}[$interval]))",
+          "legendFormat": "fail ratio",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "type": "row",
+      "title": "Throughput",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 5 }
+    },
+    {
+      "id": 5,
+      "title": "Queue depth over time",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": { "drawStyle": "line", "fillOpacity": 25, "showPoints": "never" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 10 },
+              { "color": "red", "value": 100 }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": { "tooltip": { "mode": "single" }, "legend": { "displayMode": "list", "placement": "bottom", "calcs": ["lastNotNull", "max"] } },
+      "targets": [{ "expr": "nahsenas_queue_depth{queue=~\"$queue\"}", "legendFormat": "{{queue}}", "refId": "A" }]
+    },
+    {
+      "id": 6,
+      "title": "Jobs processed / failed by job",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "ops", "custom": { "drawStyle": "line", "fillOpacity": 10, "showPoints": "never" } },
+        "overrides": [
+          {
+            "matcher": { "id": "byRegexp", "options": "fail.*" },
+            "properties": [{ "id": "color", "value": { "fixedColor": "red", "mode": "fixed" } }]
+          }
+        ]
+      },
+      "options": { "tooltip": { "mode": "multi", "sort": "desc" }, "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"] } },
+      "targets": [
+        { "expr": "sum(rate(nahsenas_queue_jobs_total{status=\"processed\",queue=~\"$queue\"}[$interval])) by (job, queue)", "legendFormat": "ok {{job}} ({{queue}})", "refId": "A" },
+        { "expr": "sum(rate(nahsenas_queue_jobs_total{status=\"failed\",queue=~\"$queue\"}[$interval])) by (job, queue)", "legendFormat": "fail {{job}} ({{queue}})", "refId": "B" }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Job duration p50 / p95 / p99",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "s", "decimals": 3, "custom": { "drawStyle": "line", "fillOpacity": 5, "showPoints": "never" } },
+        "overrides": []
+      },
+      "options": { "tooltip": { "mode": "multi", "sort": "desc" }, "legend": { "displayMode": "table", "placement": "bottom", "calcs": ["lastNotNull", "max"] } },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, sum(rate(nahsenas_queue_job_duration_seconds_bucket{queue=~\"$queue\"}[$interval])) by (le, job, queue))", "legendFormat": "p50 {{job}} ({{queue}})", "refId": "A" },
+        { "expr": "histogram_quantile(0.95, sum(rate(nahsenas_queue_job_duration_seconds_bucket{queue=~\"$queue\"}[$interval])) by (le, job, queue))", "legendFormat": "p95 {{job}} ({{queue}})", "refId": "B" },
+        { "expr": "histogram_quantile(0.99, sum(rate(nahsenas_queue_job_duration_seconds_bucket{queue=~\"$queue\"}[$interval])) by (le, job, queue))", "legendFormat": "p99 {{job}} ({{queue}})", "refId": "C" }
+      ]
+    },
+    {
+      "id": 102,
+      "type": "row",
+      "title": "Failures",
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 22 }
+    },
+    {
+      "id": 8,
+      "title": "Top failed jobs",
+      "type": "table",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 23 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "ops", "decimals": 4, "custom": { "align": "auto" } },
+        "overrides": []
+      },
+      "options": { "showHeader": true, "sortBy": [{ "displayName": "Value", "desc": true }] },
+      "targets": [
+        {
+          "expr": "topk(10, sum(rate(nahsenas_queue_jobs_total{status=\"failed\",queue=~\"$queue\"}[$interval])) by (job, queue))",
+          "legendFormat": "{{job}}",
+          "refId": "A",
+          "format": "table",
+          "instant": true
+        }
+      ],
+      "transformations": [
+        { "id": "labelsToFields", "options": { "mode": "columns" } },
+        { "id": "organize", "options": { "excludeByName": { "Time": true }, "renameByName": { "job": "Job", "Value": "fail/s" } } }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Job p95 latency (table)",
+      "type": "table",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 23 },
+      "datasource": { "type": "prometheus", "uid": "Prometheus" },
+      "fieldConfig": {
+        "defaults": { "unit": "s", "decimals": 3, "custom": { "align": "auto" } },
+        "overrides": []
+      },
+      "options": { "showHeader": true, "sortBy": [{ "displayName": "Value", "desc": true }] },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(nahsenas_queue_job_duration_seconds_bucket{queue=~\"$queue\"}[$interval])) by (le, job, queue))",
+          "legendFormat": "{{job}}",
+          "refId": "A",
+          "format": "table",
+          "instant": true
+        }
+      ],
+      "transformations": [
+        { "id": "labelsToFields", "options": { "mode": "columns" } },
+        { "id": "organize", "options": { "excludeByName": { "Time": true, "le": true }, "renameByName": { "job": "Job", "Value": "p95 (s)" } } }
+      ]
+    }
+  ]
+}

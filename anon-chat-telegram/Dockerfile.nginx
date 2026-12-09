@@ -1,0 +1,5 @@
+FROM php AS app
+
+FROM docker.arvancloud.ir/nginx
+
+COPY --from=app /var/www/html/public /var/www/html/public

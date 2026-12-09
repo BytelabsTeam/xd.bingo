@@ -1,0 +1,117 @@
+services:
+  php:
+    env_file:
+      - .env
+    volumes:
+      - storage_data:/var/www/html/storage
+      - ./docker/php/99-memory.ini:/etc/php84/conf.d/zzz-memory.ini:ro
+
+  queue:
+    image: none-chat-core-php:${GIT_SHA:-prod}
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    env_file:
+      - .env
+    environment:
+      NAHSENAS_QUEUE_WORKERS_REALTIME_BROADCAST: 2
+      NAHSENAS_QUEUE_WORKERS_CHAT_COLD_SIDE_EFFECTS: 2
+      NAHSENAS_QUEUE_WORKERS_MATCHING_RANDOM_MATCH_PROCESS: 2
+      NAHSENAS_QUEUE_WORKERS_INTEGRATION_WEBHOOK_DISPATCH: 2
+      NAHSENAS_QUEUE_WORKERS_DIRECT_REQUEST_EXPIRE: 1
+      NAHSENAS_QUEUE_WORKERS_ADMIN_BROADCAST_DELIVER: 1
+      NAHSENAS_QUEUE_WORKERS_ONBOARDING_TAG_EXTRACTION: 1
+      NAHSENAS_QUEUE_WORKERS_ONBOARDING_PROFILE_TEXT_SYNTHESIS: 1
+      REDIS_QUEUE_BLOCK_FOR: 3
+    volumes:
+      - storage_data:/var/www/html/storage
+      - ./docker/php/99-memory.ini:/etc/php84/conf.d/zzz-memory.ini:ro
+
+  scheduler:
+    env_file:
+      - .env
+    volumes:
+      - storage_data:/var/www/html/storage
+      - ./docker/php/99-memory.ini:/etc/php84/conf.d/zzz-memory.ini:ro
+
+  reverb:
+    env_file:
+      - .env
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+    volumes:
+      - storage_data:/var/www/html/storage
+      - ./docker/php/99-memory.ini:/etc/php84/conf.d/zzz-memory.ini:ro
+    ports:
+      - "8080:8080"
+
+  face-detector:
+    image: none-chat-core-face-detector:${GIT_SHA:-prod}
+    environment:
+      FACE_DETECTOR_WORKERS: ${FACE_DETECTOR_WORKERS:-2}
+      FACE_DETECTOR_SCORE_THRESHOLD: ${FACE_DETECTOR_SCORE_THRESHOLD:-0.60}
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  nginx:
+    build:
+      context: .
+      dockerfile: Dockerfile.nginx
+      additional_contexts:
+        php: service:php
+      args:
+        DOCKER_REGISTRY: ""
+    image: none-chat-core-nginx:${GIT_SHA:-prod}
+    depends_on:
+      - php
+    ports:
+      - "8093:80"
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/nginx/production.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./docker/nginx/arvan-real-ip.conf:/etc/nginx/conf.d/arvan-real-ip.conf:ro
+      - storage_data:/var/www/html/storage
+      - location_nginx_cache:/var/cache/nginx/location
+
+  redis:
+    image: redis:7-alpine
+    command:
+      - redis-server
+      - --maxmemory
+      - 512mb
+      - --maxmemory-policy
+      - allkeys-lru
+      - --tcp-keepalive
+      - "60"
+      - --hz
+      - "10"
+      - --save
+      - ""
+
+  db:
+    env_file:
+      - .env
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mariadb/production.cnf:/etc/mysql/mariadb.conf.d/99-production.cnf:ro
+
+  grafana:
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./docker/grafana/provisioning:/etc/grafana/provisioning:ro
+
+  promtail:
+    volumes:
+      - storage_data:/var/www/html/storage:ro
+
+  mysqld_exporter:
+    env_file:
+      - .env

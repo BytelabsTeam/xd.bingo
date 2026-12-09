@@ -1,0 +1,298 @@
+{
+  "rows": [
+    {
+      "name": "سحرخیز",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 10
+    },
+    {
+      "name": "شب‌ زنده‌دار",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 20
+    },
+    {
+      "name": "اهل باشگاه",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 30
+    },
+    {
+      "name": "پادکستر",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 40
+    },
+    {
+      "name": "سریال بین",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 50
+    },
+    {
+      "name": "فیلم باز",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 60
+    },
+    {
+      "name": "چای سکشوال",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 70
+    },
+    {
+      "name": "منظم",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 80
+    },
+    {
+      "name": "گیمر",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 90
+    },
+    {
+      "name": "قهرمان پیاده‌روی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 100
+    },
+    {
+      "name": "دوچرخه سوار",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 110
+    },
+    {
+      "name": "یوگاک",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 120
+    },
+    {
+      "name": "مدیتیشن",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 130
+    },
+    {
+      "name": "فریک برنامه‌ریزی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 140
+    },
+    {
+      "name": "کتاب خون",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 150
+    },
+    {
+      "name": "نظافت روزانه",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 160
+    },
+    {
+      "name": "دویدن صبحگاهی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 170
+    },
+    {
+      "name": "آشپز خونگی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 180
+    },
+    {
+      "name": "کمپینگ آخر هفته",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 190
+    },
+    {
+      "name": "قهوه سکشوال",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 200
+    },
+    {
+      "name": "اسکرول شبکه‌های اجتماعی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 220
+    },
+    {
+      "name": "عکاس لحظه‌ای",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 230
+    },
+    {
+      "name": "اهل چرت بعدازظهر",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 240
+    },
+    {
+      "name": "برنامه‌ریز هفتگی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 250
+    },
+    {
+      "name": "آخرین لحظه‌ای",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 300
+    },
+    {
+      "name": "تعویق انداز",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 310
+    },
+    {
+      "name": "سلطان قهوه خونه",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 330
+    },
+    {
+      "name": "کافه نشین",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 340
+    },
+    {
+      "name": "خوره زبان انگلیسی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 350
+    },
+    {
+      "name": "یادگیرنده آنلاین",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 360
+    },
+    {
+      "name": "بازی موبایلی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 380
+    },
+    {
+      "name": "استریم فن",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 390
+    },
+    {
+      "name": "اهل ورزش صبحگاهی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 400
+    },
+    {
+      "name": "اهل کشش بدنی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 410
+    },
+    {
+      "name": "تمرین قدرتی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 420
+    },
+    {
+      "name": "پیاده‌روی شبانه",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 430
+    },
+    {
+      "name": "انیمه 24/7",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 440
+    },
+    {
+      "name": "پیام طولانی نویس",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 450
+    },
+    {
+      "name": "پیام کوتاه نویس",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 460
+    },
+    {
+      "name": "تماس صوتی person",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 470
+    },
+    {
+      "name": "ویس person",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 480
+    },
+    {
+      "name": "خوره اخبار",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 500
+    },
+    {
+      "name": "خوره کتاب صوتی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 510
+    },
+    {
+      "name": "عاشق یادگیری مهارت‌های جدید",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 520
+    },
+    {
+      "name": "نقاش",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 530
+    },
+    {
+      "name": "پت دوست",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 540
+    },
+    {
+      "name": "عشق گیاه خونگی",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 550
+    },
+    {
+      "name": "کلکسیونر",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 580
+    },
+    {
+      "name": "خواب دو روزه آخر هفته",
+      "category": "Habits",
+      "is_active": true,
+      "sort_order": 600
+    }
+  ]
+}

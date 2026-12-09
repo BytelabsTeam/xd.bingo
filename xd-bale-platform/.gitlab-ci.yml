@@ -1,0 +1,118 @@
+stages:
+  - test
+  - deploy
+
+variables:
+  GIT_SHA: $CI_COMMIT_SHORT_SHA
+
+.php-test:
+  image: php:8.4-cli
+  before_script:
+    - apt-get update && apt-get install -y git unzip libzip-dev libsqlite3-dev
+    - docker-php-ext-install zip pdo_sqlite
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+    - composer config --global --unset repos.packagist 2>/dev/null || true
+    - composer install --no-interaction --prefer-dist
+
+test:php:
+  stage: test
+  extends: .php-test
+  script:
+    - php artisan test
+
+docker-build:
+  stage: test
+  image: docker:27
+  services:
+    - docker:27-dind
+  variables:
+    DOCKER_TLS_CERTDIR: '/certs'
+  script:
+    - cp -f .env.production.example .env
+    - sed -i 's/^APP_KEY=$/APP_KEY=base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=/' .env
+    - docker compose -f docker-compose.yml -f docker-compose.prod.yml build --build-arg GIT_SHA=$CI_COMMIT_SHORT_SHA nginx
+
+.manual-ssh:
+  image: alpine:3.20
+  before_script:
+    - apk add --no-cache openssh-client bash make
+    - mkdir -p ~/.ssh
+    - echo "$PARSPACK_TELEGRAM_SERVER_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H "$PARSPACK_TELEGRAM_SERVER_HOST" >> ~/.ssh/known_hosts
+
+deploy:production:
+  stage: deploy
+  image: alpine:3.20
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v/
+  needs:
+    - test:php
+    - docker-build
+  environment:
+    name: production
+  before_script:
+    - apk add --no-cache openssh-client bash make
+    - mkdir -p ~/.ssh
+    - echo "$PARSPACK_TELEGRAM_SERVER_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - ssh-keyscan -H "$PARSPACK_TELEGRAM_SERVER_HOST" >> ~/.ssh/known_hosts
+  script:
+    - |
+      ssh "$PARSPACK_TELEGRAM_SERVER_USER@$PARSPACK_TELEGRAM_SERVER_HOST" "cd $PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH && \
+        export WRITE_PRODUCTION_ENV=1 RELEASE_TAG=$CI_COMMIT_TAG \
+        APP_NAME='$APP_NAME' APP_URL='$APP_URL' APP_KEY='$APP_KEY' \
+        APP_LOCALE='$APP_LOCALE' APP_FALLBACK_LOCALE='$APP_FALLBACK_LOCALE' APP_FAKER_LOCALE='$APP_FAKER_LOCALE' \
+        DB_DATABASE='$DB_DATABASE' DB_USERNAME='$DB_USERNAME' DB_PASSWORD='$DB_PASSWORD' \
+        DB_ROOT_PASSWORD='$DB_ROOT_PASSWORD' REDIS_PASSWORD='$REDIS_PASSWORD' \
+        MAIL_FROM_ADDRESS='$MAIL_FROM_ADDRESS' \
+        NAHSENAS_CORE_BASE_URL='$NAHSENAS_CORE_BASE_URL' \
+        NAHSENAS_TELEGRAM_INTEGRATION_SECRET='$NAHSENAS_TELEGRAM_INTEGRATION_SECRET' \
+        TELEGRAM_BOT_TOKEN='$TELEGRAM_BOT_TOKEN' TELEGRAM_WEBHOOK_SECRET='$TELEGRAM_WEBHOOK_SECRET' \
+        TRUSTED_PROXIES='$TRUSTED_PROXIES' && \
+        scripts/deploy/write-env.sh && RELEASE_TAG=$CI_COMMIT_TAG scripts/deploy/production.sh"
+
+manual:composer-install:
+  stage: deploy
+  when: manual
+  environment:
+    name: production-manual
+  extends: .manual-ssh
+  script:
+    - |
+      ssh "$PARSPACK_TELEGRAM_SERVER_USER@$PARSPACK_TELEGRAM_SERVER_HOST" "cd $PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH && \
+        make prod-composer-install COMPOSER_MIRROR='${COMPOSER_MIRROR}' && \
+        make prod-build && make prod-up"
+
+manual:npm-install:
+  stage: deploy
+  when: manual
+  environment:
+    name: production-manual
+  extends: .manual-ssh
+  script:
+    - |
+      ssh "$PARSPACK_TELEGRAM_SERVER_USER@$PARSPACK_TELEGRAM_SERVER_HOST" "cd $PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH && \
+        make prod-npm-install NPM_REGISTRY='${NPM_REGISTRY}' && \
+        make prod-build && make prod-up"
+
+manual:npm-build:
+  stage: deploy
+  when: manual
+  environment:
+    name: production-manual
+  extends: .manual-ssh
+  script:
+    - |
+      ssh "$PARSPACK_TELEGRAM_SERVER_USER@$PARSPACK_TELEGRAM_SERVER_HOST" "cd $PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH && \
+        make prod-npm-build NPM_REGISTRY='${NPM_REGISTRY}' && \
+        make prod-build && make prod-up"
+
+manual:migrate:
+  stage: deploy
+  when: manual
+  environment:
+    name: production-manual
+  extends: .manual-ssh
+  script:
+    - ssh "$PARSPACK_TELEGRAM_SERVER_USER@$PARSPACK_TELEGRAM_SERVER_HOST" "cd $PARSPACK_TELEGRAM_SERVER_DEPLOY_PATH && scripts/deploy/manual.sh prod-migrate"

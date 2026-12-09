@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Soft lilac — pairs with boy-blue / girl-pink -->
+  <rect width="120" height="120" fill="#A78BFA"/>
+
+  <!-- Ghost body (warm cream, flat like default avatars) -->
+  <path
+    d="M60 20c-18.5 0-33 14.2-33 32.5v42c0 2.8 1.9 4 4 2.7 3.8-2.2 7-2.2 10.8 0 3.8 2.2 7 2.2 10.8 0 3.8-2.2 7-2.2 10.8 0 3.8 2.2 7 2.2 10.8 0 3.8-2.2 7-2.2 10.8 0 2.1 1.3 4 0 4-2.7v-42C93 34.2 78.5 20 60 20z"
+    fill="#FFF1E6"
+  />
+
+  <!-- Soft side shade (flat two-tone, like hair/skin layers on defaults) -->
+  <path
+    d="M78 28c8.5 6 14 16.5 14 24.5v40.5c0 1.4-.5 2-1.4 1.6-2.6-1.4-4.8-1.6-7.4-.4V52c0-10-5.8-19.5-12.5-24.8z"
+    fill="#F3D2BC"
+    opacity="0.55"
+  />
+
+  <!-- Soft cheek blush -->
+  <ellipse cx="44" cy="58" rx="6" ry="3.8" fill="#FFB4C8" opacity="0.8"/>
+  <ellipse cx="76" cy="58" rx="6" ry="3.8" fill="#FFB4C8" opacity="0.8"/>
+
+  <!-- Soft closed eyes (warm peach, no black) -->
+  <path
+    d="M46 52c2.4 3 7.6 3 10 0"
+    stroke="#E0A878"
+    stroke-width="2.8"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path
+    d="M64 52c2.4 3 7.6 3 10 0"
+    stroke="#E0A878"
+    stroke-width="2.8"
+    stroke-linecap="round"
+    fill="none"
+  />
+
+  <!-- Tiny soft smile -->
+  <path
+    d="M54 65c2.4 3.2 9.6 3.2 12 0"
+    stroke="#E0A878"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    fill="none"
+  />
+</svg>
