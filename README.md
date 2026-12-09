@@ -23,13 +23,9 @@ The product logic lives in one **Core** API. Messenger clients are thin platform
 
 ---
 
-## Built with ircode
+## Built with ircode <a href="https://iranrouter.net/ircode"><img src="assets/ircode.png" alt="ircode" height="18" align="absmiddle" /></a>
 
-This entire app was developed with [**ircode**](https://iranrouter.net/ircode).
-
-<a href="https://iranrouter.net/ircode"><img src="assets/ircode.png" alt="ircode" height="22" /></a>
-
-[iranrouter.net/ircode](https://iranrouter.net/ircode) — AI-assisted environment for building real applications.
+This entire app was developed with [**ircode**](https://iranrouter.net/ircode) — AI-assisted environment for building real applications.
 
 ---
 
