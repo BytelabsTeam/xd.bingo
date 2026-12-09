@@ -1,0 +1,16 @@
+---
+description: Always co-author git commits with ircode
+alwaysApply: true
+---
+
+# ircode co-author on commits
+
+Whenever you create a git commit in this repository, always include this trailer in the commit message body (blank line after the subject, then the trailer):
+
+```
+Co-authored-by: ircode <ircode@IranRouter.net>
+```
+
+- Do not change git `user.name` / `user.email` config.
+- Do not omit the trailer for amend, fixup, or follow-up commits.
+- If the message already contains this exact `Co-authored-by` line, do not duplicate it.

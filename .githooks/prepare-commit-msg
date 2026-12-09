@@ -1,0 +1,15 @@
+#!/bin/sh
+# Append ircode as co-author on every commit (GitHub Contributors).
+
+MSG_FILE="$1"
+SOURCE="${2:-}"
+
+# Skip merge / squash automated messages if they already have the trailer.
+COAUTHOR='Co-authored-by: ircode <ircode@IranRouter.net>'
+
+if grep -qiF "$COAUTHOR" "$MSG_FILE" 2>/dev/null; then
+  exit 0
+fi
+
+# Avoid duplicating on amend when already present (handled above).
+printf '\n\n%s\n' "$COAUTHOR" >> "$MSG_FILE"
