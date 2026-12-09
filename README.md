@@ -1,8 +1,35 @@
-# Xd.bingo — OpenSource Dating App
+# Xd.bingo OpenSource Dating App <img src="assets/logo.jpg" alt="Xd.bingo" width="36" height="36" align="absmiddle" />
+
+<p align="center">
+  <a href="https://github.com/BytelabsTeam/xd.bingo/stargazers"><img src="https://img.shields.io/github/stars/BytelabsTeam/xd.bingo?style=for-the-badge&logo=github" alt="Stars" /></a>
+  <a href="https://github.com/BytelabsTeam/xd.bingo/network/members"><img src="https://img.shields.io/github/forks/BytelabsTeam/xd.bingo?style=for-the-badge&logo=github" alt="Forks" /></a>
+  <a href="https://github.com/BytelabsTeam/xd.bingo/issues"><img src="https://img.shields.io/github/issues/BytelabsTeam/xd.bingo?style=for-the-badge" alt="Issues" /></a>
+  <img src="https://img.shields.io/badge/license-MIT-blue?style=for-the-badge" alt="License MIT" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8.3+-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.3+" />
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/Telegram-Mini%20App-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram Mini App" />
+  <img src="https://img.shields.io/badge/Bale-Mini%20App-00A884?style=for-the-badge" alt="Bale Mini App" />
+  <img src="https://img.shields.io/badge/Realtime-Reverb-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel Reverb" />
+  <a href="https://iranrouter.net/ircode"><img src="https://img.shields.io/badge/IranRouter-ircode-FF7000?style=for-the-badge&labelColor=000000" alt="IranRouter ircode" /></a>
+</p>
 
 **Xd.bingo** is an open-source, multi-channel dating and anonymous social chat platform. Members can discover people, match (random / AI / discovery), chat in real time, and manage profiles — on the **Web**, **Telegram Mini App**, and **Bale Mini App**.
 
 The product logic lives in one **Core** API. Messenger clients are thin platform services that authenticate users, host the Mini App UI, and deliver bot notifications.
+
+---
+
+## Built with ircode
+
+This entire app was developed with [**ircode**](https://iranrouter.net/ircode).
+
+<a href="https://iranrouter.net/ircode"><img src="assets/ircode.png" alt="ircode" height="22" /></a>
+
+[iranrouter.net/ircode](https://iranrouter.net/ircode) — AI-assisted environment for building real applications.
 
 ---
 
@@ -132,4 +159,4 @@ Wire Core ↔ platforms with matching integration secrets and webhook URLs (`NAH
 
 ## License / contributing
 
-This monorepo packages Core and the Telegram/Bale clients as one open-source dating app. Work in the package that owns your change; keep the integration contract version in sync when Core’s platform API moves.
+MIT. Work in the package that owns your change; keep the integration contract version in sync when Core’s platform API moves.
